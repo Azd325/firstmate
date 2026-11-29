@@ -1,0 +1,16 @@
+env: stat-only dir first on PATH; FM_* and REX_* vars unset
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+lint exit=0
+== test_signal_paths_checkpoint_between_workers
+ok - signal paths checkpoint between workers
+== test_provably_working_signal_absorbed
+ok - a no-verb signal whose crew is provably working is absorbed (no exit, no queue, suppressor advanced, beacon present)
+== test_unknown_alive_stale_is_bounded_after_its_first_alarm
+ok - an unknown-but-alive pane with progress evidence alarms once per bounded pause-resurface window
+== test_colliding_endpoints_keep_independent_stale_history
+ok - legacy-colliding endpoints wake independently and never revert to legacy memory
+== test_wedge_guard_critical_defers_one_window_at_a_time_up_to_the_cap
+ok - a CRITICAL guard defers one window at a time, the cap escalates naming the guard, and the run survives a restart
+== test_unrecognized_status_prefix_is_visible
+ok - unrecognized status prefixes are visible and recognized prefixes are unchanged
