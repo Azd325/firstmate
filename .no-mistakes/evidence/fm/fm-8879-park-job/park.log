@@ -1,0 +1,9 @@
+ok - github gate: clean PR parks, and draft, closed, conflict, behind, unknown mergeability, CI pending/failing/absent, changes requested, unresolved and unread threads each refuse
+ok - park refuses a lane whose newest status declares a wait for the worker's own job, and never stops its agent
+ok - park reads past supervisor lines to a job wait, and a later worker line ends it
+ok - the job-wait tag counts before the colon or at the note head, never later
+ok - park still stops a done PR lane and an untagged paused review wait
+ok - a lane re-parked after a relaunch keeps its own durable lease, and a slot leased to another holder refuses the park
+ok - a detached merge-time cleanup returns at once, runs its slow teardown to completion, and the next tick reports it once
+ok - a cleanup killed during its teardown keeps its request, and the next tick retries it and reports once
+ok - a cleanup request for a PR the lane no longer names is dropped without a teardown or a report

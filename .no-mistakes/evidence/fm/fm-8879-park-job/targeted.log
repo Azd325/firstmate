@@ -1,0 +1,26 @@
+ok - an unchanged parked PR and a bare approval stay parked silently
+ok - a failed relaunch keeps the park record, reports once, and waits for a manual resume
+ok - closed-without-merge reporting for unparked lanes requires a feature flag and does not require an idle worker
+ok - tick parks nothing without opt-in, reads nothing when opted out of cleanup too, never parks an unclean lane, and parks a clean idle one under config/park-on-review
+ok - merge-time cleanup requires opt-in for unparked lanes and always cleans parked lanes
+ok - land queue fails when the cleanup request cannot be written
+ok - a lost pool slot and its leftover paths survive in the detached land report
+ok - a detached merge-time cleanup returns at once, runs its slow teardown to completion, and the next tick reports it once
+ok - a pending merged-lane cleanup survives watcher restart and reports its outcome once
+ok - a temporary control-lock refusal stays pending and retries to one reported cleanup outcome
+ok - a cleanup killed during its teardown keeps its request, and the next tick retries it and reports once
+ok - a cleanup request for a PR the lane no longer names is dropped without a teardown or a report
+ok - an action report survives until the tick has recorded its wake, then is reported once
+ok - a merge-time cleanup waits for a relaunch of the same lane that is under way
+FM_TEST_COMPLETE
+===
+1..52
+ok - all four required captain-hold tests fail when tasks-axi is unavailable
+ok - a not-provably-working non-terminal stale is surfaced immediately (never left to wait out the timer)
+not ok - stale suppressor not advanced on paused absorb
+===
+ok - fm-brief.sh: --branch-prefix is refused on scout and secondmate scaffolds
+ok - fm-brief.sh: --branch-prefix value is validated against embedded spaces and a leading dash
+Switched to a new branch '$(touch${IFS}/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-brief.hnncsa/branch-prefix-shell-safe-marker)brief-branch-safe-g3'
+ok - fm-brief.sh: ref-format-valid shell metacharacters stay literal in generated branch commands
+ok - fm-brief.sh: every crewmate scaffold forbids administering the shared worktree pool
