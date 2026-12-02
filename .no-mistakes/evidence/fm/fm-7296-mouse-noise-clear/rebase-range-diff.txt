@@ -1,0 +1,40 @@
+upstream main: 0e402fe3ce256acd378dde269603c50401613791	refs/heads/main
+HEAD: f3694d4ca12a5a820d16f45cc5cf11991753f8d1
+HEAD contains upstream main (merges without conflict)
+--- range-diff old PR head 74e89171 vs rebased
+ 1:  70681e6a !  1:  78d2eeb8 fix(send): clear codex mouse-report noise once before ringing the doorbell
+    @@ bin/fm-composer-lib.sh: EOF
+     +  [ -z "$(printf '%s' "$rest" | tr -d '[:space:]')" ]
+     +}
+     +
+    - # fm_composer_blocking_dialog: name a screen whose next Enter would answer it.
+    - # Prints the name and returns 0 only for the recorded structure of one dialog:
+    - # the heading on its own line, then its selected row alone on a row, with the
+    + # Skip the extra scan on ordinary panes without starting a subshell.
+    + _fm_composer_dialog_candidate() {  # <plain-screen>
+    +   case "$1" in
+     
+      ## bin/fm-send.sh ##
+     @@ bin/fm-send.sh: else
+ 2:  c5923cbe =  2:  9ea89a62 no-mistakes(review): Detect wrapped mouse reports in codex composer noise
+ 3:  21c7cebc =  3:  4c53d270 fix(send): recheck codex idle right before the clear key, record adapter versions
+ 4:  6742a5f5 !  4:  c814246b no-mistakes(review): Keep one pre-key idle check; test busy-at-key property
+    @@ bin/fm-composer-lib.sh: fm_composer_codex_mouse_noise_only() {  # <screen>
+     +  [ -z "$rest" ]
+      }
+      
+    - # fm_composer_blocking_dialog: name a screen whose next Enter would answer it.
+    + # Skip the extra scan on ordinary panes without starting a subshell.
+     
+      ## bin/fm-task-inbox-lib.sh ##
+     @@ bin/fm-task-inbox-lib.sh: fm_task_inbox_doorbell_line() {  # <record-path>
+ 5:  9b73069e =  5:  c81d513c no-mistakes(document): Note wrapped mouse-report coverage in verification doc
+ 6:  1d2c5b59 =  6:  6f288fb0 docs: record the live Codex check for the mouse-report adapter
+ 7:  cf584d90 =  7:  91dbb19b no-mistakes(review): Update Codex live-check upgrade rule in docs
+ 8:  d125f93f =  8:  bff6d10c no-mistakes(ci): Pass harness to retries; require full composer boundary
+ 9:  ad664231 =  9:  71cd775e fix(bin): require the codex footer below mouse-report noise before clearing
+10:  cfcadc57 = 10:  e67e192c no-mistakes(review): Correct footer-match doc sentence
+11:  bc4f58e9 = 11:  f7ce9d78 no-mistakes(lint): Quote FM_FAKE_TMUX_COMPOSER in send-inbox test
+12:  5c02e80d = 12:  1fc37ecf no-mistakes(ci): Serialize codex mouse-noise clear per inbox
+13:  7b805d0d = 13:  402779bd fix(bin): take the ring lock for every codex ring
+14:  74e89171 = 14:  f3694d4c no-mistakes(document): Correct .ring.lock layout comment for all codex rings

@@ -1,0 +1,55 @@
+== BEFORE: wrapped noise only, idle codex
+
+
+› [<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192
+  ;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65;192;52M[<65
+  ;192;52M
+
+  GPT-6.2-Sol low · /private/tmp/fm-lab.ooqczP
+composer=pending
+mouse_noise_rc=0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.ooqczP
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send exit=0
+--- keys sent to pane:
+pane send-keys w1:p1 ctrl+c --session fm-lab-m7561-30698-9046
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/. --session fm-lab-m7561-30698-9046
+pane send-keys w1:p1 enter --session fm-lab-m7561-30698-9046
+== AFTER
+  /review - review any changes and find issues
+› : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each
+  in numeric order, then mv each into its handled/.
+• I’ll check the steering inbox and process its messages in numeric order.
+• Ran print -r -- "${FM_TASK_INBOX:-}" …
+  └
+    state/t1.inbox/001.msg
+    state/t1.inbox/002.msg
+    + Show details
+• Exited (status 1) cat state/t1.inbox/001.msg; git status --short; rg --files --hidden -g 'AGENTS.md' -g 'CLAUDE.md'
+  └ --
+    Create a file named mixed.txt containing MIXED in the current directory.
+    fatal: not a git repository (or any of the parent directories): .git
+    + 3 lines (⌃t to expand)
+• Ran printf 'MIXED\n' > mixed.txt && mkdir -p state/t1.inbox/handled && mv state/t1.inbox/001.msg state/t1.inbox/hand…
+  └ body-terminator=1
+    --
+    Create a file named noise.txt containing NOISE in the current directory.
+    + 2 lines (⌃t to expand)
+• Ran printf 'NOISE\n' > noise.txt && mv state/t1.inbox/002.msg state/t1.inbox/handled/ && cat mixed.txt noise.txt && …
+  └ NOISE
+    state/t1.inbox/handled/001.msg
+    state/t1.inbox/handled/002.msg
+    + 1 line (⌃t to expand)
+• Created mixed.txt with MIXED and noise.txt with NOISE. I processed both messages in numeric order and moved them to
+  handled/. The inbox is empty.
+  Worked for 15s • 23:43
+› Ask Codex to do anything
+  GPT-6.2-Sol low · /private/tmp/fm-lab.ooqczP · Process Firstmate inbox
+  ← for agents · ? for shortcuts
+--- inbox:
+handled
+
+/tmp/fm-lab.ooqczP/state/t1.inbox/handled:
+001.msg
+002.msg
+NOISE

@@ -1,0 +1,36 @@
+== BEFORE: noise mixed with real text
+
+
+
+
+› [<65;192;52M[<65;192;52M[<65;192;52M real draft keep me
+
+  GPT-6.2-Sol low · /private/tmp/fm-lab.ooqczP
+composer=pending
+mouse_noise_rc=1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.ooqczP
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the requested message WILL still be sent.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/tmp/fm-lab.ooqczP/state/t1.inbox/001.msg and the watcher will re-ring
+fm-send exit=0
+--- keys sent to pane:
+== AFTER
+
+
+
+
+› [<65;192;52M[<65;192;52M[<65;192;52M real draft keep me
+
+  GPT-6.2-Sol low · /private/tmp/fm-lab.ooqczP
+composer=pending
+mouse_noise_rc=1
+--- inbox:
+001.msg
+handled
+
+/tmp/fm-lab.ooqczP/state/t1.inbox/handled:

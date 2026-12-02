@@ -1,0 +1,30 @@
+== BEFORE: codex mid-turn with noise in composer
+  handled/. The inbox is empty.
+  Worked for 15s • 23:43
+› Run the shell command: sleep 75 . Wait for it to finish, then reply done.
+• I’ll run sleep 75 and wait for it to finish.
+• Working (18s • esc to interrupt) · 1 background terminal running · /ps to view · /stop to close
+› [<65;192;52M[<65;192;52M[<65;192;52M
+  GPT-6.2-Sol low · /private/tmp/fm-lab.ooqczP · Process Firstmate inbox
+  tab to queue message
+"agent_status":"working"
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.ooqczP
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/tmp/fm-lab.ooqczP/state/t1.inbox/003.msg and the watcher will re-ring
+fm-send exit=0
+--- keys sent to pane:
+== AFTER (turn must still be running)
+  handled/. The inbox is empty.
+  Worked for 15s • 23:43
+› Run the shell command: sleep 75 . Wait for it to finish, then reply done.
+• I’ll run sleep 75 and wait for it to finish.
+• Working (24s • esc to interrupt) · 1 background terminal running · /ps to view · /stop to close
+› [<65;192;52M[<65;192;52M[<65;192;52M
+  GPT-6.2-Sol low · /private/tmp/fm-lab.ooqczP · Process Firstmate inbox
+  tab to queue message
+003.msg
+handled
+
+/tmp/fm-lab.ooqczP/state/t1.inbox/handled:
+001.msg
+002.msg
