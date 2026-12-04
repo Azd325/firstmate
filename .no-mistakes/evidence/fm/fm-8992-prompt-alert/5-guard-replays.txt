@@ -1,0 +1,12 @@
+control (primary, real payload): rc=0 alerts=1 output=[]
+idle_prompt: rc=0 alerts=0 output=[]
+cursor payload: rc=0 alerts=0 output=[]
+malformed payload: rc=0 alerts=0 output=[]
+linked crew worktree: rc=0 alerts=0 output=[]
+secondmate home: rc=0 alerts=0 output=[]
+channel off: rc=0 alerts=0 output=[]
+failing channel: rc=0 alerts=0 output=[]
+[2026-12-04T17:27:07+0100] wedge alarm: command channel exited 7 (command redacted)
+hanging channel: rc=0 alerts=0 output=[]
+hanging channel took 10s
+8 concurrent deliveries: alerts=1

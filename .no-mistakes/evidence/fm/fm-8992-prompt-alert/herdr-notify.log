@@ -1,0 +1,6 @@
+17:23:44
+argv: [notification] [show] [firstmate: primary permission prompt] [--body] [Claude primary is waiting on a permission prompt] [--sound] [request]
+herdr exit=0 {"id":"cli:notification:show","result":{"reason":"disabled","shown":false,"type":"notification_show"}}
+17:25:34
+argv: [notification] [show] [firstmate: primary permission prompt] [--body] [Claude primary is waiting on a permission prompt] [--sound] [request]
+herdr exit=0 {"id":"cli:notification:show","result":{"reason":"disabled","shown":false,"type":"notification_show"}}
