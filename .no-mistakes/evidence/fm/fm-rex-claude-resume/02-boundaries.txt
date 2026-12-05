@@ -1,0 +1,42 @@
+=== A: opt-in file absent, recorded session has a transcript
+stopped rx1 harness=claude backend=rex endpoint=01a24387-b2fe-78ca-b9ed-fc7830da10ef:01a24387-b2fe-7c35-86ca-0d1eecc1a89e worktree=/private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+## agents alive after exit: 0
+## record: harness=claude claude_session_id=b7f77fc7-7625-4b45-89a7-878969468983 transcripts=1
+spawned rx1 harness=claude kind=scout window=01a24387-b2fe-78ca-b9ed-fc7830da10ef:01a24387-b2fe-7c35-86ca-0d1eecc1a89e worktree=/private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+## after relaunch: recorded=
+## worker screen
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Max
+ ▝▝   ▝▝   /private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+❯ : Firstmate operational input waiting: read '/private/tmp/fmrx.6S0v/lab/home/state/operational-inbox/1796430416-f245d07c30c41c09.msg' and handle its contents as Firstmate operational input.
+  Thought for 1s, read 1 file
+⏺ READY
+✻ Cooked for 3s · done 1:27 AM
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 'rx1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+  Thought for 1s, ran 2 shell commands
+⏺ UNKNOWN
+  No message so far in this conversation gave a codeword. I moved message 004 to handled/.
+✻ Churned for 5s · done 1:27 AM
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Opus 5.5 | ctx: 5% used
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · ← 1 agent
+=== B: opt-in on, recorded id has no transcript
+stopped rx1 harness=claude backend=rex endpoint=01a24387-b2fe-78ca-b9ed-fc7830da10ef:01a24387-b2fe-7c35-86ca-0d1eecc1a89e worktree=/private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+## agents alive after exit: 0
+## record: harness=claude claude_session_id=0a1b2c3d-1111-4222-8333-444455556666 transcripts=0
+spawned rx1 harness=claude kind=scout window=01a24387-b2fe-78ca-b9ed-fc7830da10ef:01a24387-b2fe-7c35-86ca-0d1eecc1a89e worktree=/private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+## after relaunch: recorded=225edac6-5238-4960-b01f-2200ef4956ca
+pid=68081 session=225edac6-5238-4960-b01f-2200ef4956ca
+argv: claude --dangerously-skip-permissions --add-dir /private/tmp/fmrx.6S0v/lab/home/state/operational-inbox --add-dir /private/tmp/fmrx.6S0v/lab/home/state/rx1.inbox --add-di
+=== C: opt-in on, task recorded as pi, with an old claude id that has a transcript
+stopped rx1 harness=claude backend=rex endpoint=01a24387-b2fe-78ca-b9ed-fc7830da10ef:01a24387-b2fe-7c35-86ca-0d1eecc1a89e worktree=/private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+## agents alive after exit: 0
+## record: harness=pi claude_session_id=b7f77fc7-7625-4b45-89a7-878969468983 transcripts=1
+spawned rx1 harness=claude kind=scout window=01a24387-b2fe-78ca-b9ed-fc7830da10ef:01a24387-b2fe-7c35-86ca-0d1eecc1a89e worktree=/private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+## after relaunch: recorded=3ce3b370-955f-4f02-952e-5693ae55891d
+pid=90690 session=3ce3b370-955f-4f02-952e-5693ae55891d
+argv: claude --dangerously-skip-permissions --add-dir /private/tmp/fmrx.6S0v/lab/home/state/operational-inbox --add-dir /private/tmp/fmrx.6S0v/lab/home/state/rx1.inbox --add-di
+stopped rx1 harness=claude backend=rex endpoint=01a24387-b2fe-78ca-b9ed-fc7830da10ef:01a24387-b2fe-7c35-86ca-0d1eecc1a89e worktree=/private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+## agents alive after exit: 0

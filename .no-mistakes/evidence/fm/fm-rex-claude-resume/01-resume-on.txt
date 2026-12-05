@@ -1,0 +1,36 @@
+config/rex-claude-resume=on
+## before server stop: recorded=b7f77fc7-7625-4b45-89a7-878969468983
+pid=37968 session=b7f77fc7-7625-4b45-89a7-878969468983
+argv: claude --dangerously-skip-permissions --add-dir /private/tmp/fmrx.6S0v/lab/home/state/operational-inbox --add-dir /private/tmp/fmrx.6S0v/lab/home/state/rx1.inbox --add-di
+## server stopped; old claude alive? no
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.6S0v/lab/home
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+spawned rx1 harness=claude kind=scout window=01a24387-b2fe-78ca-b9ed-fc7830da10ef:01a24387-b2fe-7c35-86ca-0d1eecc1a89e worktree=/private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+## after relaunch: recorded=b7f77fc7-7625-4b45-89a7-878969468983
+pid=53531 session=b7f77fc7-7625-4b45-89a7-878969468983
+argv: claude --resume b7f77fc7-7625-4b45-89a7-878969468983 --dangerously-skip-permissions --add-dir /private/tmp/fmrx.6S0v/lab/home/state/operational-inbox --add-dir /private/t
+## worker screen
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Haiku 5.5 · Claude Max
+ ▝▝   ▝▝   /private/tmp/fmrx.6S0v/th/.treehouse/proj-730b5a/1/proj
+❯ : Firstmate operational input waiting: read '/private/tmp/fmrx.6S0v/lab/home/state/operational-inbox/1796429304-252d29f9a996fcd4.msg' and handle its contents as Firstmate operational input.
+  Thought for 5s, read 1 file
+⏺ READY
+✻ Baked for 5s · done 1:08 AM
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 'rx1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+  Thought for 3s, searched for 1 pattern, read 1 file, ran 1 shell command
+⏺ NOTED
+✻ Brewed for 5s · done 1:08 AM
+❯ : Firstmate operational input waiting: read '/private/tmp/fmrx.6S0v/lab/home/state/operational-inbox/1796429376-54e5e912ce5c1028.msg' and handle its contents as Firstmate operational input.
+  Thought for 2s, read 1 file
+⏺ READY
+✻ Churned for 4s · done 1:09 AM
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 'rx1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+  Thought for 1s, read 1 file, listed 1 directory, ran 1 shell command
+⏺ PELICAN-4471
+✻ Cogitated for 5s · done 1:10 AM
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | ctx: 6% used
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · ← 1 agent

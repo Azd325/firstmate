@@ -1,0 +1,17 @@
+2026/12/05 01:08:26 INFO  program resume record set command="rex server run" program=claude pid=37968 wrapper=treehouse
+2026/12/05 01:08:26 INFO  program resume record not trusted command="rex server run" program=claude pid=37968 reason=wrapped
+2026/12/05 01:09:23 INFO  Rex server stopped command="rex server run"
+2026/12/05 01:09:26 INFO  restored saved sessions command="rex server run" component=persist sessions=1 skipped_sessions=0 skipped_blocks=0 kept_blocks=0 from_build=0.1.0-preview.27 clean_shutdown=true
+2026/12/05 01:09:39 INFO  program resume record set command="rex server run" program=claude pid=53531
+2026/12/05 01:10:50 INFO  Rex server stopped command="rex server run"
+2026/12/05 01:10:54 INFO  restored saved sessions command="rex server run" component=persist sessions=1 skipped_sessions=0 skipped_blocks=0 kept_blocks=0 from_build=0.1.0-preview.27 clean_shutdown=true
+2026/12/05 01:10:57 INFO  program resume record set command="rex server run" program=claude pid=75924
+2026/12/05 01:11:58 INFO  Rex server stopped command="rex server run"
+2026/12/05 01:12:02 INFO  restored saved sessions command="rex server run" component=persist sessions=1 skipped_sessions=0 skipped_blocks=0 kept_blocks=0 from_build=0.1.0-preview.27 clean_shutdown=true
+2026/12/05 01:12:05 INFO  program resume record set command="rex server run" program=claude pid=99173
+2026/12/05 01:12:32 INFO  Rex server stopped command="rex server run"
+2026/12/05 01:12:35 INFO  restored saved sessions command="rex server run" component=persist sessions=1 skipped_sessions=0 skipped_blocks=0 kept_blocks=0 from_build=0.1.0-preview.27 clean_shutdown=true
+2026/12/05 01:12:38 INFO  program resume record set command="rex server run" program=claude pid=17484
+2026/12/05 01:13:05 INFO  Rex server stopped command="rex server run"
+2026/12/05 01:26:11 INFO  restored saved sessions command="rex server run" component=persist sessions=1 skipped_sessions=0 skipped_blocks=0 kept_blocks=0 from_build=0.1.0-preview.27 clean_shutdown=true
+2026/12/05 01:26:16 INFO  program resume record set command="rex server run" program=claude pid=39715

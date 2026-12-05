@@ -1,0 +1,10 @@
+upstream main: c136fa75c856eb1bbe9556dcd734c66b10728592	refs/heads/main
+PR head before rebase: 906c30fe
+merge-tree(main,HEAD)=bf64146bd8620ebc418770ebe46d2f6d4d5dd4f1
+--- added/removed lines, old patch vs rebased patch
+130,131c130,131
+< -      split("window endpoint_task_id worktree project harness hermes_prof ... _tx polytoken_session polytoken_port polytoken_credential", keys, " ")
+< +      split("window endpoint_task_id worktree project harness hermes_prof ... ion polytoken_port polytoken_credential claude_session_id", keys, " ")
+---
+> -      split("window endpoint_task_id worktree project harness hermes_prof ... _tx polytoken_session polytoken_port polytoken_credential", keys, " ")
+> +      split("window endpoint_task_id worktree project harness hermes_prof ... ion polytoken_port polytoken_credential claude_session_id", keys, " ")
