@@ -1,0 +1,4 @@
+needs-decision [at=1796489339] [key=claude-permission-ce9815eae46c32aa7b8baab46b3a5b7a5a5cbf98]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+needs-decision [at=1796489350] [key=claude-permission-7ffa19e475df68363664bd4cfa55a1f918f227e1]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+resolved [at=1796489370] [key=claude-permission-ce9815eae46c32aa7b8baab46b3a5b7a5a5cbf98]: worker resumed after the Claude permission prompt
+resolved [at=1796489370] [key=claude-permission-7ffa19e475df68363664bd4cfa55a1f918f227e1]: worker resumed after the Claude permission prompt

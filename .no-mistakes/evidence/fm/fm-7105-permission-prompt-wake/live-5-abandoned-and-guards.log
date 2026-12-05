@@ -1,0 +1,9 @@
+open after kill -9:
+claude-permission-c8b41ba0bbd0f8af58cef3001f1499e64d1fd136	needs-decision	Claude permission prompt for Bash; inspect the
+re-armed g1796489216.46909.5866 -> g1796489428.90098.25077
+open after arm: []
+resolved [at=1796489428] [key=claude-permission-c8b41ba0bbd0f8af58cef3001f1499e64d1fd136]: worker resumed after the Claude permission prompt
+error: stale busy-state gen for permission (event rejected)
+stale gen rc=1 lines 8 -> 8
+error: invalid Claude PermissionRequest payload
+malformed rc=1 lines now 8
