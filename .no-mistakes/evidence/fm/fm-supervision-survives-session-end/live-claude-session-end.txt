@@ -1,0 +1,33 @@
+=== 1. opt-in OFF: /exit
+claude pid 98541 lock 98541
+claude exit=0
+keeper record: none
+away record: none
+=== 2. opt-in ON: /clear only, then inspect while the same process runs
+[after /clear, session alive]
+keeper record: none
+away record: none
+claude pid 9471 lock 9471
+claude exit=0
+=== 3. opt-in ON: after that session's /exit
+keeper record: 19455		9471
+  PID  PPID  PGID COMMAND
+19455     1 19455 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.C4ZH9S/root/bin/fm-supervision-session-end.sh keep  9471
+away record: none
+19455 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.C4ZH9S/root/bin/fm-supervision-session-end.sh keep  9471
+19475 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.C4ZH9S/root/bin/fm-supervision-host.sh park
+19559 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.C4ZH9S/root/bin/fm-watch-arm.sh
+19597 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.C4ZH9S/root/bin/fm-watch.sh
+--- host log
+1796442333	start	gen=host-19475-1796442333	primary=claude
+1796442394	failed	turn=host-19475-1796442333.1	posture=attended	rc=124	reports=0	unacked=1	no-result		check: /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.C4ZH9S/home/state/daily.check.sh: daily runs due: daily-runs
+1796442395	to-main	the supervision session could not take this wake: the engine turn hit its 40s bound; this wake is yours
+1796442396	start	gen=host-33822-1796442395	primary=claude
+--- wake queue
+1796442350	1	check	/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.C4ZH9S/home/state/daily.check.sh	check: /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.C4ZH9S/home/state/daily.check.sh: daily runs due: daily-runs
+=== 4. next session starts
+[next session alive] old keeper 19455: gone
+keeper record: none
+away record: none
+claude pid 40985 lock 40985
+leftover: none

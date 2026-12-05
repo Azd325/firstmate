@@ -1,0 +1,38 @@
+=== 1. opt-in OFF: /exit
+claude pid 37012 lock 37012
+claude exit=0
+keeper record: none
+away record: none
+=== 1b. opt-in ON, task worker (FM_TASK_ID set): /exit
+claude pid 44193 lock 37012
+claude exit=0
+keeper record: none
+away record: none
+=== 2. opt-in ON: /clear only, then inspect while the same process runs
+[after /clear, session alive]
+keeper record: none
+away record: none
+claude pid 48504 lock 48504
+claude exit=0
+=== 3. opt-in ON: after that session's /exit
+keeper record: 58521		48504
+  PID  PPID  PGID COMMAND
+58521     1 58521 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.zUYtYf/root/bin/fm-supervision-session-end.sh keep  48504
+away record: none
+58521 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.zUYtYf/root/bin/fm-supervision-session-end.sh keep  48504
+58541 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.zUYtYf/root/bin/fm-supervision-host.sh park
+58636 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.zUYtYf/root/bin/fm-watch-arm.sh
+58672 bash /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.zUYtYf/root/bin/fm-watch.sh
+--- host log
+1796444957	start	gen=host-58541-1796444957	primary=claude
+1796445018	failed	turn=host-58541-1796444957.1	posture=attended	rc=124	reports=0	unacked=1	no-result		check: /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.zUYtYf/home/state/daily.check.sh: daily runs due: daily-runs
+1796445019	to-main	the supervision session could not take this wake: the engine turn hit its 40s bound; this wake is yours
+1796445020	start	gen=host-69854-1796445020	primary=claude
+--- wake queue
+1796444974	1	check	/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.zUYtYf/home/state/daily.check.sh	check: /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.zUYtYf/home/state/daily.check.sh: daily runs due: daily-runs
+=== 4. next session starts
+[next session alive] old keeper 58521: gone
+keeper record: none
+away record: none
+claude pid 76663 lock 76663
+leftover: none

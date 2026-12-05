@@ -1,0 +1,70 @@
+ 1:  a4fdb95e !  1:  5bc19f3a feat(bin): keep supervision running after the Claude main session ends
+    @@ bin/fm-supervision-session-end.sh (new)
+     
+      ## bin/fm-test-run.sh ##
+     @@ bin/fm-test-run.sh: family_for_basename() {
+    -     fm-pr-state-live-e2e.test.sh|\
+    +     fm-pr-state-live-e2e.test.sh|fm-pr-follow-live-e2e.test.sh|\
+          fm-sessionstart-hook-live-e2e.test.sh|fm-sessionstart-instruction-refresh-live-e2e.test.sh|\
+          fm-supervision-host-live-e2e.test.sh|fm-supervision-host-attended-live-e2e.test.sh|\
+     +    fm-supervision-session-end-live-e2e.test.sh|\
+    @@ bin/fm-test-run.sh: family_for_basename() {
+            printf '%s\n' afk
+            ;;
+          fm-bearings-board-render.test.sh|fm-bearings-snapshot.test.sh|fm-contributions.test.sh|\
+    -@@ bin/fm-test-run.sh: tests/fm-supervision-host-hook.test.sh 403793
+    - tests/fm-supervision-host-live-e2e.test.sh 75
+    - tests/fm-supervision-host-park.test.sh 329326
+    - tests/fm-supervision-host.test.sh 435581
+    +@@ bin/fm-test-run.sh: list_portable_serial() {
+    + # balance rather than coverage. docs/fm-test-portable-shards.md owns refresh.
+    + portable_serial_weight_hints() {
+    +   portable_ci_weight_hints
+    ++  cat <<'EOF'
+     +tests/fm-supervision-session-end-live-e2e.test.sh 75
+     +tests/fm-supervision-session-end.test.sh 40000
+    - tests/fm-tangle-guard.test.sh 8501
+    - tests/fm-task-delivery.test.sh 32789
+    - tests/fm-task-inbox.test.sh 31965
+    ++EOF
+    + }
+    + 
+    + # The portable-serial scripts with no measured hint, one per line. These fall
+     
+      ## docs/configuration.md ##
+     @@ docs/configuration.md: The host reads its presence at each hand-back, so enabling it needs no session r
+    @@ docs/configuration.md: FM_SUPERVISION_HOST_TURN_TIMEOUT=1200    # bound on one e
+      FM_VOICE_MODEL=         # overrides config/voice-model for one relay run
+     
+      ## docs/fm-test-portable-shards.md ##
+    -@@ docs/fm-test-portable-shards.md: The 2026-10-07 polytoken adapter tests carry provisional local measurements inst
+    - The 2026-10-23 `tests/fm-approval-failover.test.sh` serial hint is a provisional local measurement of 5410 ms, the slowest of five local `bin/fm-test-run.sh` samples (4991-5410 ms), until the next CI refresh replaces it with an Ubuntu timing-artifact maximum.
+    - The 2026-11-08 `tests/fm-capacity-auto.test.sh` (36243 ms), `tests/fm-lane-capacity-integration.test.sh` (48000 ms), and `tests/fm-lane-vitals.test.sh` (5077 ms) serial hints are provisional local measurements from one `bin/fm-test-run.sh` run on a loaded macOS host, until the next CI refresh replaces them with Ubuntu timing-artifact maxima.
+    - The 2026-11-09 `tests/fm-stow-guard.test.sh` serial hint is a provisional local measurement of 30000 ms, above a 27436 ms `bin/fm-test-run.sh` sample on this macOS host, until the next CI refresh replaces it with an Ubuntu timing-artifact maximum.
+    +@@ docs/fm-test-portable-shards.md: A timed-out shard may upload no artifact, so a complete green run is what keeps
+    + 
+    + The new `tests/fm-ask-freshness.test.sh` serial hint is provisionally 1000 ms, above the slowest of five successful local macOS arm64 `bin/fm-test-run.sh` samples (613-635 ms) on 2026-11-13, until the next CI refresh replaces it with an Ubuntu timing-artifact median.
+    + 
+     +The 2026-11-13 `tests/fm-supervision-session-end.test.sh` serial hint is a provisional local measurement of 40000 ms, above the slower of two `bin/fm-test-run.sh` samples (31001-34148 ms) on a macOS arm64 host, until the next CI refresh replaces it with an Ubuntu timing-artifact maximum.
+     +Its live guard, `tests/fm-supervision-session-end-live-e2e.test.sh`, carries a provisional 75 ms skip, the value of the other Claude live guards that skip where `claude` is absent, until the next CI refresh replaces it with an Ubuntu measurement.
+    - The 2026-10-23 Kimi folder-prompt live guard, `tests/fm-kimi-trust-prompt-live-e2e.test.sh`, carries a provisional 60 ms skip measured on the Linux host that recorded its captures, until the next CI refresh replaces it with an Ubuntu measurement.
+    - The 2026-11-03 `tests/fm-herdr-projected-cd-live-e2e.test.sh` serial hint is provisionally 28000 ms, above a successful 27692 ms local runner sample exercising Herdr 0.9.5 on macOS arm64, until the next CI refresh replaces it with an Ubuntu timing-artifact maximum.
+    - The 2026-10-27 `tests/fm-claude-account-quota.test.sh` serial hint is a provisional local measurement of 2492 ms, the slowest of five local `bin/fm-test-run.sh` samples (1930-2492 ms) on a Linux host, until the next CI refresh replaces it with an Ubuntu timing-artifact maximum.
+    ++
+    + ## Parallel lanes
+    + 
+    + The two parallel lanes use longest-processing-time assignment over the committed hints.
+     
+      ## docs/supervision-host.md ##
+     @@ docs/supervision-host.md: A failed watcher restart or a terminated retry owner is not a guarantee of conti
+ 2:  4b29f326 =  2:  e9055652 no-mistakes(review): Keep host attended after session end, no away record
+ 3:  fe95d73a =  3:  d99abec1 no-mistakes(review): Allow queued spawns after session end only
+ 4:  e9a54db3 =  4:  9d9b9b3c no-mistakes(review): Prove session-end spawns refuse held and blocked items
+ 5:  65cad911 =  5:  de717019 no-mistakes(review): Latch session-end window; assert spawn outcome
+ 6:  82b11059 =  6:  2b24bd6d no-mistakes(review): Restore session-end latch key guard
+ 7:  a2452537 =  7:  0da3605e no-mistakes(document): Remove duplicated merge sentence in host doc
+ 8:  9ff27c7c =  8:  3a416ad6 no-mistakes(lint): Use find instead of ls in session-end test
+ 9:  6922d364 =  9:  db66ee0f no-mistakes(ci): Add session-end spawn exception to branch prompt
+10:  71efbdd2 = 10:  4587ce66 fix(bin): limit session-end spawns to the task the check row names
+11:  f30afe38 = 11:  b02a6b75 no-mistakes(review): Document check rows must print task ids
+ -:  -------- > 12:  6f36caa4 no-mistakes(review): move session-end test hints into CI timings file
