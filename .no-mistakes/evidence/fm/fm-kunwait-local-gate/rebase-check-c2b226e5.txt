@@ -1,0 +1,18 @@
+upstream main now:
+0ab47972255c5102abe12118bc11d08f2154a11c	refs/heads/main
+local origin/main: 0ab47972255c5102abe12118bc11d08f2154a11c
+merge-tree HEAD with origin/main:
+38388c05e316a5d226f8d92c810d1d76139c2ac9
+rc=0
+old base 427056c4181c41074ad24f051f79919330df0fa5
+== bin/fm-watch.sh: added/removed lines, old PR vs rebased
+4c4,6
+< +#                          wake per distinct gate (wait_gate_check)
+---
+> +#                          wake per distinct gate (wait_gate_check); with
+> +#                          config/paused-wait-supersession present, never for
+> +#                          paused
+25a28
+> +  [ ! -L "$statusf" ] || return 0
+== bin/fm-crew-state.sh: added/removed lines, old PR vs rebased
+== bin/fm-nm-run-lib.sh: added/removed lines, old PR vs rebased

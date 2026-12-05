@@ -1,0 +1,34 @@
+== bin/fm-watch.sh
+6c6,7
+< +#                          paused
+---
+> +#                          paused; a gate the ask-user notice above already
+> +#                          reported does not wake again until it reopens
+27a29
+> +  [ ! -L "$statusf" ] || return 0
+63a66,69
+> +  if wait_gate_take_parked_report "$key" "$task" "$line"; then
+> +    printf '%s\n%s\n' "$line" "$opened" > "$gate_file"
+> +    return 0
+> +  fi
+67a74,91
+> +}
+> +# 0 once for each gate parked_gate_tick already reported, so one opening wakes
+> +# once in a home that armed config/parked-gate-wake. A later reopening of the
+> +# same gate finds the report taken and wakes from wait_gate_check, because
+> +# parked_gate_tick stays quiet for an unchanged run, step and findings checksum.
+> +wait_gate_take_parked_report() {  # <key> <task> <state-line>
+> +  local taken="$STATE/.wait-gate-taken-$1" line="$3" report run step checksum
+> +  [ -e "$CONFIG/parked-gate-wake" ] || return 1
+> +  report=$(cat "$STATE/.parked-gate-wake-$2" 2>/dev/null) || return 1
+> +  IFS='|' read -r run step checksum <<EOF
+> +$report
+> +EOF
+> +  case "$line" in
+> +    *" · parked at $step:"*" · $FM_GATE_FINDINGS_CHECKSUM_PREFIX$checksum · "*"run: $run") ;;
+> +    *) return 1 ;;
+> +  esac
+> +  [ "$(cat "$taken" 2>/dev/null || true)" != "$report" ] || return 1
+> +  printf '%s\n' "$report" > "$taken"
+== bin/fm-crew-state.sh
+== bin/fm-nm-run-lib.sh

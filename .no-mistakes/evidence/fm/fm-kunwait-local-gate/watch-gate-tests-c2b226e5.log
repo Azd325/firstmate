@@ -1,0 +1,59 @@
+1..1
+ok - a stale terminal-looking status is overridden and absorbed while a run is actively working, then wedge-escalated
+FM_TEST_COMPLETE
+test_stale_terminal_status_overridden_by_active_run rc=0
+1..1
+ok - a gate that opens after a done or paused line wakes once per gate
+FM_TEST_COMPLETE
+test_gate_after_done_or_paused_wakes_once_per_gate rc=0
+1..1
+ok - a gate that re-parks after the worker acted on an answer wakes again
+FM_TEST_COMPLETE
+test_gate_reparked_after_answer_wakes_again rc=0
+1..1
+ok - a gate that resumes and parks again between two reads, with no busy poll, wakes again
+FM_TEST_COMPLETE
+test_gate_reparked_between_reads_wakes_again rc=0
+1..1
+ok - a stamped gate keeps its identity across a busy poll and wakes only when it reopens
+FM_TEST_COMPLETE
+test_stamped_gate_survives_a_busy_poll rc=0
+1..1
+ok - a done ship whose run is not parked stays silent
+FM_TEST_COMPLETE
+test_no_gate_after_done_stays_silent rc=0
+1..1
+ok - parked-gate reads share a bounded cycle and resume at deferred ships
+FM_TEST_COMPLETE
+test_parked_gate_budget_defers_ships_to_next_cycle rc=0
+1..1
+ok - partial-budget ships resume first and random restart leaders cover both ships
+FM_TEST_COMPLETE
+test_parked_gate_partial_budget_is_fair_across_cycles_and_restarts rc=0
+1..1
+ok - with config/parked-gate-wake absent a parked human-owed gate wakes nothing
+FM_TEST_COMPLETE
+test_parked_gate_wake_is_off_without_its_flag rc=0
+1..1
+not ok - the same parked gate woke a second time: check: validation gate after paused: gate-task parked at ci: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: aaa111 · run: 01RUNA
+test_parked_human_gate_wakes_once_per_gate rc=1
+1..1
+ok - a parked-gate wake remains queued when delivery is not acknowledged
+FM_TEST_COMPLETE
+test_parked_gate_wake_keeps_a_durable_row_when_delivery_is_lost rc=0
+1..1
+ok - a parked human-owed gate on a ship with no status log still wakes
+FM_TEST_COMPLETE
+test_parked_gate_wake_without_a_status_log_still_wakes rc=0
+1..1
+ok - an existing symlinked status stays indeterminate until a readable regular record exists
+FM_TEST_COMPLETE
+test_parked_gate_wake_skips_an_existing_symlinked_status rc=0
+1..1
+ok - a parked gate with a decision record for its run stays quiet, while another run's record does not
+FM_TEST_COMPLETE
+test_parked_human_gate_with_a_decision_record_does_not_wake rc=0
+1..1
+ok - a running step, a crewmate-owed gate, an unkeyable verdict and a scout do not wake
+FM_TEST_COMPLETE
+test_parked_gate_wake_skips_running_crewmate_owed_and_scout rc=0

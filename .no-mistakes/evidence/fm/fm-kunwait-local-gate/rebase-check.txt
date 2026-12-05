@@ -1,16 +1,20 @@
-upstream main: 938a54a7ba2cf3ef7606b894fcf0735d3fa1256c	refs/heads/main
-HEAD: cf38ebbcece54bdce391f8ba6be62213f14d8344
-HEAD contains upstream main (merges cleanly)
-range-diff old PR head efc634a9 vs rebased:
- 1:  b7fbc8c5 !  1:  973c084d fix(bin): report a validation gate that opens after a done or paused report
- 2:  a68f2ace =  2:  87793e18 no-mistakes(review): Keep wait-gate marker on unknown crew-state reads
- 3:  8d1c74e6 !  3:  e1026b49 no-mistakes(document): Document wait-gate watcher markers in home layout
- 4:  ca0bf0f2 =  4:  cbdf2f9f no-mistakes(review): Narrow delivered-PR gate exemption to done or paused status
- 5:  d9ed4122 =  5:  92fd3548 no-mistakes(lint): Quote "done" literal in fm-crew-state.sh (SC1010)
- 6:  3bb9f7eb !  6:  6243adc1 no-mistakes(review): Re-arm wait-gate marker when worker acts on answer
- 7:  8a9bc15d =  7:  6ee78937 fix(watch): wake again when a gate reopens between two reads
- 8:  4c7ef047 =  8:  718c51e1 fix(watch): keep a stamped gate's identity across a busy poll
- 9:  ea1e1824 =  9:  8f4973f4 no-mistakes(test): Use watch_window_key in gate-wake tests
-10:  58807b63 = 10:  1c6ea9e6 no-mistakes(document): Document delivered-PR parked-run crew-state bind
-11:  0572a44f = 11:  ed29b57f no-mistakes(ci): Yield wait-gate wake to armed paused-wait supersession
-12:  efc634a9 = 12:  cf38ebbc no-mistakes(ci): Fix SC2209 lint and idle-terminal read count in pause test
+upstream main: 0ab47972255c5102abe12118bc11d08f2154a11c	refs/heads/main
+HEAD 4923e3c7707266a65e0272dcca4dbd5e33730073
+HEAD contains base 92c4cc90
+ 1:  b7fbc8c5 !  1:  06075d01 fix(bin): report a validation gate that opens after a done or paused report
+ 2:  a68f2ace =  2:  b985c2cb no-mistakes(review): Keep wait-gate marker on unknown crew-state reads
+ 3:  8d1c74e6 !  3:  51ecf964 no-mistakes(document): Document wait-gate watcher markers in home layout
+ 4:  ca0bf0f2 =  4:  50d0ec9b no-mistakes(review): Narrow delivered-PR gate exemption to done or paused status
+ 5:  d9ed4122 =  5:  0c255fbd no-mistakes(lint): Quote "done" literal in fm-crew-state.sh (SC1010)
+ 6:  3bb9f7eb !  6:  3f326330 no-mistakes(review): Re-arm wait-gate marker when worker acts on answer
+ 7:  8a9bc15d =  7:  cbbd9369 fix(watch): wake again when a gate reopens between two reads
+ 8:  4c7ef047 =  8:  26aab8a7 fix(watch): keep a stamped gate's identity across a busy poll
+ 9:  ea1e1824 =  9:  3d548780 no-mistakes(test): Use watch_window_key in gate-wake tests
+10:  58807b63 = 10:  d0bc2858 no-mistakes(document): Document delivered-PR parked-run crew-state bind
+11:  0572a44f = 11:  c9bc106b no-mistakes(ci): Yield wait-gate wake to armed paused-wait supersession
+12:  efc634a9 = 12:  8951ce6e no-mistakes(ci): Fix SC2209 lint and idle-terminal read count in pause test
+ -:  -------- > 13:  5bcebeaa no-mistakes(document): clarify parked-gate wake and head-rule docs
+ -:  -------- > 14:  4923e3c7 no-mistakes(ci): Expect gate wake before stale alarm in test
+newest upstream main 0ab47972255c5102abe12118bc11d08f2154a11c
+0ab47972 fix(bin): withdraw pending PR reminders when re-raising is off (#8144)
+merges cleanly

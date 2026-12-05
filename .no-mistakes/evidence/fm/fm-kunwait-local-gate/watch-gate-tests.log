@@ -1,3 +1,4 @@
+HEAD 4923e3c7707266a65e0272dcca4dbd5e33730073 (BSD userland first on PATH)
 ok - a gate that opens after a done or paused line wakes once per gate
 test_gate_after_done_or_paused_wakes_once_per_gate rc=0
 ok - a gate that re-parks after the worker acted on an answer wakes again
@@ -8,3 +9,15 @@ ok - a stamped gate keeps its identity across a busy poll and wakes only when it
 test_stamped_gate_survives_a_busy_poll rc=0
 ok - a done ship whose run is not parked stays silent
 test_no_gate_after_done_stays_silent rc=0
+ok - a finished-and-parked lane alarms once per record on any harness, then a redraw is absorbed with a visible log line
+test_finished_parked_redraw_absorbed rc=0
+ok - finished-parked: without config/finished-parked-stale-bound a redraw alarms as before
+test_finished_parked_is_off_without_the_switch rc=0
+ok - finished-and-parked exemption leaves failed and parked runs, refused reports, and later turns alarming
+test_finished_parked_wedges_still_alarm rc=0
+ok - finished-and-parked exemption is refused, with the refusing signal logged, for open decisions, blockers, background work, and unrecognised verdicts
+test_finished_parked_refusals_name_their_signal rc=0
+ok - a stale terminal-looking status is overridden and absorbed while a run is actively working, then wedge-escalated
+test_stale_terminal_status_overridden_by_active_run rc=0
+not ok - the same parked gate woke a second time: check: validation gate after paused: gate-task parked at ci: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: aaa111 · run: 01RUNA
+test_parked_human_gate_wakes_once_per_gate rc=1

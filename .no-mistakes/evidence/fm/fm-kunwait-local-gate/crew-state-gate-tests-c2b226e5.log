@@ -1,0 +1,10 @@
+ok - gate block parked run is not flagged superseded
+test_gate_block_parked_not_superseded rc=0
+ok - a gate on the delivered PR's run reports parked over done and paused
+test_gate_on_delivered_pr_run_reports_parked_over_done_and_paused rc=0
+ok - a run on another PR, or a finished one, keeps the strict head rule
+test_gate_on_another_pr_run_keeps_the_strict_head_rule rc=0
+ok - a parked gate survives a dead daemon with its findings intact
+test_parked_gate_survives_a_dead_daemon rc=0
+ok - a terminal run at a diverged head keeps the strict head rule
+test_terminal_rebased_run_is_not_attributed rc=0

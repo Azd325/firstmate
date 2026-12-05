@@ -1,0 +1,6 @@
+ok - without config/paused-wait-supersession superseding states keep the declared-wait cadence and spend no extra crew-state read
+test_superseded_wait_check_is_opt_in rc=0
+ok - declared waits surface unreported gates and terminal runs once, while working runs and answered gates keep the pause cadence on idle and busy paths
+test_declared_wait_surfaces_superseding_state rc=0
+ok - with the away-mode flag present an armed busy paused worker at a human gate behaves exactly as with the flag absent: no superseded wake and no crew-state read
+test_superseded_wait_check_skips_away_mode rc=0

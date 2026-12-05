@@ -1,0 +1,38 @@
+== base 92c4cc90
+test_parked_gate_budget_defers_ships_to_next_cycle rc=0
+ok - parked-gate reads share a bounded cycle and resume at deferred ships
+test_parked_gate_partial_budget_is_fair_across_cycles_and_restarts rc=0
+ok - partial-budget ships resume first and random restart leaders cover both ships
+test_parked_gate_wake_is_off_without_its_flag rc=0
+ok - with config/parked-gate-wake absent a parked human-owed gate wakes nothing
+test_parked_human_gate_wakes_once_per_gate rc=0
+ok - a parked human-owed gate wakes once per run, step and findings checksum, past a paused: line
+test_parked_gate_wake_keeps_a_durable_row_when_delivery_is_lost rc=0
+ok - a parked-gate wake remains queued when delivery is not acknowledged
+test_parked_gate_wake_without_a_status_log_still_wakes rc=0
+ok - a parked human-owed gate on a ship with no status log still wakes
+test_parked_gate_wake_skips_an_existing_symlinked_status rc=0
+ok - an existing symlinked status stays indeterminate until a readable regular record exists
+test_parked_human_gate_with_a_decision_record_does_not_wake rc=0
+ok - a parked gate with a decision record for its run stays quiet, while another run's record does not
+test_parked_gate_wake_skips_running_crewmate_owed_and_scout rc=0
+ok - a running step, a crewmate-owed gate, an unkeyable verdict and a scout do not wake
+== head 4923e3c7
+test_parked_gate_budget_defers_ships_to_next_cycle rc=0
+ok - parked-gate reads share a bounded cycle and resume at deferred ships
+test_parked_gate_partial_budget_is_fair_across_cycles_and_restarts rc=0
+ok - partial-budget ships resume first and random restart leaders cover both ships
+test_parked_gate_wake_is_off_without_its_flag rc=1
+not ok - an unarmed home woke on a parked gate: check: validation gate after paused: gate-task parked at ci: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: aaa111 · run: 01RUNA
+test_parked_human_gate_wakes_once_per_gate rc=1
+not ok - the same parked gate woke a second time: check: validation gate after paused: gate-task parked at ci: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: aaa111 · run: 01RUNA
+test_parked_gate_wake_keeps_a_durable_row_when_delivery_is_lost rc=0
+ok - a parked-gate wake remains queued when delivery is not acknowledged
+test_parked_gate_wake_without_a_status_log_still_wakes rc=0
+ok - a parked human-owed gate on a ship with no status log still wakes
+test_parked_gate_wake_skips_an_existing_symlinked_status rc=1
+not ok - an existing symlinked status woke a parked gate: check: validation gate after paused: gate-task parked at ci: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: aaa111 · run: 01RUNA
+test_parked_human_gate_with_a_decision_record_does_not_wake rc=0
+ok - a parked gate with a decision record for its run stays quiet, while another run's record does not
+test_parked_gate_wake_skips_running_crewmate_owed_and_scout rc=0
+ok - a running step, a crewmate-owed gate, an unkeyable verdict and a scout do not wake

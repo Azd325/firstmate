@@ -1,40 +1,42 @@
-run head ce0d28a6fb157be32006ccb7709a6dc839f008d0 is not on the task history; task HEAD 7cde29855cb481b2cd3c5a865b1726136e124472
+run head 91c3857da3f3b6b78acd159ed80278e427a5745d is not on task history (task HEAD 80e43b7591b89677f9eabe44eef3cf4391c8441f)
 == 1 done + gate on delivered PR
   crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77ad4350949d3a5d4f0402d2005b7d45cf02972498b628dd480940cb267 · run: 01RUN
-  wakes in 25s: 3 (gate wakes: 1)
-    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.psGtDF/state/wg.status
+  wakes in 20s: 3 (gate wakes: 1)
+    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.R4ys25/state/wg.status
     check: validation gate after done: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77ad4350949d3a5d4f0402d2005b7d45cf02972498b628dd480940cb267 · run: 01RUN
-    stale: fm-lab-gatewake-99750-16102:w1:p1
+    stale: fm-lab-gatewake-84163-27201:w1:p1
 == 2 same gate, keep supervising
-  wakes in 15s: 0 (gate wakes: 0)
-== 3 gate resumed and parked again (new opening stamp, identical line)
-  wakes in 15s: 1 (gate wakes: 1)
+  wakes in 12s: 0 (gate wakes: 0)
+== 3 resumed and parked again between reads (new stamp, identical line)
+  wakes in 12s: 1 (gate wakes: 1)
     check: validation gate after done: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77ad4350949d3a5d4f0402d2005b7d45cf02972498b628dd480940cb267 · run: 01RUN
 == 4 declared paused wait + gate
   crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77ad4350949d3a5d4f0402d2005b7d45cf02972498b628dd480940cb267 · run: 01RUN
-  wakes in 25s: 2 (gate wakes: 1)
-    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.psGtDF/state/wg.status
+  wakes in 20s: 2 (gate wakes: 1)
+    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.R4ys25/state/wg.status
     check: validation gate after paused: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77ad4350949d3a5d4f0402d2005b7d45cf02972498b628dd480940cb267 · run: 01RUN
 == 5 adversarial: newest status working
   crew-state: state: working · source: status-log · addressing review feedback
-  wakes in 20s: 3 (gate wakes: 0)
-    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.psGtDF/state/wg.status
-    stale: fm-lab-gatewake-99750-16102:w1:p1
-    stale: fm-lab-gatewake-99750-16102:w1:p1 (idle 3s, agent dead - the endpoint is still there with no agent running in it, so this is not a wedge; reported once and not re-escalated while it stays that way - reconcile this record, and check for unlanded work before any cleanup)
-== 6 adversarial: run belongs to another PR
-  crew-state: state: blocked · source: status-log · named head 7cde29855cb481b2cd3c5a865b1726136e124472 is unreachable outside the worker copy
-  wakes in 20s: 2 (gate wakes: 0)
-    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.psGtDF/state/wg.status
-    stale: fm-lab-gatewake-99750-16102:w1:p1
-== 7 upstream config/parked-gate-wake also armed
-  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77ad4350949d3a5d4f0402d2005b7d45cf02972498b628dd480940cb267 · run: 01RUN
-  wakes in 25s: 4 (gate wakes: 2)
+  wakes in 15s: 2 (gate wakes: 0)
+    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.R4ys25/state/wg.status
+    stale: fm-lab-gatewake-84163-27201:w1:p1
+== 6 adversarial: run is on another PR
+  crew-state: state: done · source: status-log · PR https://github.com/o/r/pull/7 checks green
+  wakes in 15s: 2 (gate wakes: 0)
+    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.R4ys25/state/wg.status
+    stale: fm-lab-gatewake-84163-27201:w1:p1
+== 7 adversarial: run already finished
+  crew-state: state: done · source: status-log · PR https://github.com/o/r/pull/7 checks green
+  wakes in 15s: 2 (gate wakes: 0)
+    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.R4ys25/state/wg.status
+    stale: fm-lab-gatewake-84163-27201:w1:p1
+== 8 upstream config/parked-gate-wake armed + paused + gate
+  wakes in 25s: 3 (gate wakes: 2)
     check: ask-user gate parked: task=wg run=01RUN step=test
-    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.psGtDF/state/wg.status
-    check: validation gate after done: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77ad4350949d3a5d4f0402d2005b7d45cf02972498b628dd480940cb267 · run: 01RUN
-    stale: fm-lab-gatewake-99750-16102:w1:p1
+    signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.R4ys25/state/wg.status
+    check: validation gate after paused: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77ad4350949d3a5d4f0402d2005b7d45cf02972498b628dd480940cb267 · run: 01RUN
 == pane
 finished, awaiting review
 
-01M93KM84Y527VC83TTF90A59H on  HEAD (cf38ebb) [?]
+wt on  fm/feat-dlv
 ❯
