@@ -1,0 +1,23 @@
+### config/rex-durable-lease ABSENT
+crew-harness
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+spawned t-off harness=sleep kind=ship mode=local-only yolo=off window=01a243f3-ce0d-73e4-8cfd-bba638488c48:01a243f3-ce0d-76d9-a3fa-55ff90aed072 worktree=/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj
+spawn rc=0
+meta worktree=/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj
+block process view: {"foreground":{"name":"coreutils","cwd":"/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj"},"ancestors":["zsh","treehouse","zsh","login"]}
+$ treehouse status
+base  main  (repository default)
+pool  1/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     in-use       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)
+                   zsh (81037), coreutils (82583)
+--- Rex server stop
+$ treehouse status
+base  main  (repository default)
+pool  1/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     available    /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)
+$ treehouse get --lease --lease-holder other-task
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj. Run 'treehouse return /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj' to release it.
+/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj
+RESULT: other task took t-off's recorded copy
+🌳 Worktree returned to pool.

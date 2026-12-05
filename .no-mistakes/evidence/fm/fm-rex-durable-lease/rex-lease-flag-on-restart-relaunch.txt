@@ -1,0 +1,71 @@
+### config/rex-durable-lease PRESENT
+crew-harness
+rex-durable-lease
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj. Run 'treehouse return /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj' to release it.
+spawned t-on harness=sleep kind=ship mode=local-only yolo=off window=01a243f3-ce0d-73e4-8cfd-bba638488c48:01a243f4-1769-75ff-9886-2bd106fcfa63 worktree=/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj
+spawn rc=0
+meta worktree=/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj
+block process view: {"foreground":{"name":"coreutils","cwd":"/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj"},"ancestors":["zsh","login"]}
+$ treehouse status
+base  main  (repository default)
+pool  2/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     in-use       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)
+                   zsh (84955)
+2     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)  (held by t-on)
+                   zsh (85792), coreutils (87073)
+--- Rex server stop
+$ treehouse status
+base  main  (repository default)
+pool  2/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     available    /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)
+2     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)  (held by t-on)
+$ treehouse get --lease --lease-holder other-task
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj. Run 'treehouse return /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj' to release it.
+/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj
+RESULT: other task got a different copy
+$ treehouse status
+base  main  (repository default)
+pool  2/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)  (held by other-task)
+2     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)  (held by t-on)
+--- Rex server restart (same socket and state dir)
+restored block:
+block process view: {"foreground":{"name":"zsh","cwd":"/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj"},"ancestors":["login"]}
+$ fm-spawn.sh t-on --relaunch
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: unknown harness 'sleep'; pass a raw launch command to use an unverified adapter
+relaunch rc=1
+meta worktree=/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj
+block process view: {"foreground":{"name":"zsh","cwd":"/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj"},"ancestors":["login"]}
+$ treehouse status
+base  main  (repository default)
+pool  2/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)  (held by other-task)
+                   zsh (87275)
+2     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)  (held by t-on)
+                   zsh (87274)
+$ fm-spawn.sh t-on --relaunch --harness "sleep 3600"
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+spawned t-on harness=sleep kind=ship mode=local-only yolo=off window=01a243f3-ce0d-73e4-8cfd-bba638488c48:01a243f4-1769-75ff-9886-2bd106fcfa63 worktree=/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj
+relaunch rc=0
+meta worktree=/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj
+block process view: {"foreground":{"name":"coreutils","cwd":"/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj"},"ancestors":["zsh","login"]}
+$ treehouse status
+base  main  (repository default)
+pool  2/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)  (held by other-task)
+                   zsh (87275)
+2     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)  (held by t-on)
+                   zsh (87274), coreutils (91878)

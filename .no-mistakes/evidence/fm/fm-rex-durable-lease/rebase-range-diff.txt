@@ -1,0 +1,54 @@
+upstream main (gh api): c136fa75c856eb1bbe9556dcd734c66b10728592
+HEAD: f5c72c883e6d890b3a29024d694c4aafa4474d15
+HEAD contains upstream main
+$ git range-diff bf05a4fc..4aa4755b c136fa75..HEAD
+1:  68ce95be ! 1:  00b5a1a5 feat(spawn): lease the Rex task copy durably
+    @@ bin/fm-spawn.sh: spawn_send_key() { # <target> <key>
+     +# top-level shell itself. A lease outlives its pane, so an aborted spawn returns
+     +# it (spawn_abort_cleanup) and bin/fm-teardown.sh returns it for a finished task.
+     +spawn_lease_slot() {
+    -   WT=$(cd "$PROJ_ABS" && treehouse get --lease --lease-holder "$ID") || {
+    +   WT=$(cd "$PROJ_ABS" && spawn_treehouse get --lease --lease-holder "$ID") || {
+          echo "error: treehouse get --lease failed to lease a worktree for $ID from $PROJ_ABS; $(spawn_endpoint_hint)" >&2
+          exit 1
+        }
+    @@ bin/fm-spawn.sh: elif [ "$KIND" != secondmate ] && [ "$BACKEND" != orca ]; then
+     +  elif [ "$BACKEND" = herdr ] || [ "$BACKEND" = rex ]; then
+     +    spawn_lease_slot
+        else
+    -     spawn_send_text_line "$WT_TARGET" 'treehouse get'
+    - 
+    +     if [ -n "$SPAWN_TREEHOUSE_ROOT" ]; then
+    +       spawn_send_text_line "$WT_TARGET" "treehouse --root $(shell_quote "$SPAWN_TREEHOUSE_ROOT") get"
+     @@ bin/fm-spawn.sh: elif [ "$KIND" != secondmate ] && [ "$BACKEND" != orca ]; then
+          fi
+        fi
+2:  7ae7bfc0 < -:  -------- no-mistakes(ci): Add duration hint for Rex lease test
+-:  -------- > 2:  f46fff42 no-mistakes(ci): Add duration hint for Rex lease test
+3:  4aa4755b ! 3:  f5c72c88 feat(spawn): gate the Rex durable lease on config/rex-durable-lease
+    @@ bin/fm-spawn.sh: elif [ "$KIND" != secondmate ] && [ "$BACKEND" != orca ]; then
+     +  elif spawn_leases_slot_durably; then
+          spawn_lease_slot
+        else
+    -     spawn_send_text_line "$WT_TARGET" 'treehouse get'
+    +     if [ -n "$SPAWN_TREEHOUSE_ROOT" ]; then
+     @@ bin/fm-spawn.sh: elif [ "$KIND" != secondmate ] && [ "$BACKEND" != orca ]; then
+          fi
+        fi
+    @@ docs/configuration.md: Start with the directory layout, then use the setting ref
+      | Firstmate's code, private files, or project location | [FM_HOME](#fm_home) and [operational home layout](#operational-home-layout-and-state) |
+     -| Task windows and worker tools | [Runtime backend](#runtime-backend-configbackend--fm_backend) and [harness support](#harness-support) |
+     +| Task windows and worker tools | [Runtime backend](#runtime-backend-configbackend--fm_backend), [harness support](#harness-support), and the [Rex durable lease](#rex-durable-lease-configrex-durable-lease) |
+    - | Worker permissions, accounts, or environment | [Codex approval review](#codex-automatic-approval-review), [Claude permission mode](#claude-permission-mode-configclaude-permission-mode), [Codex permission mode](#codex-permission-mode-configcodex-permission-mode), [persistent managed-policy failover](#persistent-managed-policy-failover), [worker account pin](#worker-account-pin-configclaude-account-configpi-account), [several Claude accounts](#several-claude-accounts-configclaude-accounts), [worker tool exclusions](#worker-tool-exclusions-configcrew-exclude-tools), [worker launch environment](#worker-launch-environment-configlaunch-env-allowlist), and its [Orca environment source](#orca-environment-source-configlaunch-env-tmux-session) |
+    - | Backlog, preferences, and memory | [Backlog backend](#backlog-backend-taskstoml--configbacklog-backend), [captain preferences](#captain-preferences-datacaptainmd--datacaptain-sharedmd), [external memory tiers](#external-memory-tiers-memory-layering-section), [record export](#record-export-configrecord-export-root), and [startup memory budget](#startup-memory-budget-configstartup-memory-budget) |
+    - | Supervision and presentation | [Pi supervision branch](#pi-supervision-branch), [supervision host](#supervision-host-configsupervision-host), [Codex native Stop park](#codex-native-stop-park-configcodex-stop-park), [warm-cache compaction](#warm-cache-compaction-configwarm-compact), and [Calm preference](#calm-preference-configcalm) |
+    -@@ docs/configuration.md: With it present, ship and scout briefs gain the `# Waiting` section and the fore
+    - With the file absent, generated briefs omit the waiting section and the no-poll inbox line, the drive text backgrounds the call, recovery sends during an open decision, and a fire-and-forget steer is not owed a retry ring.
+    + | Worker permissions, accounts, or environment | [Codex approval review](#codex-automatic-approval-review), [Claude permission mode](#claude-permission-mode-configclaude-permission-mode), [Codex permission mode](#codex-permission-mode-configcodex-permission-mode), [persistent managed-policy failover](#persistent-managed-policy-failover), [worker account pin](#worker-account-pin-configclaude-account-configpi-account), [several Claude accounts](#several-claude-accounts-configclaude-accounts), [several Codex accounts](#several-codex-accounts-configcodex-accounts), [worker tool exclusions](#worker-tool-exclusions-configcrew-exclude-tools), [worker launch environment](#worker-launch-environment-configlaunch-env-allowlist), and its [Orca environment source](#orca-environment-source-configlaunch-env-tmux-session) |
+    + | Backlog, preferences, and memory | [Backlog backend](#backlog-backend-taskstoml--configbacklog-backend), [captain preferences](#captain-preferences-datacaptainmd--datacaptain-sharedmd), [external memory tiers](#external-memory-tiers-memory-layering-section), [record export](#record-export-configrecord-export-root), [startup memory budget](#startup-memory-budget-configstartup-memory-budget), and [stow guard](#stow-guard-configstow-guard) |
+    + | Supervision and presentation | [Pi supervision branch](#pi-supervision-branch), [supervision host](#supervision-host-configsupervision-host), [Codex native Stop park](#codex-native-stop-park-configcodex-stop-park), [warm-cache compaction](#warm-cache-compaction-configwarm-compact), [freshness gate](#freshness-gate-configfm-ask-freshness), and [Calm preference](#calm-preference-configcalm) |
+    +@@ docs/configuration.md: With the file absent, spawn sends the lines unchanged.
+    + Spawn reads the flag at each launch, so creating or removing it needs no restart.
+      The flag is a home-local preference and is not inherited by secondmate homes.
+      
+     +## Rex durable lease (config/rex-durable-lease)

@@ -1,0 +1,69 @@
+### abort A: leased copy is dirty (injected untracked file)
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj. Run 'treehouse return /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj' to release it.
+error: pooled worktree '/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj' is not clean; refusing to discard uncommitted work while refreshing its base
+warning: the worktree /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj stays leased to t-ab-dirty after the failed spawn; once inspected, run 'treehouse return --force /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj' from /private/tmp/fmrx.UbbgqI/lab/projects/proj
+spawn rc=1
+$ treehouse status
+base  main  (repository default)
+pool  2/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)  (held by t-abort-dirty)
+                   coreutils (906), zsh (98986)
+2     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)  (held by t-ab-dirty)
+"/private/tmp/fmrx.UbbgqI/lab/state/t-ab-dirty.meta": No such file or directory (os error 2)
+
+### abort B: launch delivery fails (injected), copy clean
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/3/proj. Run 'treehouse return /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/3/proj' to release it.
+spawned t-ab-send harness=sleep kind=ship mode=local-only yolo=off window=01a243f3-ce0d-73e4-8cfd-bba638488c48:01a243f5-3611-7e6f-a161-20c55fac7f87 worktree=/private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/3/proj
+spawn rc=0
+$ treehouse status
+base  main  (repository default)
+pool  3/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)  (held by t-abort-dirty)
+                   coreutils (906), zsh (98986)
+2     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)  (held by t-ab-dirty)
+3     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/3/proj  (detached)  (held by t-ab-send)
+                   zsh (5295), coreutils (6731)
+/private/tmp/fmrx.UbbgqI/lab/state/t-ab-send.meta
+open task blocks:
+fm-firstmate-2e7f414d-t-abort-dirty
+fm-firstmate-2e7f414d-t-ab-dirty
+fm-firstmate-2e7f414d-t-ab-send
+
+### abort B: launch delivery fails (injected at the rex CLI), copy clean
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj. Run 'treehouse return /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj' to release it.
+warning: the worktree /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj stays leased to t-ab-launch after the failed spawn; once inspected, run 'treehouse return --force /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj' from /private/tmp/fmrx.UbbgqI/lab/projects/proj
+warning: leaving task t-ab-launch's slot claim on /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj in place; the Treehouse project lock is no longer held, so the next spawn's claim replaces it
+spawn rc=1
+$ treehouse status
+base  main  (repository default)
+pool  3/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)  (held by t-ab-launch)
+                   zsh (19807)
+2     available    /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)
+3     available    /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/3/proj  (detached)
+"/private/tmp/fmrx.UbbgqI/lab/state/t-ab-launch.meta": No such file or directory (os error 2)
+blocks labelled for the task still open: 1
+
+### abort C: launch never delivered, spawn closes the block, copy clean (polytoken model listing stubbed; send failure injected)
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj. Run 'treehouse return /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj' to release it.
+error: polytoken global config '/private/tmp/fmrx.UbbgqI/uhome/.config/polytoken/config.yaml' is missing; a polytoken worker needs the operator's providers and credentials mirrored into its per-task config dir, and none exists to mirror
+error: could not arm the polytoken busy-state wiring for t-ab-gone
+spawn rc=1
+$ treehouse status
+base  main  (repository default)
+pool  3/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     available    /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)
+2     available    /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)
+3     available    /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/3/proj  (detached)
+"/private/tmp/fmrx.UbbgqI/lab/state/t-ab-gone.meta": No such file or directory (os error 2)
+block close -s session:01a243f3-ce0d-73e4-8cfd-bba638488c48 block:01a243f6-49b1-796e-9dc0-5c30fe993f17

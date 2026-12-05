@@ -1,0 +1,16 @@
+$ fm-teardown.sh t-on
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrx.UbbgqI/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for t-on: 87274 91878
+teardown: force-killing leaked worktree process(es) for t-on: 87274
+🌳 Worktree returned to pool.
+teardown t-on complete (window 01a243f3-ce0d-73e4-8cfd-bba638488c48:01a243f4-1769-75ff-9886-2bd106fcfa63, worktree /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj)
+Backlog: t-on just finished (this home keeps no markdown backlog at /private/tmp/fmrx.UbbgqI/lab/data/backlog.md). Update /private/tmp/fmrx.UbbgqI/lab/data/backlog.md - move t-on to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+teardown rc=0
+$ treehouse status
+base  main  (repository default)
+pool  2/4 worktrees  (max_trees from repo config /private/tmp/fmrx.UbbgqI/lab/projects/proj/treehouse.toml)
+1     leased       /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/1/proj  (detached)  (held by other-task)
+                   zsh (87275)
+2     available    /private/tmp/fmrx.UbbgqI/pool/.treehouse/proj-136c5b/2/proj  (detached)
+"/private/tmp/fmrx.UbbgqI/lab/state/t-on.meta": No such file or directory (os error 2)
