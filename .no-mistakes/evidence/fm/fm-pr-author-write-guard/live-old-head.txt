@@ -1,0 +1,65 @@
+foreign=https://github.com/kunchenguid/firstmate/pull/8949 thread=PRRT_kwDOS4Me3c6-uJ2u
+## guard off, foreign PR comment
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8949 comment --body-file $TMP/body.md
+      [write intercepted, not sent] GH_HOST=github.com gh pr comment https://github.com/kunchenguid/firstmate/pull/8949 --body-file $TMP/body.md
+  exit=0
+## guard on, foreign PR comment
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8949 comment --body-file $TMP/body.md
+  fm-pr-write: refused: https://github.com/kunchenguid/firstmate/pull/8949 is by jaig-in, not Azd325, and no task of this home opened it; park this write as an owner decision
+  exit=3
+## guard on, foreign PR resolve-thread
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8949 resolve-thread PRRT_kwDOS4Me3c6-uJ2u
+  fm-pr-write: refused: https://github.com/kunchenguid/firstmate/pull/8949 is by jaig-in, not Azd325, and no task of this home opened it; park this write as an owner decision
+  exit=3
+## guard on, own PR edit
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8468 edit --title Fix 12 --body-file $TMP/body.md
+      [write intercepted, not sent] GH_HOST=github.com gh pr edit https://github.com/kunchenguid/firstmate/pull/8468 --title Fix 12 --body-file $TMP/body.md
+  exit=0
+## guard on, own PR review
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8468 review --comment --body-file $TMP/body.md
+      [write intercepted, not sent] GH_HOST=github.com gh pr review https://github.com/kunchenguid/firstmate/pull/8468 --comment --body-file $TMP/body.md
+  exit=0
+## guard on, own PR with thread of another PR
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8468 resolve-thread PRRT_kwDOS4Me3c6-uJ2u
+  fm-pr-write: refused: thread PRRT_kwDOS4Me3c6-uJ2u does not belong to https://github.com/kunchenguid/firstmate/pull/8468; park this write as an owner decision
+  exit=3
+## guard on, own PR, inherited foreign GH_HOST
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8468 comment --body-file $TMP/body.md
+      [write intercepted, not sent] GH_HOST=github.com gh pr comment https://github.com/kunchenguid/firstmate/pull/8468 --body-file $TMP/body.md
+  exit=0
+## guard on, unreadable account
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8468 comment --body-file $TMP/body.md
+  fm-pr-write: refused: could not read the account gh is signed in as on github.com; park this write as an owner decision
+  exit=3
+## guard on, nonexistent PR
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/99999999 comment --body-file $TMP/body.md
+  fm-pr-write: refused: could not read the author of https://github.com/kunchenguid/firstmate/pull/99999999; park this write as an owner decision
+  exit=3
+## guard on, foreign PR recorded by a home task
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8949 comment --body-file $TMP/body.md
+      [write intercepted, not sent] GH_HOST=github.com gh pr comment https://github.com/kunchenguid/firstmate/pull/8949 --body-file $TMP/body.md
+  exit=0
+## guard on, matching thread on recorded PR
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8949 resolve-thread PRRT_kwDOS4Me3c6-uJ2u
+      [write intercepted, not sent] GH_HOST=github.com gh api graphql -f query=mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { id } } } -f id=PRRT_kwDOS4Me3c6-uJ2u
+  exit=0
+## merge action
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8468 merge
+  fm-pr-write: unknown action: merge
+  fm-pr-write: usage: fm-pr-write.sh <pr-url> edit|comment|review|resolve-thread ... (see --help)
+  exit=2
+## stray second PR target
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8468 edit --title x https://github.com/kunchenguid/firstmate/pull/8949
+  fm-pr-write: unknown option for edit: https://github.com/kunchenguid/firstmate/pull/8949
+  fm-pr-write: usage: fm-pr-write.sh <pr-url> edit|comment|review|resolve-thread ... (see --help)
+  exit=2
+## repo override option
+  $ fm-pr-write.sh https://github.com/kunchenguid/firstmate/pull/8468 comment --body-file $TMP/body.md --repo o/r
+  fm-pr-write: comment needs exactly --body-file <path>
+  fm-pr-write: usage: fm-pr-write.sh <pr-url> edit|comment|review|resolve-thread ... (see --help)
+  exit=2
+## non-GitHub URL
+  $ fm-pr-write.sh https://gitlab.com/o/r/-/merge_requests/1 comment --body-file $TMP/body.md
+  fm-pr-write: not a GitHub pull request URL: https://gitlab.com/o/r/-/merge_requests/1
+  fm-pr-write: usage: fm-pr-write.sh <pr-url> edit|comment|review|resolve-thread ... (see --help)
+  exit=2
