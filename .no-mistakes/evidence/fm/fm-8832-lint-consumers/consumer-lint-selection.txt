@@ -1,0 +1,34 @@
+full set size on this tree: 628
+default (unset/0/true) for fm-busy-lib change: list+stderr byte-identical to base commit script: yes
+setting=1 for fm-busy-lib change:
+fm-lint.sh: a sourced helper changed; using consumer lint (133 roots)
+real narrowed ShellCheck run:
+rc=0 secs=1545
+## helper deleted
+rc=0 roots=132
+fm-lint.sh: a sourced helper changed; using consumer lint (132 roots)
+## helper renamed
+rc=0 roots=133
+fm-lint.sh: a sourced helper changed; using consumer lint (133 roots)
+## CI=true
+rc=0 roots=628
+## --changed
+fm-lint.sh: a sourced helper changed; using full canonical lint
+roots=628
+## lint definition changed
+rc=0 roots=628
+fm-lint.sh: lint definition files changed; using full canonical lint
+## on main
+rc=0 roots=628
+## unresolvable directive: # shellcheck source=$dep
+rc=0 roots=629
+fm-lint.sh: a sourced helper changed and a source target is unresolved (bin/zz-probe.sh: $dep); using full canonical lint
+## unresolvable directive: # shellcheck source=bin/nope.sh
+rc=0 roots=629
+fm-lint.sh: a sourced helper changed and a source target is unresolved (bin/zz-probe.sh: bin/nope.sh); using full canonical lint
+## unresolvable directive: # shellcheck disable=SC1091 source=bin/fm-busy-lib.sh
+rc=0 roots=629
+fm-lint.sh: a sourced helper changed and a source target is unresolved (bin/zz-probe.sh: unsupported directive form); using full canonical lint
+## unresolvable directive: #shellcheck source=bin/fm-busy-lib.sh
+rc=0 roots=629
+fm-lint.sh: a sourced helper changed and a source target is unresolved (bin/zz-probe.sh: unsupported directive form); using full canonical lint

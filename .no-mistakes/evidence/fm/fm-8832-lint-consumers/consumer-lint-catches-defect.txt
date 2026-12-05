@@ -1,0 +1,26 @@
+bin/zz-helper.sh drops zz_value; bin/zz-far.sh (unchanged, two hops away) still reads it
+## FM_LINT_CONSUMERS_ONLY=1 --list-files
+fm-lint.sh: a sourced helper changed; using consumer lint (3 roots)
+bin/zz-far.sh
+bin/zz-helper.sh
+bin/zz-mid.sh
+## FM_LINT_CONSUMERS_ONLY=0 --list-files
+fm-lint.sh: a sourced helper changed; using full canonical lint
+bin/fm-account-quota-lib.sh
+bin/fm-afk-contract.sh
+bin/fm-afk-launch.sh
+bin/fm-afk-return.sh
+## FM_LINT_CONSUMERS_ONLY=1 real run
+fm-lint.sh: a sourced helper changed; using consumer lint (3 roots)
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+
+In bin/zz-far.sh line 4:
+echo "$zz_value"
+      ^-------^ SC2154 (warning): zz_value is referenced but not assigned.
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2154 -- zz_value is referenced but not as...
+fm-lint-workflows.sh: actionlint 1.7.12 (pinned 1.7.12)
+fm-lint-workflows.sh: 3 workflow files valid
+rc=1 secs=27

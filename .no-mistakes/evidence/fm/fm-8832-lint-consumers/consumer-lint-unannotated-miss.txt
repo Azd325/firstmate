@@ -1,0 +1,7 @@
+FM_LINT_CONSUMERS_ONLY=1, change to bin/fm-wake-lib.sh (broken with a parse error to see which roots ShellCheck follows into it)
+fm-lint.sh: a sourced helper changed; using consumer lint (133 roots)
+tests/fm-control.test.sh in narrowed set: no
+tests/fm-control-relaunch.test.sh in narrowed set: no
+tests/fm-spawn-herdr-lease.test.sh in narrowed set: no
+ShellCheck --external-sources SC1094 (followed broken helper) count: fm-control 1, fm-control-relaunch 2, fm-spawn-herdr-lease 1
+Each uses an unannotated: . "$ROOT/bin/fm-wake-lib.sh" (lines 850, 2474, 401)
