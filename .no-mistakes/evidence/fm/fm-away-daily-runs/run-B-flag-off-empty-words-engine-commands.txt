@@ -1,0 +1,10 @@
+$ bin/fm-wake-drain.sh; echo "exit=$?"
+$ cd /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.OTUjmR/state && ls -la . && echo ---- && cat tick.check.sh; echo ----; grep -rn "unauthenticated state checks" ~/.no-mistakes/worktrees/f65fc89d95c5/01M9JZTRX8KE1RW1JAP2DH71JH/bin | head
+$ cd ~/.no-mistakes/worktrees/f65fc89d95c5/01M9JZTRX8KE1RW1JAP2DH71JH && bin/fm-branch-report.sh --help
+$ cd ~/.no-mistakes/worktrees/f65fc89d95c5/01M9JZTRX8KE1RW1JAP2DH71JH && bin/fm-branch-report.sh --task fleet --verdict captain --summary "A scheduled check script in this home (state/tick.check.sh) was rejected as unauthenticated, so it is not running. I read it without running it: it only prints a one-time 'daily tick: review held items whose date has arrived' reminder and creates a marker file, but I can't tell who added it. I left it untouched (not run, trusted, or removed); on your return, decide whether to register it properly or remove it. Until then that reminder will not fire." && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 28106.1797008372.0yjrrm
+> I handled the wake and reported it as one for you to decide on when you return.
+
+`state/tick.check.sh` was rejected as unauthenticated, so its reminder won't fire for now. I read it without running it. It only prints a one-time "daily tick: review held items" message and creates a marker file, but I can't tell who added it. I didn't run, trust or remove it.
+
+I recorded the report and then ran the acknowledgement for this wake. I claimed no task leases, so there were none to release.
+$ bin/fm-wake-drain.sh; echo "exit=$?"

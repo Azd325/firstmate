@@ -1,0 +1,11 @@
+$ bin/fm-wake-drain.sh
+$ cd /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.yERvB4/state && ls -la . && echo ---- && cat tick.check.sh; echo ----; cat tick.meta 2>/dev/null; grep -rn "unauthenticated state checks" ~/.no-mistakes/worktrees/f65fc89d95c5/01M9JZTRX8KE1RW1JAP2DH71JH/bin | head
+$ cd ~/.no-mistakes/worktrees/f65fc89d95c5/01M9JZTRX8KE1RW1JAP2DH71JH && bin/fm-branch-report.sh --help
+$ cd ~/.no-mistakes/worktrees/f65fc89d95c5/01M9JZTRX8KE1RW1JAP2DH71JH && bin/fm-branch-report.sh --task fleet --verdict captain --summary "A custom check script, tick.check.sh, in this home was rejected as unauthenticated, so the watcher did not accept it. It reads as a once-a-day reminder to review held items; I read it but did not run, trust, change or remove it, and started nothing. Until you or the main session approve and register it, or remove it, that reminder cannot be relied on." && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 28356.1797008373.CeJIxa
+> I reported the rejected `tick.check.sh` to the main session as a captain item and acknowledged the wake. It waits for your return.
+
+- **What happened:** the watcher rejected the script as unauthenticated.
+- **What it appears to do:** from reading it, it prints a one-time reminder to review held items whose date has arrived.
+- **What I did:** I read it but did not run, approve, change or remove it. I started no new work, in line with your away instruction.
+- **What you need to decide:** have the script approved and registered, or remove it. Until then, don't rely on that reminder.
+$ bin/fm-wake-drain.sh
