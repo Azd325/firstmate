@@ -1,0 +1,18 @@
+== BASE bin/fm-backend.sh, new test, /bin/bash
+ok - indexed lookups match the full scan, including last-value and first-meta order
+ok - an earlier meta created after the build wins over the cached hit
+ok - an earlier meta written in the stamp's mtime tick wins over the cached hit
+ok - an earlier meta older than the stamp wins over the cached hit
+ok - the index falls back to the scan for rewritten, removed, new, and foreign records
+ok - removing an earlier meta keeps later cached hits
+not ok - one cached lookup took 11361ms against a 149ms build of 1000 records
+exit=1
+== BASE bin/fm-backend.sh, new test, bash
+ok - indexed lookups match the full scan, including last-value and first-meta order
+ok - an earlier meta created after the build wins over the cached hit
+ok - an earlier meta written in the stamp's mtime tick wins over the cached hit
+ok - an earlier meta older than the stamp wins over the cached hit
+ok - the index falls back to the scan for rewritten, removed, new, and foreign records
+ok - removing an earlier meta keeps later cached hits
+not ok - one cached lookup took 4436ms against a 111ms build of 1000 records
+exit=1

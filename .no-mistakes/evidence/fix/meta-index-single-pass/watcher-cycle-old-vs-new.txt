@@ -1,0 +1,12 @@
+== BASE: 300 records
+full cycle 1 took 348.1s
+full cycle 2 took 358.5s
+watcher exit=0 after 379s
+signal: $LAB/state/t1299.status
+leftover index stamps: 0
+== HEAD: 300 records
+full cycle 1 took 75.2s
+full cycle 2 took 62.2s
+watcher exit=0 after 67s
+signal: $LAB/state/t1299.status
+leftover index stamps: 0

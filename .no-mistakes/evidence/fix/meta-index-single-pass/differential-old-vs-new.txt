@@ -1,0 +1,4 @@
+bash=3.2.57(1)-release LC_ALL=C rounds=150 answers=14400 hits=2360 fallbacks=4840 differing_rounds=0
+bash=3.2.57(1)-release LC_ALL=en_US.UTF-8 rounds=150 answers=14400 hits=2415 fallbacks=4785 differing_rounds=0
+bash=5.3.20(1)-release LC_ALL=C rounds=150 answers=14400 hits=2239 fallbacks=4961 differing_rounds=0
+bash=5.3.20(1)-release LC_ALL=en_US.UTF-8 rounds=150 answers=14400 hits=2245 fallbacks=4955 differing_rounds=0
