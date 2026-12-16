@@ -1,0 +1,141 @@
+=== bun-named-base (real omp 19.6.1, bun package; firstmate bin: base b7134097; local fake model server)
+--- process ancestry of this bash call
+76180 76178 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/base/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-named-base.txt
+76178 75667 /nix/store/df87wcak006a4yclzs08mds8al2g5jch-bun-1.4.5/bin/bun /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/home/.omp/run/daemon/services/6248c8647bf424ba/lockprobe/shell.sh -- /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-
+75667     1 /nix/store/df87wcak006a4yclzs08mds8al2g5jch-bun-1.4.5/bin/bun /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_daemon
+--- fm-lock.sh
+error: cannot locate harness process in ancestry
+exit=1
+lockfile=
+--- fm-lock.sh status
+lock: free
+
+=== bun-named-head (real omp 19.6.1, bun package; firstmate bin: target c3f33d55; local fake model server)
+--- process ancestry of this bash call
+76967 76959 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-named-head.txt
+76959 76419 /nix/store/df87wcak006a4yclzs08mds8al2g5jch-bun-1.4.5/bin/bun /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/home/.omp/run/daemon/services/6248c8647bf424ba/lockprobe/shell.sh -- /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-
+76419     1 /nix/store/df87wcak006a4yclzs08mds8al2g5jch-bun-1.4.5/bin/bun /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_daemon
+--- fm-lock.sh
+error: cannot locate harness process in ancestry: this command runs under an omp daemon worker (a bash call with `name`), whose ancestry belongs to whichever omp started that shared worker; rerun it as an ordinary bash call without `name`
+exit=1
+lockfile=
+--- fm-lock.sh status
+lock: free
+
+=== bun-liveparent-base (real omp 19.6.1, bun package; firstmate bin: base b7134097; local fake model server)
+--- process ancestry of this bash call
+34137 34134 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/base/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-liveparent-base.txt.inner
+34134 34133 bun /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/empty.sh -- /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/base/bin /var/folders/m7/v02n8pqn167dn42
+34133 34061 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/nested.sh /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/base/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-liveparent-base.txt
+34061 34060 bun /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/.bin/omp --model fake/m --yolo
+--- fm-lock.sh
+lock acquired: harness pid 34061
+exit=0
+lockfile=34061
+--- fm-lock.sh status
+lock: held by live harness pid 34061
+
+=== bun-liveparent-head (real omp 19.6.1, bun package; firstmate bin: target c3f33d55; local fake model server)
+--- process ancestry of this bash call
+33873 33871 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-liveparent-head.txt.inner
+33871 33870 bun /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/empty.sh -- /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/
+33870 33517 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/nested.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-liveparent-head.txt
+33517 33516 bun /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/.bin/omp --model fake/m --yolo
+--- fm-lock.sh
+error: cannot locate harness process in ancestry: this command runs under an omp daemon worker (a bash call with `name`), whose ancestry belongs to whichever omp started that shared worker; rerun it as an ordinary bash call without `name`
+exit=1
+lockfile=
+--- fm-lock.sh status
+lock: free
+
+=== bun-plain-head (real omp 19.6.1, bun package; firstmate bin: target c3f33d55; local fake model server)
+--- process ancestry of this bash call
+77173 77099 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-plain-head.txt
+77099 77098 bun /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/.bin/omp --model fake/m --yolo
+--- fm-lock.sh
+lock acquired: harness pid 77099
+exit=0
+lockfile=77099
+--- fm-lock.sh status
+lock: held by live harness pid 77099
+
+=== bun-token-message (real omp 19.6.1, bun package; firstmate bin: target c3f33d55; local fake model server)
+--- process ancestry of this bash call
+77388 77377 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-token-message.txt
+77377 77376 bun /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/.bin/omp --model fake/m --yolo __omp_worker_daemon_broker
+--- fm-lock.sh
+lock acquired: harness pid 77377
+exit=0
+lockfile=77377
+--- fm-lock.sh status
+lock: held by live harness pid 77377
+
+=== bun-token-message-named (real omp 19.6.1, bun package; firstmate bin: target c3f33d55; local fake model server)
+--- process ancestry of this bash call
+78975 78973 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-token-message-named.txt
+78973 77695 /nix/store/df87wcak006a4yclzs08mds8al2g5jch-bun-1.4.5/bin/bun /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/home/.omp/run/daemon/services/6248c8647bf424ba/lockprobe/shell.sh -- /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-
+77695     1 /nix/store/df87wcak006a4yclzs08mds8al2g5jch-bun-1.4.5/bin/bun /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_daemon
+--- fm-lock.sh
+error: cannot locate harness process in ancestry: this command runs under an omp daemon worker (a bash call with `name`), whose ancestry belongs to whichever omp started that shared worker; rerun it as an ordinary bash call without `name`
+exit=1
+lockfile=
+--- fm-lock.sh status
+lock: free
+
+=== bun-spaced-named-head (real omp 19.6.1, bun package; firstmate bin: target c3f33d55; local fake model server)
+--- process ancestry of this bash call
+83734 83731 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/bun-spaced-named-head.txt
+83731 79129 /nix/store/df87wcak006a4yclzs08mds8al2g5jch-bun-1.4.5/bin/bun /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/Agent Tools/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/home/.omp/run/daemon/services/6248c8647bf424ba/lockprobe/shell.sh -- /var/folders/m7/v02n8pqn167dn42b0vdb3l4h
+79129     1 /nix/store/safb0fbqdllmf7pzkik8jb5jsjhcqd9j-omp-19.6.1/lib/omp/omp __omp_worker_daemon
+--- fm-lock.sh
+error: cannot locate harness process in ancestry: this command runs under an omp daemon worker (a bash call with `name`), whose ancestry belongs to whichever omp started that shared worker; rerun it as an ordinary bash call without `name`
+exit=1
+lockfile=
+--- fm-lock.sh status
+lock: free
+
+=== bun-pinned-head (real omp 19.6.1, bun package; firstmate bin: target c3f33d55; local fake model server)
+live bun worker pid=36324: bun /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/pkg/node_modules/@oh-my-pi/pi-coding-agent/dist/cli.js __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/empty.sh -- sleep 40
+--- status with lock pinned to worker
+lock: stale (pid 36324 dead or not a harness)
+--- acquire from the session over the pinned lock
+lock acquired: harness pid 36016
+exit=0
+lockfile=36016
+worker still alive
+
+=== compiled-named-base (real omp 19.6.1, compiled nix binary; firstmate bin: base b7134097; local fake model server)
+--- process ancestry of this bash call
+81078 81075 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/base/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/compiled-named-base.txt
+81075 79129 /nix/store/safb0fbqdllmf7pzkik8jb5jsjhcqd9j-omp-19.6.1/lib/omp/omp __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/home/.omp/run/daemon/services/6248c8647bf424ba/lockprobe/shell.sh -- /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/base/bin /var/folders/m7/v02n8pqn167dn
+79129     1 /nix/store/safb0fbqdllmf7pzkik8jb5jsjhcqd9j-omp-19.6.1/lib/omp/omp __omp_worker_daemon
+--- fm-lock.sh
+error: cannot locate harness process in ancestry: this command runs under an omp daemon worker (a bash call with `name`), whose ancestry belongs to whichever omp started that shared worker; rerun it as an ordinary bash call without `name`
+exit=1
+lockfile=
+--- fm-lock.sh status
+lock: free
+
+=== compiled-named-head (real omp 19.6.1, compiled nix binary; firstmate bin: target c3f33d55; local fake model server)
+--- process ancestry of this bash call
+79546 79544 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/compiled-named-head.txt
+79544 79129 /nix/store/safb0fbqdllmf7pzkik8jb5jsjhcqd9j-omp-19.6.1/lib/omp/omp __omp_worker_shell_process --source /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/home/.omp/run/daemon/services/6248c8647bf424ba/lockprobe/shell.sh -- /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folder
+79129     1 /nix/store/safb0fbqdllmf7pzkik8jb5jsjhcqd9j-omp-19.6.1/lib/omp/omp __omp_worker_daemon
+--- fm-lock.sh
+error: cannot locate harness process in ancestry: this command runs under an omp daemon worker (a bash call with `name`), whose ancestry belongs to whichever omp started that shared worker; rerun it as an ordinary bash call without `name`
+exit=1
+lockfile=
+--- fm-lock.sh status
+lock: free
+
+=== compiled-plain-head (real omp 19.6.1, compiled nix binary; firstmate bin: target c3f33d55; local fake model server)
+--- process ancestry of this bash call
+79772 79676 bash /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/probe.sh {run-worktree}/bin /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.o2s0Hj /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE/compiled-plain-head.txt
+79676 79675 /nix/store/safb0fbqdllmf7pzkik8jb5jsjhcqd9j-omp-19.6.1/lib/omp/omp --model fake/m --yolo
+--- fm-lock.sh
+lock acquired: harness pid 79676
+exit=0
+lockfile=79676
+--- fm-lock.sh status
+lock: held by live harness pid 79676
+

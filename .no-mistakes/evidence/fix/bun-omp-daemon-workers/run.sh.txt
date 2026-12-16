@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# usage: run.sh <tag> <omp-exe> <firstmate-bin> <bash-name|-> <message|-> [extra omp args...]
+W=/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-omp.oTD4SE
+tag=$1 omp=$2 fmbin=$3 name=$4 msg=$5; shift 5
+LAB=$(cat $W/lab)
+rm -f "$LAB/state/.lock" "$LAB/state/.lock-session" "$W/$tag.txt" "$W/$tag.txt.done"
+extra=; [ "$name" = - ] || extra=",\"name\":\"$name\""
+printf '{"command":"%s/probe.sh %s %s %s/%s.txt","i":"probe"%s}' "$W" "$fmbin" "$LAB" "$W" "$tag" "$extra" > $W/srv/call.json
+env -u NO_MISTAKES_GATE -u FM_GATE_REFUSE_BYPASS -u FM_ROOT_OVERRIDE -u FM_STATE_OVERRIDE -u FM_DATA_OVERRIDE -u FM_CONFIG_OVERRIDE -u FM_PROJECTS_OVERRIDE -u PI_CODING_AGENT_DIR -u CLAUDECODE -u CLAUDE_CODE_SESSION_ID -u CLAUDE_PID -u TMUX HOME="$W/home" FM_HOME="$LAB" TERM=xterm-256color \
+  python3 -I $W/tools/drive.py "$W/$tag.pty" "$W/$tag.txt.done" "$msg" "$W/home" "$omp" --model fake/m --yolo "$@"
+echo "=== $tag"; cat "$W/$tag.txt" 2>/dev/null || { echo NO-OUTPUT; sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' "$W/$tag.pty" | tail -c 2000; }
+echo '--- workers alive'; cat "$W/$tag.pty.ps"
+[ -n "${KEEP:-}" ] || { pkill -f "fm-omp.oTD4SE.*__omp_worker"; sleep 1; }
