@@ -1,0 +1,36 @@
+
+ ▀▀█  v1.9.1
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+
+ Warning: No models available. Use /login to log into a provider via OAuth or API key. See:
+
+ /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-pi19.VoOh9S/node_modules/@earendil-works/pi-coding-agent/d
+ ocs/providers.md
+
+ /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-pi19.VoOh9S/node_modules/@earendil-works/pi-coding-agent/d
+ ocs/models.md
+
+ Warning: tmux extended-keys is off. Modified Enter keys may not work. Add `set -g extended-keys on` to ~/.tmux.conf
+ and restart tmux.
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-pi19.VoOh9S/proj
+0.0%/0 (auto)                                                                                                    unknown
