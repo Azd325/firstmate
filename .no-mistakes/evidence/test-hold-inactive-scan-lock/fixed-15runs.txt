@@ -1,0 +1,3 @@
+      1 not ok - frequent progress doorbells starved fm-inactive-reconcile.sh scan: 
+      1 not ok - watcher did not emit check: inactive-outcome under continuous progress doorbells (missing: 'check: inactive-outcome')
+     13 ok - config/watch-fast-wake: frequent progress doorbells cannot starve fm-inactive-reconcile.sh past FM_POLL
