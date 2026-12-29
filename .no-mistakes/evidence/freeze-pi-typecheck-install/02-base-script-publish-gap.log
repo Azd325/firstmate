@@ -1,0 +1,5 @@
+Pi production-consumer typechecks: npm 11.21.3
+npm error code ETARGET
+npm error notarget No matching version found for @aws-sdk/core@^3.999.0.
+npm error notarget In most cases you or one of your dependencies are requesting a package version that doesn't exist.
+npm error A complete log of this run can be found in: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/pt-val.4ToiGb/cache-base3/_logs/2026-12-29T08_16_44_433Z-debug-0.log
