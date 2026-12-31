@@ -1,0 +1,33 @@
+private tmux 3.5a built in the temp dir; values passed with -e; each pane runs command -v before anything else
+
+$ tmux new-session -e PATH=... -e GH_CONFIG_DIR=... -e GH_TOKEN=... 'bash --noprofile --norc pane.sh'
+/opt/homebrew/bin/gh
+~/.local/share/npm-global/bin/gh-axi
+token=placeholder cfg_entries=0
+-> not the fixture; script not run
+
+$ tmux new-session -e PATH=... -e GH_CONFIG_DIR=... -e GH_TOKEN=... 'zsh -l pane.sh'
+/opt/homebrew/bin/gh
+~/.local/share/npm-global/bin/gh-axi
+token=placeholder cfg_entries=0
+-> not the fixture; script not run
+--- fixture call log
+server stopped
+
+=== second run: fixture first on the PATH of the shell that starts tmux, plus the same -e values
+
+$ PATH=<fix>:$PATH tmux new-session -e ... 'bash --noprofile --norc pane.sh'
+<tmp>/fix/gh
+<tmp>/fix/gh-axi
+token=placeholder cfg_entries=0
+-> fixture confirmed; running bootstrap probe
+NEEDS_GH_AUTH
+
+$ PATH=<fix>:$PATH tmux new-session -e ... 'zsh -l pane.sh'
+/opt/homebrew/bin/gh
+<tmp>/fix/gh-axi
+token=placeholder cfg_entries=0
+-> not the fixture; script not run
+--- fixture call log
+gh [signed-out] auth status
+server stopped

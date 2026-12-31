@@ -1,0 +1,7 @@
+$ tests/fm-pr-state.test.sh
+ok lines: 18 exit=0
+$ tests/fm-bootstrap.test.sh
+ok lines: 43 exit=0
+$ tests/fm-pr-state-live-e2e.test.sh
+skip: live: opt-in; set FM_PR_STATE_LIVE_E2E=1 to run
+ok lines: 0 exit=0

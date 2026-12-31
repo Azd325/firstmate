@@ -1,0 +1,16 @@
+$ zsh -c 'command -v gh gh-axi'
+<tmp>/fix/gh
+<tmp>/fix/gh-axi
+$ zsh -lc 'command -v gh gh-axi'
+/opt/homebrew/bin/gh
+<tmp>/fix/gh-axi
+$ zsh -lic 'command -v gh gh-axi'
+/opt/homebrew/bin/gh
+<tmp>/fix/gh-axi
+$ bash -c 'command -v gh gh-axi'
+<tmp>/fix/gh
+<tmp>/fix/gh-axi
+$ bash -lc 'command -v gh gh-axi'
+<tmp>/fix/gh
+<tmp>/fix/gh-axi
+

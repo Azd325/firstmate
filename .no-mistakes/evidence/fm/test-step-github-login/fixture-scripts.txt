@@ -1,0 +1,100 @@
+$ command -v gh gh-axi
+<tmp>/fix/gh
+<tmp>/fix/gh-axi
+
+=== CASE signed-in
+$ FM_BOOTSTRAP_NETWORK=only FM_BOOTSTRAP_DETECT_ONLY=1 bin/fm-bootstrap.sh
+exit=0
+$ FM_BOOTSTRAP_DETECT_ONLY=1 bin/fm-bootstrap.sh
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+exit=0
+$ bin/fm-pr-state.sh https://github.com/fixture-owner/fixture-repo/pull/1
+REQUIRED CHECK: fixture-ci (FAILURE)
+exit=0
+--- fixture call log
+gh [signed-in] auth status
+gh-axi [signed-in] --version
+gh [signed-in] auth status
+gh [signed-in] pr view https://github.com/fixture-owner/fixture-repo/pull/1 --json state,mergedAt,isDraft,headRefOid,author,mergeable,reviewDecision --jq 
+  "state=\(.state | ascii_downcase)",
+  "merged_at=\(.mergedAt // "")",
+  "draft=\(.isDraft)",
+  "head=\(.headRefOid)",
+  "author=\(.author.login)",
+  "mergeability=\(if .mergeable == null or .mergeable == "UNKNOWN" then "unknown" else (.mergeable | ascii_downcase) end)",
+  "review_decision=\(.reviewDecision // "")"
+gh [signed-in] pr checks https://github.com/fixture-owner/fixture-repo/pull/1 --required --json name,state,bucket --jq 
+    .[]
+    | select(.bucket != "pass" and .bucket != "skipping")
+    | "REQUIRED CHECK: \(.name) (\(.state))"
+
+=== CASE signed-out
+$ FM_BOOTSTRAP_NETWORK=only FM_BOOTSTRAP_DETECT_ONLY=1 bin/fm-bootstrap.sh
+NEEDS_GH_AUTH
+exit=0
+$ FM_BOOTSTRAP_DETECT_ONLY=1 bin/fm-bootstrap.sh
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+NEEDS_GH_AUTH
+exit=0
+$ bin/fm-pr-state.sh https://github.com/fixture-owner/fixture-repo/pull/1
+fixture: To get started with GitHub CLI, please run: gh auth login
+fm-pr-state: could not read https://github.com/fixture-owner/fixture-repo/pull/1
+exit=2
+--- fixture call log
+gh [signed-out] auth status
+gh-axi [signed-out] --version
+gh [signed-out] auth status
+gh [signed-out] pr view https://github.com/fixture-owner/fixture-repo/pull/1 --json state,mergedAt,isDraft,headRefOid,author,mergeable,reviewDecision --jq 
+  "state=\(.state | ascii_downcase)",
+  "merged_at=\(.mergedAt // "")",
+  "draft=\(.isDraft)",
+  "head=\(.headRefOid)",
+  "author=\(.author.login)",
+  "mergeability=\(if .mergeable == null or .mergeable == "UNKNOWN" then "unknown" else (.mergeable | ascii_downcase) end)",
+  "review_decision=\(.reviewDecision // "")"
+
+=== CASE unreadable
+$ FM_BOOTSTRAP_NETWORK=only FM_BOOTSTRAP_DETECT_ONLY=1 bin/fm-bootstrap.sh
+NEEDS_GH_AUTH
+exit=0
+$ FM_BOOTSTRAP_DETECT_ONLY=1 bin/fm-bootstrap.sh
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+NEEDS_GH_AUTH
+exit=0
+$ bin/fm-pr-state.sh https://github.com/fixture-owner/fixture-repo/pull/1
+fixture: HTTP 401: Bad credentials
+fm-pr-state: could not read https://github.com/fixture-owner/fixture-repo/pull/1
+exit=2
+--- fixture call log
+gh [unreadable] auth status
+gh-axi [unreadable] --version
+gh [unreadable] auth status
+gh [unreadable] pr view https://github.com/fixture-owner/fixture-repo/pull/1 --json state,mergedAt,isDraft,headRefOid,author,mergeable,reviewDecision --jq 
+  "state=\(.state | ascii_downcase)",
+  "merged_at=\(.mergedAt // "")",
+  "draft=\(.isDraft)",
+  "head=\(.headRefOid)",
+  "author=\(.author.login)",
+  "mergeability=\(if .mergeable == null or .mergeable == "UNKNOWN" then "unknown" else (.mergeable | ascii_downcase) end)",
+  "review_decision=\(.reviewDecision // "")"
+
+=== CASE api-error
+$ bin/fm-pr-state.sh https://github.com/fixture-owner/fixture-repo/pull/1
+fixture: HTTP 502: Bad Gateway
+fm-pr-state: could not read required checks for https://github.com/fixture-owner/fixture-repo/pull/1
+exit=2
+--- fixture call log
+gh [api-error] pr view https://github.com/fixture-owner/fixture-repo/pull/1 --json state,mergedAt,isDraft,headRefOid,author,mergeable,reviewDecision --jq 
+  "state=\(.state | ascii_downcase)",
+  "merged_at=\(.mergedAt // "")",
+  "draft=\(.isDraft)",
+  "head=\(.headRefOid)",
+  "author=\(.author.login)",
+  "mergeability=\(if .mergeable == null or .mergeable == "UNKNOWN" then "unknown" else (.mergeable | ascii_downcase) end)",
+  "review_decision=\(.reviewDecision // "")"
+gh [api-error] pr checks https://github.com/fixture-owner/fixture-repo/pull/1 --required --json name,state,bucket --jq 
+    .[]
+    | select(.bucket != "pass" and .bucket != "skipping")
+    | "REQUIRED CHECK: \(.name) (\(.state))"
+
+GH_CONFIG_DIR entries: 0
