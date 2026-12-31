@@ -1,0 +1,37 @@
+--- 1. base test, main without origin/HEAD (expected: fails)
+checkout: branch=main head=76a8cb17 origin/HEAD=absent
+ok - replayed patch still matches with exactly 500 non-merge PR commits
+not ok - pr-commit-limit-exceeded: read candidate patches past the limit
+exit=1
+--- 2. target test, main without origin/HEAD (expected: passes)
+checkout: branch=main head=022856e0 origin/HEAD=absent
+ok - replayed patch still matches with exactly 500 non-merge PR commits
+ok - more than 500 non-merge PR commits skips patch reads and refuses safely
+exit=0
+--- 3. target test, patches read before limit check (expected: fails)
+checkout: branch=main head=022856e0 origin/HEAD=absent
+ bin/fm-teardown.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git i/bin/fm-teardown.sh w/bin/fm-teardown.sh
+index fe9db8e6..a2d6eaab 100755
+--- i/bin/fm-teardown.sh
++++ w/bin/fm-teardown.sh
+@@ -1730,7 +1730,6 @@ unpushed_patches_are_in_pr_head() {
+   fi
+   candidates=$(git -C "$WT" log --no-merges --max-count=$((limit + 1)) --format=%H "$@" -- 2>/dev/null) || return 1
+   [ -n "$candidates" ] || return 1
+-  [ "$(printf '%s\n' "$candidates" | wc -l)" -le "$limit" ] || return 1
+   pr_patch_ids=$(
+     printf '%s\n' "$candidates" \
+       | while IFS= read -r commit; do
+@@ -1740,6 +1739,7 @@ unpushed_patches_are_in_pr_head() {
+       | sort -u
+   ) || return 1
+   [ -n "$pr_patch_ids" ] || return 1
++  [ "$(printf '%s\n' "$candidates" | wc -l)" -le "$limit" ] || return 1
+   unpushed=$(git -C "$WT" log --format=%H HEAD --not --exclude='no-mistakes/*' --remotes -- 2>/dev/null) || return 1
+   [ -n "$unpushed" ] || return 1
+   while IFS= read -r commit; do
+ok - replayed patch still matches with exactly 500 non-merge PR commits
+not ok - pr-commit-limit-exceeded: read candidate patches past the limit
+exit=1

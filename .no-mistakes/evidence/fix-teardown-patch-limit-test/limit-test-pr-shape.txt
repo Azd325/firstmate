@@ -1,0 +1,4 @@
+checkout: branch=some-feature origin/HEAD=refs/remotes/origin/fix-teardown-patch-limit-test
+ok - replayed patch still matches with exactly 500 non-merge PR commits
+ok - more than 500 non-merge PR commits skips patch reads and refuses safely
+exit=0
