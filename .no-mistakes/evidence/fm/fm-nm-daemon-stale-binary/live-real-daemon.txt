@@ -1,0 +1,56 @@
+/tmp/fmsd.wrUZ9D/old/no-mistakes: replacing existing signature
+no-mistakes version v1.111.0 (58b1505) 2026-12-31T09:56:45Z
+installed: ~/.local/libexec/no-mistakes/mqwws02wbawkar476v50kqi2r8035fzh-no-mistakes-1.111.0/NoMistakes.app/Contents/MacOS/no-mistakes
+no-mistakes version v1.111.0 (58b1505) 2026-12-31T09:56:45Z
+
+=== flag on, no daemon running (rc=0, 1s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+
+--- daemon from /etc/profiles/per-user/~/bin/no-mistakes
+  ● daemon running (pid 8803)
+lsof txt: ~/.local/libexec/no-mistakes/mqwws02wbawkar476v50kqi2r8035fzh-no-mistakes-1.111.0/NoMistakes.app/Contents/MacOS/no-mistakes
+
+=== flag on, daemon runs the installed build (rc=0, 1s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+
+--- daemon from /tmp/fmsd.wrUZ9D/old/no-mistakes
+  ● daemon running (pid 9016)
+lsof txt: /private/tmp/fmsd.wrUZ9D/old/no-mistakes
+
+=== flag OFF, daemon runs another build (rc=0, 1s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+flag-off output vs base commit: identical
+
+=== flag OFF, logging pass-through on PATH (rc=0, 2s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+no-mistakes calls: --version;
+
+=== flag ON, logging pass-through on PATH (rc=0, 1s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+STALE_DAEMON: no-mistakes daemon (pid 9016) runs a different build than the installed no-mistakes; restart it with 'no-mistakes daemon restart' before the next pipeline run (add --force only on the captain's word when runs are active)
+no-mistakes calls: --version;daemon status;
+
+=== flag on, daemon runs another build (rc=0, 1s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+STALE_DAEMON: no-mistakes daemon (pid 9016) runs a different build than the installed no-mistakes; restart it with 'no-mistakes daemon restart' before the next pipeline run (add --force only on the captain's word when runs are active)
+daemon after report:   ● daemon running (pid 9016) (started as 9016; alive: yes)
+
+lsof on restricted PATH: none
+
+=== flag on, stale daemon, executable cannot be read (no lsof) (rc=0, 1s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+
+bare daemon status on suspended daemon: rc=1 after 1s: read response: daemon health did not reply within 250ms
+
+=== flag on, stale daemon suspended (status probe hangs) (rc=0, 1s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+
+=== flag on, stale daemon, status probe delayed 30s by a PATH wrapper (rc=0, 4s)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+leftover delayed probes: none
+daemon after resume:   ● daemon running (pid 9016)
+
+=== secondmate inheritance
+propagate rc=0
+primary config: backlog-backend crew-harness stale-daemon-report 
+secondmate config: backlog-backend crew-harness 
