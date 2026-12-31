@@ -1,0 +1,264 @@
+
+=== S1 flag on, held: inbox-plane steer
+$ fm-send.sh t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.BJBZKN
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: it is held for the captain (reason: Wait for the captain (see notes)). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+$ fm-send.sh fm-t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.BJBZKN
+  | WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+  | error: steer not sent to t1: it is held for the captain (reason: Wait for the captain (see notes)). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S2 flag on, held: typed-plane (slash) steer
+$ fm-send.sh t1 /compact
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.ZNTzJA
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S3 flag on, held: window target
+$ fm-send.sh sess:fm-t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.6fonwy
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S4 flag on, hold date expired
+$ fm-send.sh t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.MLKGuQ
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S5 flag on, backlog unreadable (chmod 000)
+$ fm-send.sh t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.LCR3oh
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: its backlog cannot be read (fm-captain-hold.sh open exited 2: tasks-axi missing or incompatible, or the backlog read failed), so a captain hold cannot be ruled out. Fix the backlog, then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S5b flag on, backlog is a dangling symlink
+$ fm-send.sh t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mENEXj
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: its backlog cannot be read (fm-captain-hold.sh open exited 2: tasks-axi missing or incompatible, or the backlog read failed), so a captain hold cannot be ruled out. Fix the backlog, then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S6 flag on, --key while held
+$ fm-send.sh t1 --key Enter
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.JYTA5W
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: 
+  pane received: ~
+
+=== S7 flag on, --resolve-key on own hold (main)
+$ fm-send.sh t1 --resolve-key t1 use\ design\ B
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.sG70GW
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== S8 flag on, --resolve-key on another task's hold
+$ fm-send.sh t1 --resolve-key t2 use\ design\ B
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.1InPu0
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S9 flag on, branch actor, attended: plain steer and own --resolve-key
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 resume
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.j4mFKc
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the owner can release the hold; report it and leave the task alone until they do.
+  exit=1
+  inbox: 
+  pane received: 
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --resolve-key t1 resume
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.j4mFKc
+  | error: decision answer (fm-send --resolve-key) refused - the supervision branch never performs this action; report the outcome and leave it to main (role partition: docs/pi-supervision-branch.md)
+  exit=6
+  inbox: 
+  pane received: 
+
+=== S10 flag on, branch actor, away posture
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --resolve-key t1 resume
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.N7MfII
+  | note: decision answer (fm-send --resolve-key) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the owner can release the hold; report it and leave the task alone until they do.
+  exit=1
+  inbox: 
+  pane received: 
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 resume
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.N7MfII
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the owner can release the hold; report it and leave the task alone until they do.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S11 flag on, release via documented command then steer
+$ fm-send.sh t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.ULvNDf
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+$ fm-captain-hold.sh answer t1 --decision-file words --release
+  | released: t1
+$ fm-send.sh t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.ULvNDf
+  | WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== S12 flag on, unheld task / no backlog / no data dir
+$ fm-send.sh t1 carry\ on
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.0kZ6gC
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+$ fm-send.sh t1 carry\ on
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.FWPLTA
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+$ fm-send.sh t1 carry\ on
+  | error: no-mistakes gate agent must not drive the fleet (NO_MISTAKES_GATE set)
+  exit=3
+  inbox: 
+  pane received: 
+
+=== S13 flag on, held remote secondmate (refused before transport)
+$ fm-send.sh t1 resume\ the\ work
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.Lq9F4X
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+
+=== S14 flag on via FM_CONFIG_OVERRIDE only; flag removed again
+$ fm-send.sh t1 resume
+  | error: no-mistakes gate agent must not drive the fleet (NO_MISTAKES_GATE set)
+  exit=3
+  inbox: 
+  pane received: 
+$ fm-send.sh t1 resume
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.T3jHUi
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: steer not sent to t1: it is held for the captain (reason: Wait). Only the captain's release lifts the hold: record the captain's words with 'bin/fm-captain-hold.sh answer t1 --decision-file <path> --release', then steer again.
+  exit=1
+  inbox: 
+  pane received: 
+$ fm-send.sh t1 resume
+  | fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.T3jHUi
+  | WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~

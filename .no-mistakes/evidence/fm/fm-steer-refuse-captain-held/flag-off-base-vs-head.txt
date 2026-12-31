@@ -1,0 +1,378 @@
+
+=== flag off: hold=held form=inbox actor=main -> base vs head SAME
+$ fm-send.sh t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=held form=inbox actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 go
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=held form=typed actor=main -> base vs head SAME
+$ fm-send.sh t1 /compact
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried <home>/state/t1.meta; backend=from-meta)
+  exit=1
+  inbox: 
+  pane received: /compact~
+
+=== flag off: hold=held form=typed actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 /compact
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried <home>/state/t1.meta; backend=from-meta)
+  exit=1
+  inbox: 
+  pane received: /compact~
+
+=== flag off: hold=held form=window actor=main -> base vs head SAME
+$ fm-send.sh sess:fm-t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried explicit target 'sess:fm-t1' matched <home>/state/t1.meta; backend=tmux)
+  exit=1
+  inbox: 
+  pane received: go~
+
+=== flag off: hold=held form=window actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh sess:fm-t1 go
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried explicit target 'sess:fm-t1' matched <home>/state/t1.meta; backend=tmux)
+  exit=1
+  inbox: 
+  pane received: go~
+
+=== flag off: hold=held form=own actor=main -> base vs head SAME
+$ fm-send.sh t1 --resolve-key t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=held form=own actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --resolve-key t1 go
+  | note: decision answer (fm-send --resolve-key) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=held form=other actor=main -> base vs head SAME
+$ fm-send.sh t1 --resolve-key t2 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=held form=other actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --resolve-key t2 go
+  | note: decision answer (fm-send --resolve-key) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=held form=key actor=main -> base vs head SAME
+$ fm-send.sh t1 --key Enter
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: 
+  pane received: ~
+
+=== flag off: hold=held form=key actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --key Enter
+  exit=0
+  inbox: 
+  pane received: ~
+
+=== flag off: hold=expired form=inbox actor=main -> base vs head SAME
+$ fm-send.sh t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=expired form=inbox actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 go
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=expired form=typed actor=main -> base vs head SAME
+$ fm-send.sh t1 /compact
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried <home>/state/t1.meta; backend=from-meta)
+  exit=1
+  inbox: 
+  pane received: /compact~
+
+=== flag off: hold=expired form=typed actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 /compact
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried <home>/state/t1.meta; backend=from-meta)
+  exit=1
+  inbox: 
+  pane received: /compact~
+
+=== flag off: hold=expired form=window actor=main -> base vs head SAME
+$ fm-send.sh sess:fm-t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried explicit target 'sess:fm-t1' matched <home>/state/t1.meta; backend=tmux)
+  exit=1
+  inbox: 
+  pane received: go~
+
+=== flag off: hold=expired form=window actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh sess:fm-t1 go
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried explicit target 'sess:fm-t1' matched <home>/state/t1.meta; backend=tmux)
+  exit=1
+  inbox: 
+  pane received: go~
+
+=== flag off: hold=expired form=own actor=main -> base vs head SAME
+$ fm-send.sh t1 --resolve-key t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=expired form=own actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --resolve-key t1 go
+  | note: decision answer (fm-send --resolve-key) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=expired form=other actor=main -> base vs head SAME
+$ fm-send.sh t1 --resolve-key t2 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=expired form=other actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --resolve-key t2 go
+  | note: decision answer (fm-send --resolve-key) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=expired form=key actor=main -> base vs head SAME
+$ fm-send.sh t1 --key Enter
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: 
+  pane received: ~
+
+=== flag off: hold=expired form=key actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --key Enter
+  exit=0
+  inbox: 
+  pane received: ~
+
+=== flag off: hold=unreadable form=inbox actor=main -> base vs head SAME
+$ fm-send.sh t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=unreadable form=inbox actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 go
+  exit=0
+  inbox: t1.inbox/001.msg 
+  pane received: : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.~
+
+=== flag off: hold=unreadable form=typed actor=main -> base vs head SAME
+$ fm-send.sh t1 /compact
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried <home>/state/t1.meta; backend=from-meta)
+  exit=1
+  inbox: 
+  pane received: /compact~
+
+=== flag off: hold=unreadable form=typed actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 /compact
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried <home>/state/t1.meta; backend=from-meta)
+  exit=1
+  inbox: 
+  pane received: /compact~
+
+=== flag off: hold=unreadable form=window actor=main -> base vs head SAME
+$ fm-send.sh sess:fm-t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried explicit target 'sess:fm-t1' matched <home>/state/t1.meta; backend=tmux)
+  exit=1
+  inbox: 
+  pane received: go~
+
+=== flag off: hold=unreadable form=window actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh sess:fm-t1 go
+  | error: text not submitted to sess:fm-t1 (delivery unconfirmed; verdict=unknown; tried explicit target 'sess:fm-t1' matched <home>/state/t1.meta; backend=tmux)
+  exit=1
+  inbox: 
+  pane received: go~
+
+=== flag off: hold=unreadable form=own actor=main -> base vs head SAME
+$ fm-send.sh t1 --resolve-key t1 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: --resolve-key 't1': no open decision or blocker with that key in <home>/state/t1.status, and no captain-held task 't1' or 't1-decision-t1' still open (already closed or mistyped); nothing was sent.
+  |   no decision or blocker is open in <home>/state/t1.status.
+  |   resend, your message preserved:
+  |     <home> <root>/bin/fm-send.sh t1 --resolve-key '<key>' go
+  |     <home> <root>/bin/fm-send.sh t1 go   # deliver without closing anything
+  exit=1
+  inbox: 
+  pane received: 
+
+=== flag off: hold=unreadable form=own actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --resolve-key t1 go
+  | error: --resolve-key 't1': no open decision or blocker with that key in <home>/state/t1.status, and no captain-held task 't1' or 't1-decision-t1' still open (already closed or mistyped); nothing was sent.
+  |   no decision or blocker is open in <home>/state/t1.status.
+  |   resend, your message preserved:
+  |     <home> <root>/bin/fm-send.sh t1 --resolve-key '<key>' go
+  |     <home> <root>/bin/fm-send.sh t1 go   # deliver without closing anything
+  exit=1
+  inbox: 
+  pane received: 
+
+=== flag off: hold=unreadable form=other actor=main -> base vs head SAME
+$ fm-send.sh t1 --resolve-key t2 go
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | error: --resolve-key 't2': no open decision or blocker with that key in <home>/state/t1.status, and no captain-held task 't2' or 't1-decision-t2' still open (already closed or mistyped); nothing was sent.
+  |   no decision or blocker is open in <home>/state/t1.status.
+  |   resend, your message preserved:
+  |     <home> <root>/bin/fm-send.sh t1 --resolve-key '<key>' go
+  |     <home> <root>/bin/fm-send.sh t1 go   # deliver without closing anything
+  exit=1
+  inbox: 
+  pane received: 
+
+=== flag off: hold=unreadable form=other actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --resolve-key t2 go
+  | error: --resolve-key 't2': no open decision or blocker with that key in <home>/state/t1.status, and no captain-held task 't2' or 't1-decision-t2' still open (already closed or mistyped); nothing was sent.
+  |   no decision or blocker is open in <home>/state/t1.status.
+  |   resend, your message preserved:
+  |     <home> <root>/bin/fm-send.sh t1 --resolve-key '<key>' go
+  |     <home> <root>/bin/fm-send.sh t1 go   # deliver without closing anything
+  exit=1
+  inbox: 
+  pane received: 
+
+=== flag off: hold=unreadable form=key actor=main -> base vs head SAME
+$ fm-send.sh t1 --key Enter
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the requested message WILL still be sent.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  exit=0
+  inbox: 
+  pane received: ~
+
+=== flag off: hold=unreadable form=key actor=branch -> base vs head SAME
+$ FM_SUPERVISION_ACTOR=branch fm-send.sh t1 --key Enter
+  exit=0
+  inbox: 
+  pane received: ~
