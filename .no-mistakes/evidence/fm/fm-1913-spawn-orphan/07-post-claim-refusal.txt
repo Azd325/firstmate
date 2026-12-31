@@ -1,0 +1,55 @@
+## target, codex, setting off, refusal after the pool slot was claimed (world-writable /tmp/fm-<id>)
+$ fm-spawn.sh rsctoff-64255 /private/tmp/fmrsc.tZiMai/toff/proj-toff --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.tZiMai/toff/home
+warning: /private/tmp/fmrsc.tZiMai/toff/home/data/rsctoff-64255/launch-brief.md records no ship branch; defaulting to legacy branch fm/rsctoff-64255
+warning: /private/tmp/fmrsc.tZiMai/toff/home/data/rsctoff-64255/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: task temp root /tmp/fm-rsctoff-64255 already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     in-use       /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-toff-52ea4d/1/proj-toff  (detached)
+                   zsh (77392)
+-- task record: 0 ; slot claim: 0 ; launch dirs: 0
+## retry after removing the bad temp root
+$ fm-spawn.sh rsctoff-64255 /private/tmp/fmrsc.tZiMai/toff/proj-toff --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.tZiMai/toff/home
+warning: /private/tmp/fmrsc.tZiMai/toff/home/data/rsctoff-64255/launch-brief.md records no ship branch; defaulting to legacy branch fm/rsctoff-64255
+warning: /private/tmp/fmrsc.tZiMai/toff/home/data/rsctoff-64255/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: hc terminal for fm-rsctoff-64255 already exists in session 'fm-hclab-rsc-64282-26455'
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     in-use       /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-toff-52ea4d/1/proj-toff  (detached)
+                   zsh (77392)
+-- task record: 0 ; slot claim: 0 ; launch dirs: 0
+## target, codex, setting on, refusal after the pool slot was claimed (world-writable /tmp/fm-<id>)
+$ fm-spawn.sh rscton-64255 /private/tmp/fmrsc.tZiMai/ton/proj-ton --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: ON]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.tZiMai/ton/home
+warning: /private/tmp/fmrsc.tZiMai/ton/home/data/rscton-64255/launch-brief.md records no ship branch; defaulting to legacy branch fm/rscton-64255
+warning: /private/tmp/fmrsc.tZiMai/ton/home/data/rscton-64255/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: task temp root /tmp/fm-rscton-64255 already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     available    /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-ton-95b725/1/proj-ton  (detached)
+-- task record: 0 ; slot claim: 0 ; launch dirs: 0
+## retry after removing the bad temp root
+$ fm-spawn.sh rscton-64255 /private/tmp/fmrsc.tZiMai/ton/proj-ton --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: ON]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.tZiMai/ton/home
+warning: /private/tmp/fmrsc.tZiMai/ton/home/data/rscton-64255/launch-brief.md records no ship branch; defaulting to legacy branch fm/rscton-64255
+warning: /private/tmp/fmrsc.tZiMai/ton/home/data/rscton-64255/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+spawned rscton-64255 harness=codex kind=ship mode=no-mistakes yolo=off window=fm-hclab-rsc-64282-26455:t3 worktree=/private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-ton-95b725/1/proj-ton
+exit=0
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     in-use       /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-ton-95b725/1/proj-ton  (detached)
+                   zsh (331), codex (10214)
+-- task record: 1 ; slot claim: 1 ; launch dirs: 1

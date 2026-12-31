@@ -1,0 +1,65 @@
+## target, Herdr, setting off, refusal after the slot was leased (world-writable /tmp/fm-<id>)
+$ fm-spawn.sh rschoff-19705 <project> --backend herdr --harness codex --mode no-mistakes --yolo off   [refused-spawn-close: off; herdr projection off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.Fa08hT/hoff/home
+warning: /private/tmp/fmrsc.Fa08hT/hoff/home/data/rschoff-19705/launch-brief.md records no ship branch; defaulting to legacy branch fm/rschoff-19705
+warning: /private/tmp/fmrsc.Fa08hT/hoff/home/data/rschoff-19705/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/1/proj-hoff. Run 'treehouse return /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/1/proj-hoff' to release it.
+error: task temp root /tmp/fm-rschoff-19705 already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+warning: the worktree /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/1/proj-hoff stays leased to rschoff-19705 after the failed spawn; once inspected, run 'treehouse return --force /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/1/proj-hoff' from /private/tmp/fmrsc.Fa08hT/hoff/proj-hoff
+exit=1
+-- herdr tabs labelled fm-rschoff-19705: [{"tab_id":"w1:t2","label":"fm-rschoff-19705"}]
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     leased       /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/1/proj-hoff  (detached)  (held by rschoff-19705)
+                   zsh (27815), atuin (28802)
+-- task record: 0 ; launch dirs: 0
+## retry after removing the bad temp root
+$ fm-spawn.sh rschoff-19705 <project> --backend herdr --harness codex --mode no-mistakes --yolo off   [refused-spawn-close: off; herdr projection off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.Fa08hT/hoff/home
+warning: /private/tmp/fmrsc.Fa08hT/hoff/home/data/rschoff-19705/launch-brief.md records no ship branch; defaulting to legacy branch fm/rschoff-19705
+warning: /private/tmp/fmrsc.Fa08hT/hoff/home/data/rschoff-19705/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/2/proj-hoff. Run 'treehouse return /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/2/proj-hoff' to release it.
+spawned rschoff-19705 harness=codex kind=ship mode=no-mistakes yolo=off window=fm-lab-rsc-23356-9903:w1:p3 worktree=/private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/2/proj-hoff
+exit=0
+-- herdr tabs labelled fm-rschoff-19705: [{"tab_id":"w1:t3","label":"fm-rschoff-19705"}]
+-- treehouse status:
+base  main  (repository default)
+pool  2/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     leased       /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/1/proj-hoff  (detached)  (held by rschoff-19705)
+2     leased       /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hoff-980eb3/2/proj-hoff  (detached)  (held by rschoff-19705)
+                   zsh (32741), atuin (33681), atuin (37224), atuin (37324), atuin (37420), atuin (37565), codex (38725)
+-- task record: 1 ; launch dirs: 1
+## target, Herdr, setting on, refusal after the slot was leased (world-writable /tmp/fm-<id>)
+$ fm-spawn.sh rschon-19705 <project> --backend herdr --harness codex --mode no-mistakes --yolo off   [refused-spawn-close: ON; herdr projection off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.Fa08hT/hon/home
+warning: /private/tmp/fmrsc.Fa08hT/hon/home/data/rschon-19705/launch-brief.md records no ship branch; defaulting to legacy branch fm/rschon-19705
+warning: /private/tmp/fmrsc.Fa08hT/hon/home/data/rschon-19705/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hon-3e08bc/1/proj-hon. Run 'treehouse return /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hon-3e08bc/1/proj-hon' to release it.
+error: task temp root /tmp/fm-rschon-19705 already exists and is not a private directory owned by this user; refusing to stage the launch command there; inspect and remove it, then retry
+exit=1
+-- herdr tabs labelled fm-rschon-19705: []
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     available    /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hon-3e08bc/1/proj-hon  (detached)
+-- task record: 0 ; launch dirs: 0
+## retry after removing the bad temp root
+$ fm-spawn.sh rschon-19705 <project> --backend herdr --harness codex --mode no-mistakes --yolo off   [refused-spawn-close: ON; herdr projection off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.Fa08hT/hon/home
+warning: /private/tmp/fmrsc.Fa08hT/hon/home/data/rschon-19705/launch-brief.md records no ship branch; defaulting to legacy branch fm/rschon-19705
+warning: /private/tmp/fmrsc.Fa08hT/hon/home/data/rschon-19705/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+🌳 Setting up worktree...
+🌳 Leased worktree at /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hon-3e08bc/1/proj-hon. Run 'treehouse return /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hon-3e08bc/1/proj-hon' to release it.
+spawned rschon-19705 harness=codex kind=ship mode=no-mistakes yolo=off window=fm-lab-rsc-23356-9903:w1:p5 worktree=/private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hon-3e08bc/1/proj-hon
+exit=0
+-- herdr tabs labelled fm-rschon-19705: [{"tab_id":"w1:t5","label":"fm-rschon-19705"}]
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     leased       /private/tmp/fmrsc.Fa08hT/pools/.treehouse/proj-hon-3e08bc/1/proj-hon  (detached)  (held by rschon-19705)
+                   zsh (48035), atuin (48954), atuin (51885), atuin (51969), atuin (52067), atuin (52118), codex (52543)
+-- task record: 1 ; launch dirs: 1

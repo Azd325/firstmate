@@ -1,0 +1,13 @@
+## target, polytoken (placeholder executable, never launched), no setting
+$ fm-spawn.sh rscp-33780 /private/tmp/fmrsc.axwDDx/p/proj-p --backend hc --harness polytoken --mode no-mistakes --yolo off   [code: target; refused-spawn-close: off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.axwDDx/p/home
+warning: /private/tmp/fmrsc.axwDDx/p/home/data/rscp-33780/launch-brief.md records no ship branch; defaulting to legacy branch fm/rscp-33780
+warning: /private/tmp/fmrsc.axwDDx/p/home/data/rscp-33780/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: treehouse get did not enter an isolated worktree within 60s (last seen '/private/tmp/fmrsc.axwDDx/p/proj-p': it is the spawning project itself; spawning project '/private/tmp/fmrsc.axwDDx/p/proj-p'); window fm-hclab-rsc-33801-6626:t1 is closed on exit, returning any pool slot it held
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  0/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+🌳 No worktrees in pool.
+-- task record: 0 ; slot claim: 0 ; launch dirs: 0

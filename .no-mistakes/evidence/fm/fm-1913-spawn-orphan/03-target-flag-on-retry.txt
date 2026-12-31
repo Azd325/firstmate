@@ -1,0 +1,41 @@
+## target, codex, setting ON
+$ fm-spawn.sh rscc-29419 /private/tmp/fmrsc.TY6saO/c/proj-c --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: ON]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.TY6saO/c/home
+warning: /private/tmp/fmrsc.TY6saO/c/home/data/rscc-29419/launch-brief.md records no ship branch; defaulting to legacy branch fm/rscc-29419
+warning: /private/tmp/fmrsc.TY6saO/c/home/data/rscc-29419/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: treehouse get did not enter an isolated worktree within 60s (last seen '/private/tmp/fmrsc.TY6saO/c/proj-c': it is the spawning project itself; spawning project '/private/tmp/fmrsc.TY6saO/c/proj-c'); window fm-hclab-rsc-29460-24712:t2 is closed on exit, returning any pool slot it held
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  0/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+🌳 No worktrees in pool.
+-- task record: 0 ; slot claim: 0 ; launch dirs: 0
+## retry after repairing origin
+$ fm-spawn.sh rscc-29419 /private/tmp/fmrsc.TY6saO/c/proj-c --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: ON]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.TY6saO/c/home
+warning: /private/tmp/fmrsc.TY6saO/c/home/data/rscc-29419/launch-brief.md records no ship branch; defaulting to legacy branch fm/rscc-29419
+warning: /private/tmp/fmrsc.TY6saO/c/home/data/rscc-29419/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+spawned rscc-29419 harness=codex kind=ship mode=no-mistakes yolo=off window=fm-hclab-rsc-29460-24712:t3 worktree=/private/tmp/fmrsc.TY6saO/pools/.treehouse/proj-c-7f6a6e/1/proj-c
+exit=0
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     in-use       /private/tmp/fmrsc.TY6saO/pools/.treehouse/proj-c-7f6a6e/1/proj-c  (detached)
+                   zsh (16844), env (29451)
+-- task record: 1 ; slot claim: 1 ; launch dirs: 1
+## ADVERSARIAL: spawn the same id again while its task record is live
+$ fm-spawn.sh rscc-29419 /private/tmp/fmrsc.TY6saO/c/proj-c --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: ON]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.TY6saO/c/home
+warning: /private/tmp/fmrsc.TY6saO/c/home/data/rscc-29419/launch-brief.md records no ship branch; defaulting to legacy branch fm/rscc-29419
+warning: /private/tmp/fmrsc.TY6saO/c/home/data/rscc-29419/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: hc terminal for fm-rscc-29419 already exists in session 'fm-hclab-rsc-29460-24712'
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     in-use       /private/tmp/fmrsc.TY6saO/pools/.treehouse/proj-c-7f6a6e/1/proj-c  (detached)
+                   zsh (16844), codex (29794)
+-- task record: 1 ; slot claim: 1 ; launch dirs: 1

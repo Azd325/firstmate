@@ -1,0 +1,59 @@
+## target, codex, setting off, fault injected between staging and delivery
+$ fm-spawn.sh rsceoff-64255 /private/tmp/fmrsc.tZiMai/eoff/proj-eoff --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.tZiMai/eoff/home
+warning: /private/tmp/fmrsc.tZiMai/eoff/home/data/rsceoff-64255/launch-brief.md records no ship branch; defaulting to legacy branch fm/rsceoff-64255
+warning: /private/tmp/fmrsc.tZiMai/eoff/home/data/rsceoff-64255/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+[injected fault] failing after the launch file was staged, before delivery
+warning: leaving task rsceoff-64255's slot claim on /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-eoff-8306c8/1/proj-eoff in place; the Treehouse project lock is no longer held, so the next spawn's claim replaces it
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     in-use       /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-eoff-8306c8/1/proj-eoff  (detached)
+                   zsh (15280)
+-- task record: 0 ; slot claim: 1 ; launch dirs: 1
+staged files: launch.s1798711988.11103.28608.sh
+## retry without the fault
+$ fm-spawn.sh rsceoff-64255 /private/tmp/fmrsc.tZiMai/eoff/proj-eoff --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.tZiMai/eoff/home
+warning: /private/tmp/fmrsc.tZiMai/eoff/home/data/rsceoff-64255/launch-brief.md records no ship branch; defaulting to legacy branch fm/rsceoff-64255
+warning: /private/tmp/fmrsc.tZiMai/eoff/home/data/rsceoff-64255/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: hc terminal for fm-rsceoff-64255 already exists in session 'fm-hclab-rsc-64282-26455'
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     in-use       /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-eoff-8306c8/1/proj-eoff  (detached)
+                   zsh (15280)
+-- task record: 0 ; slot claim: 1 ; launch dirs: 1
+## target, codex, setting on, fault injected between staging and delivery
+$ fm-spawn.sh rsceon-64255 /private/tmp/fmrsc.tZiMai/eon/proj-eon --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: ON]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.tZiMai/eon/home
+warning: /private/tmp/fmrsc.tZiMai/eon/home/data/rsceon-64255/launch-brief.md records no ship branch; defaulting to legacy branch fm/rsceon-64255
+warning: /private/tmp/fmrsc.tZiMai/eon/home/data/rsceon-64255/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+[injected fault] failing after the launch file was staged, before delivery
+warning: leaving task rsceon-64255's slot claim on /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-eon-484a97/1/proj-eon in place; the Treehouse project lock is no longer held, so the next spawn's claim replaces it
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     available    /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-eon-484a97/1/proj-eon  (detached)
+-- task record: 0 ; slot claim: 1 ; launch dirs: 0
+staged files: 
+## retry without the fault
+$ fm-spawn.sh rsceon-64255 /private/tmp/fmrsc.tZiMai/eon/proj-eon --backend hc --harness codex --mode no-mistakes --yolo off   [code: target; refused-spawn-close: ON]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.tZiMai/eon/home
+warning: /private/tmp/fmrsc.tZiMai/eon/home/data/rsceon-64255/launch-brief.md records no ship branch; defaulting to legacy branch fm/rsceon-64255
+warning: /private/tmp/fmrsc.tZiMai/eon/home/data/rsceon-64255/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+spawned rsceon-64255 harness=codex kind=ship mode=no-mistakes yolo=off window=fm-hclab-rsc-64282-26455:t6 worktree=/private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-eon-484a97/1/proj-eon
+exit=0
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  1/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+1     in-use       /private/tmp/fmrsc.tZiMai/pools/.treehouse/proj-eon-484a97/1/proj-eon  (detached)
+                   zsh (52417), codex (59944)
+-- task record: 1 ; slot claim: 1 ; launch dirs: 1

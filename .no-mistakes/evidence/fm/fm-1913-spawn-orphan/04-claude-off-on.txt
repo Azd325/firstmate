@@ -1,0 +1,26 @@
+## target, claude, setting off
+$ fm-spawn.sh rscdoff-29419 /private/tmp/fmrsc.TY6saO/doff/proj-doff --backend hc --harness claude --mode no-mistakes --yolo off   [code: target; refused-spawn-close: off]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.TY6saO/doff/home
+warning: /private/tmp/fmrsc.TY6saO/doff/home/data/rscdoff-29419/launch-brief.md records no ship branch; defaulting to legacy branch fm/rscdoff-29419
+warning: /private/tmp/fmrsc.TY6saO/doff/home/data/rscdoff-29419/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: treehouse get did not enter an isolated worktree within 60s (last seen '/private/tmp/fmrsc.TY6saO/doff/proj-doff': it is the spawning project itself; spawning project '/private/tmp/fmrsc.TY6saO/doff/proj-doff'); inspect window fm-hclab-rsc-29460-24712:t4
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  0/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+🌳 No worktrees in pool.
+-- task record: 0 ; slot claim: 0 ; launch dirs: 0
+## target, claude, setting on
+$ fm-spawn.sh rscdon-29419 /private/tmp/fmrsc.TY6saO/don/proj-don --backend hc --harness claude --mode no-mistakes --yolo off   [code: target; refused-spawn-close: ON]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmrsc.TY6saO/don/home
+warning: /private/tmp/fmrsc.TY6saO/don/home/data/rscdon-29419/launch-brief.md records no ship branch; defaulting to legacy branch fm/rscdon-29419
+warning: /private/tmp/fmrsc.TY6saO/don/home/data/rscdon-29419/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: treehouse get did not enter an isolated worktree within 60s (last seen '/private/tmp/fmrsc.TY6saO/don/proj-don': it is the spawning project itself; spawning project '/private/tmp/fmrsc.TY6saO/don/proj-don'); window fm-hclab-rsc-29460-24712:t5 is closed on exit, returning any pool slot it held
+exit=1
+-- terminals:
+-- treehouse status:
+base  main  (repository default)
+pool  0/40 worktrees  (max_trees from user config ~/.config/treehouse/config.toml)
+🌳 No worktrees in pool.
+-- task record: 0 ; slot claim: 0 ; launch dirs: 0
