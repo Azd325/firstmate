@@ -1,4 +1,22 @@
+== HEAD args=-h
+error: custom check is unavailable
+rc=1
+== HEAD args=--help
+error: custom check is unavailable
+rc=1
+== HEAD args=t1
 registered: state/t1.check.sh
-exit=
+rc=0
+t1.check-trust
+t1.check.sh
+== BASE args=-h
+error: custom check is unavailable
+rc=1
+== BASE args=--help
+error: custom check is unavailable
+rc=1
+== BASE args=t1
+registered: state/t1.check.sh
+rc=0
 t1.check-trust
 t1.check.sh

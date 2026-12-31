@@ -1,0 +1,2 @@
+check: /tmp/fm-lab.jQr2Tz/state/slow.check.sh: started timed out after 3s
+elapsed 11s
