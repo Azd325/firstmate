@@ -1,0 +1,56 @@
+codex-cli 0.166.0, herdr 0.9.5; base 76a8cb17 vs target f6870c4c
+### S1 setting ABSENT, noise-only composer, idle codex
+[base]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the requested message WILL still be sent.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• OK
+  Worked for 5s • 13:07
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+unhandled: 001.msg  | handled: 
+.ring.lock present: 0
+[target]
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• OK
+  Worked for 5s • 13:07
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+unhandled: 001.msg  | handled: 
+.ring.lock present: 0
+### S2 setting PRESENT, same composer
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+rc=0
+keys sent:
+pane send-keys w1:p1 ctrl+c
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p1 enter
+    /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.mHgyuC/state/t1.inbox/001.msg
+• Ran cat "$FM_TASK_INBOX/001.msg"
+  └ body-terminator=1
+    --
+    Do nothing else: just acknowledge this record
+    + 2 lines (⌃t to expand)
+• Ran mkdir -p "$FM_TASK_INBOX/handled" && mv "$FM_TASK_INBOX/001.msg" "$FM_TASK_INBOX/handled/" && test -f "$FM_TASK_…
+  └ (no output)
+    + Show details
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 12s • 13:08
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+  ? for shortcuts
+unhandled:  | handled: 001.msg 
+.ring.lock present: 0

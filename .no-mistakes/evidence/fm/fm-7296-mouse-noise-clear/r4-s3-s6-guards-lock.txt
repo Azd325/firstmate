@@ -1,0 +1,108 @@
+codex-cli 0.166.0, setting PRESENT
+### S3a real words before the mouse reports
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.MoX16q/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 10s • 12:56
+› fix bug [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S3b mouse reports plus one extra character
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.MoX16q/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 10s • 12:56
+› [<65;192;52M[<65;192;52M[<64;77;27Mx
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S3c mouse reports, blank row, real draft
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.MoX16q/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+  └ (no output)
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 10s • 12:56
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  real draft after a blank row
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S4 codex mid-turn with noise in composer
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.MoX16q/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 10s • 12:56
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Working (15s • esc to interrupt) · 1 background terminal running · /ps to view · /stop to close
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+  tab to queue message
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+[after turn end]
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Ran sleep 40
+  └ (no output)
+• DONE
+  Worked for 45s • 12:58
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+### S5 .ring.lock held by another live process, empty composer
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+  ? for shortcuts
+[setting absent] holder: held
+rc=0
+keys sent:
+pane send-text w1:p4 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p4 enter
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 10s • 12:58
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+  ? for shortcuts
+unhandled: | handled: 001.msg 
+.ring.lock present: 1
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+  ? for shortcuts
+[setting present] holder: held
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.MoX16q/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 10s • 12:58
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+  ? for shortcuts
+unhandled: 001.msg | handled: 
+.ring.lock present: 1
+### S6 setting PRESENT, two concurrent sends on one noise composer
+rc=0
+rc=0
+C-c count: 1
+keys sent:
+pane send-keys w1:p4 ctrl+c
+pane send-text w1:p4 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p4 enter
+pane send-text w1:p4 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p4 enter
+    + 2 lines (⌃t to expand)
+• Acknowledged record A.
+• Ran cd "$FM_TASK_INBOX" && mv -n 002.msg handled/ && ls handled/00{1,2}.msg && printf "%s\n" *.msg(N)
+  └ handled/001.msg
+    handled/002.msg
+• Acknowledged B, then A. Moved both to handled/. The inbox is empty.
+  Worked for 14s • 12:59
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+  ? for shortcuts
+unhandled: | handled: 001.msg 002.msg 
+.ring.lock present: 0

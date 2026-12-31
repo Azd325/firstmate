@@ -1,0 +1,64 @@
+codex-cli 0.166.0, setting PRESENT, target f6870c4c
+### S3a real words before the mouse reports
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+    + Show details
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 12s • 13:08
+› fix bug [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+unhandled: 001.msg  | handled: 
+.ring.lock present: 0
+### S3b mouse reports plus one extra character
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+    + Show details
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 12s • 13:08
+› [<65;192;52M[<65;192;52M[<64;77;27Mx
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+unhandled: 001.msg  | handled: 
+.ring.lock present: 0
+### S3c mouse reports, blank row, real draft
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 12s • 13:08
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  real draft after a blank row
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+unhandled: 001.msg  | handled: 
+.ring.lock present: 0
+### S4 codex mid-turn with noise in composer
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+  Worked for 12s • 13:08
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Working (13s • esc to interrupt) · 1 background terminal running · /ps to view · /stop to close
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+  tab to queue message
+unhandled: 001.msg  | handled: 
+.ring.lock present: 0
+[after turn end]
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Ran sleep 40
+  └ (no output)
+• DONE
+  Worked for 45s • 13:10
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK

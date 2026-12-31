@@ -1,0 +1,29 @@
+codex-cli 0.166.0, target f6870c4c
+### prompt text, setting ABSENT, empty composer: base vs target
+[base]
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p1 enter
+unhandled:  | handled: 001.msg 
+.ring.lock present: 0
+[target]
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p1 enter
+unhandled:  | handled: 001.msg 
+.ring.lock present: 0
+typed input identical
+### S6 two overlapping sends onto one noise composer, setting PRESENT
+keys sent:
+pane send-keys w1:p1 ctrl+c
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p1 enter
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p1 enter
+C-c count: 1
+    + Show details
+• Acknowledged overlap records 1 and 2 in order. Moved both to handled/.
+  Worked for 12s • 13:13
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+  ? for shortcuts
+unhandled:  | handled: 001.msg 002.msg 
+.ring.lock present: 0

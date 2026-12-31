@@ -1,0 +1,47 @@
+### S3 flag PRESENT, mouse reports mixed with real text
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+  Worked for 16s • 12:08
+› fix bug [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-proj.KjZiYy · Process Firstmate task…
+unhandled: 001.msg | handled: 
+
+### S3b flag PRESENT, noise plus one extra character
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+  Worked for 16s • 12:08
+› [<65;192;52M[<65;192;52M[<64;77;27Mx
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-proj.KjZiYy · Process Firstmate task…
+unhandled: 001.msg | handled: 
+
+### S4 flag PRESENT, codex mid-turn with noise in composer
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Working (10s • esc to interrupt) · 1 background terminal running · /ps to view · /stop to close
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-proj.KjZiYy · Process Firstmate task…
+  tab to queue message
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Working (18s • esc to interrupt) · 1 background terminal running · /ps to view · /stop to close
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-proj.KjZiYy · Process Firstmate task…
+  tab to queue message
+unhandled: 001.msg | handled: 
+[after turn end]
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Ran sleep 40
+  └ (no output)
+• DONE
+  Worked for 44s • 12:10
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-proj.KjZiYy · Process Firstmate task…
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-proj.KjZiYy · Process Firstmate task…
+  ? for shortcuts

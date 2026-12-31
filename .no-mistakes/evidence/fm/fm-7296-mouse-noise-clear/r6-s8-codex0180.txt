@@ -1,0 +1,19 @@
+codex-cli 0.180.0, herdr 0.9.5, target c257a1f8: documented unsupported, setting PRESENT, noise-only composer, idle codex
+  Worked for 3s • 13:40
+                                                                      ⚠ 5h limit: 36% left · resets at 16:02 · /status
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› [<65;192;52M[<65;192;52M[<64;77;27M
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.3 Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/proj · Reply with OK
+                                                                                             ⚠ 3 warnings · f2 to view
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/state/t1.inbox/001.msg and the watcher will re-ring
+keys sent:
+  Worked for 3s • 13:40
+                                                                      ⚠ 5h limit: 36% left · resets at 16:02 · /status
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› [<65;192;52M[<65;192;52M[<64;77;27M
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.3 Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/proj · Reply with OK
+                                                                                             ⚠ 3 warnings · f2 to view
+unhandled: 001.msg | handled: 
+.ring.lock present: 0

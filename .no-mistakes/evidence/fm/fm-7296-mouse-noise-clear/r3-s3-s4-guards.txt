@@ -1,0 +1,59 @@
+codex-cli 0.166.0, setting PRESENT
+### S3a real words before the mouse reports
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• Acknowledged.
+  Worked for 13s • 12:45
+› fix bug [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S3b mouse reports plus one extra character
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• Acknowledged.
+  Worked for 13s • 12:45
+› [<65;192;52M[<65;192;52M[<64;77;27Mx
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S3c mouse reports, blank row, real draft
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+  └ (no output)
+    + Show details
+• Acknowledged.
+  Worked for 13s • 12:45
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  real draft after a blank row
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S4 codex mid-turn with noise in composer
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+    + Show details
+• Acknowledged.
+  Worked for 13s • 12:45
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Working (13s • esc to interrupt) · 1 background terminal running · /ps to view · /stop to close
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK
+  tab to queue message
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+[after turn end]
+  Worked for 13s • 12:45
+› Run the shell command sleep 40, then reply DONE
+• I’ll run sleep 40 and wait for it to finish.
+• Ran sleep 40
+  └ (no output)
+• DONE
+  Worked for 44s • 12:46
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK

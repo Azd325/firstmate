@@ -1,0 +1,45 @@
+codex-cli 0.166.0, herdr 0.9.5
+### S1 setting ABSENT, noise-only composer, idle codex: base 76a8cb17 then target b299c06c
+[base]
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• OK
+  Worked for 2s • 12:44
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+[target]
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+• OK
+  Worked for 2s • 12:44
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S2 setting PRESENT, noise-only composer, idle codex
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+rc=0
+keys sent:
+pane send-keys w1:p5 ctrl+c --session fm-lab-mouse4-3758-27754
+pane send-text w1:p5 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/. --session fm-lab-mouse4-3758-27754
+pane send-keys w1:p5 enter --session fm-lab-mouse4-3758-27754
+  └ body-terminator=1
+    --
+    Do nothing else: just acknowledge this record
+    + 2 lines (⌃t to expand)
+• Ran mkdir -p "$FM_TASK_INBOX/handled" && mv -n "$FM_TASK_INBOX/001.msg" "$FM_TASK_INBOX/handled/" && test ! -e "$FM_…
+  └ (no output)
+    + Show details
+• Acknowledged.
+  Worked for 13s • 12:45
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK
+  ? for shortcuts
+unhandled: | handled: 001.msg 
+.ring.lock present: 0

@@ -1,0 +1,14 @@
+codex-cli 0.180.0
+### flag PRESENT, noise-only composer, idle codex (installed version)
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+› Reply with only the word OK
+• OK
+  Worked for 2s • 12:33
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› [<65;192;52M[<65;192;52M[<64;77;27M
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.3 Astra low · /private/tmp/fmt.bmDDsD/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0

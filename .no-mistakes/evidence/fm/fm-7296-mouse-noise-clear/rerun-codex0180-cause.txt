@@ -1,0 +1,4 @@
+as-captured: rejected
+rule-blanked: rejected
+rule-blanked+hyphenated-model: noise
+hyphenated-model, rule kept: rejected

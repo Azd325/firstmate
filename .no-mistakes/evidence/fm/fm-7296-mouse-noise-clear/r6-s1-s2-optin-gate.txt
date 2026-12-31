@@ -1,0 +1,65 @@
+codex-cli 0.166.0, herdr 0.9.5; base 76a8cb17 vs target c257a1f8; real fm-send
+### S1 setting ABSENT, noise-only composer, idle codex
+[base]
+  Worked for 3s • 13:31
+                                                                      ⚠ 5h limit: 47% left · resets at 16:02 · /status
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/proj · Reply with OK
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/state/t1.inbox/001.msg and the watcher will re-ring
+keys sent:
+  Worked for 3s • 13:31
+                                                                      ⚠ 5h limit: 46% left · resets at 16:02 · /status
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+[target]
+  Worked for 3s • 13:31
+                                                                      ⚠ 5h limit: 46% left · resets at 16:02 · /status
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/proj · Reply with OK
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/state/t1.inbox/001.msg and the watcher will re-ring
+keys sent:
+  Worked for 3s • 13:31
+                                                                      ⚠ 5h limit: 46% left · resets at 16:02 · /status
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S2 setting PRESENT, same composer
+keys sent:
+pane send-keys w1:p1 ctrl+c
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p1 enter
+• Ran printf "%s\n" "$FM_TASK_INBOX"; ls -1 "$FM_TASK_INBOX"/*.msg | sort -V
+  └ /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/state/t1.inbox
+    /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/state/t1.inbox/001.msg
+• Ran cat "$FM_TASK_INBOX/001.msg"
+  └ body-terminator=1
+    --
+    Do nothing else: just acknowledge this record
+    + 2 lines (⌃t to expand)
+• Ran mv "$FM_TASK_INBOX/001.msg" "$FM_TASK_INBOX/handled/"
+  └ (no output)
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 10s • 13:32
+                                                                      ⚠ 5h limit: 46% left · resets at 16:02 · /status
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.2c0k7G/proj · Reply with OK
+  ? for shortcuts
+unhandled: | handled: 001.msg 
+.ring.lock present: 0
+### prompt text and keys, setting ABSENT, empty composer: base vs target
+[base]
+keys sent:
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p1 enter
+unhandled: | handled: 001.msg 
+.ring.lock present: 0
+[target]
+keys sent:
+pane send-text w1:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p1 enter
+unhandled: | handled: 001.msg 
+.ring.lock present: 0
+typed input identical

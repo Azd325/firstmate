@@ -1,0 +1,14 @@
+codex-cli 0.180.0, herdr 0.9.5, setting PRESENT, noise-only composer, idle codex
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.mHgyuC/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+› Reply with OK
+• OK
+  Worked for 3s • 13:17
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› [<65;192;52M[<65;192;52M[<64;77;27M
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.3 Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj · Reply with OK
+unhandled: 001.msg
+.ring.lock present: 0
+{"id":"cli:agent:list","result":{"agents":[{"agent":"codex","agent_status":"idle","completion_seq":35,"cwd":"/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj","focused":true,"foreground_cwd":"/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.c96zue/proj","pane_id":"w1:p1","revision":14,"state_change_seq":35,"tab_id":"w1:t1","terminal_id":"term_663ecd5b656fc1","terminal_title":"Reply with OK | proj","terminal_title_stripped":"Reply with OK | proj","workspace_id":"w1"}],"type":"agent_list"}}

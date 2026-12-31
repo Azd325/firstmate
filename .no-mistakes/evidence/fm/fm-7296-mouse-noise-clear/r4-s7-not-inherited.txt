@@ -1,0 +1,4 @@
+### S7 propagate parent config -> secondmate config
+rc=0
+source: codex-mouse-noise-clear keep-ai-trailers 
+secondmate: keep-ai-trailers 

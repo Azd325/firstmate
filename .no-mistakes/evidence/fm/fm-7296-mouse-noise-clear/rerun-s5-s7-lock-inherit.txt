@@ -1,0 +1,44 @@
+### S5 .ring.lock held by another live process, empty composer
+[flag absent] holder: held
+rc=0
+keys sent:
+  pane send-text w2:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/. --session fm-lab-mouse2-29524-17965
+  pane send-keys w2:p1 enter --session fm-lab-mouse2-29524-17965
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/tmp/fmt.bmDDsD/proj · Reply with OK
+  ? for shortcuts
+unhandled: | handled: 001.msg 
+.ring.lock present: 1
+[flag present] holder: held
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/tmp/fmt.bmDDsD/proj · Reply with OK
+  ? for shortcuts
+unhandled: 001.msg | handled: 
+.ring.lock present: 1
+### S6 flag PRESENT, two concurrent sends on one noise composer
+rc=0
+rc=0
+C-c count: 1
+keys sent:
+  pane send-keys w2:p1 ctrl+c --session fm-lab-mouse2-29524-17965
+  pane send-text w2:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/. --session fm-lab-mouse2-29524-17965
+  pane send-keys w2:p1 enter --session fm-lab-mouse2-29524-17965
+  pane send-text w2:p1 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/. --session fm-lab-mouse2-29524-17965
+  pane send-keys w2:p1 enter --session fm-lab-mouse2-29524-17965
+• Ran cd "$FM_TASK_INBOX" && mv 001.msg handled/ && mv 002.msg handled/
+  └ (no output)
+• Acknowledged B.
+  Acknowledged A.
+  Worked for 11s • 12:32
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/tmp/fmt.bmDDsD/proj · Reply with OK
+  ? for shortcuts
+unhandled: | handled: 001.msg 002.msg 
+.ring.lock present: 0
+### S7 propagate parent config -> secondmate config
+rc=0
+source: codex-mouse-noise-clear keep-ai-trailers 
+secondmate: keep-ai-trailers 

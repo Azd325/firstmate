@@ -1,0 +1,53 @@
+codex-cli 0.166.0
+herdr 0.9.5
+### S1 setting ABSENT, noise-only composer, idle codex: base 76a8cb17 then target b299c06c
+[base]
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.MoX16q/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+  permissions: YOLO mode
+› Reply with OK
+• OK
+  Worked for 3s • 12:54
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+[target]
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lab.MoX16q/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+  permissions: YOLO mode
+› Reply with OK
+• OK
+  Worked for 3s • 12:54
+› [<65;192;52M[<65;192;52M[<64;77;27M
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0
+### S2 setting PRESENT, same noise-only composer, idle codex
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+rc=0
+keys sent:
+pane send-keys w1:p4 ctrl+c
+pane send-text w1:p4 : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order, then mv each into its handled/.
+pane send-keys w1:p4 enter
+• I’ll check the inbox and process each message in numeric order.
+• Ran echo "$FM_TASK_INBOX"; ls -1 "$FM_TASK_INBOX"/*.msg | sort -V
+  └ /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.MoX16q/state/t1.inbox
+    /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab.MoX16q/state/t1.inbox/001.msg
+• Ran cat "$FM_TASK_INBOX/001.msg"
+  └ body-terminator=1
+    --
+    Do nothing else: just acknowledge this record
+    + 2 lines (⌃t to expand)
+• Ran cd "$FM_TASK_INBOX" && mkdir -p handled && mv -n 001.msg handled/ && test ! -e 001.msg && test -f handled/001.msg
+  └ (no output)
+• Acknowledged 001.msg and moved it to handled/.
+  Worked for 10s • 12:56
+› Ask Codex to do anything
+  GPT-6.3-Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.IYChIr/proj · Reply with OK
+  ? for shortcuts
+unhandled: | handled: 001.msg 
+.ring.lock present: 0

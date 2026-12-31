@@ -1,0 +1,14 @@
+codex-cli 0.180.0, herdr 0.9.5
+### S8 setting PRESENT, noise-only composer, idle codex (installed version), no warning row
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at $LAB/state/t1.inbox/001.msg and the watcher will re-ring
+rc=0
+keys sent:
+› Reply with only the word OK
+• OK
+  Worked for 2s • 12:49
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› [<65;192;52M[<65;192;52M[<64;77;27M
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.3 Astra low · /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fmt.Ax3n3I/proj · Reply with OK
+unhandled: 001.msg | handled: 
+.ring.lock present: 0

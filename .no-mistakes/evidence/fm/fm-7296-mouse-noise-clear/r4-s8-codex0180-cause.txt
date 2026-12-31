@@ -1,0 +1,5 @@
+diagnosis only: real matcher on the live 0.180.0 capture from this run, with edits
+as captured: rejected
+rule row below composer blanked: rejected
+model name hyphenated only: rejected
+both edits: accepted
