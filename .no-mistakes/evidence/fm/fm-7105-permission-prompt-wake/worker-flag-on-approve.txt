@@ -1,0 +1,37 @@
+### flag ON: approval prompt, then human approves
+flag present: True
+command requested by model: touch probe.txt
+directory trust dialog shown first; status log then: (absent)
+prompt rendered: True
+--- while prompt pending (5s after render, no keys sent)
+prompt still on screen: True
+probe.txt created: False
+busy-state: v1 gen=g1798812313.9633.3784 seq=2 state=busy source=claude-hook event=user-prompt-submit ts=1798812334
+status log:
+needs-decision [at=1798812334] [key=claude-permission-bf4f7be3480b93b18e6514fef7faa7012a9ec779]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+
+watcher:
+exit=0
+signal: $T/A/primary/state/wa.status
+wake-queue:
+1798812343	1	signal	wa.status	needs-decision: $T/A/primary/state/wa.status
+1798812343	2	signal	wa.status	needs-decision: $T/A/primary/state/wa.status
+
+prompt still on screen after watcher: True
+--- after human approve in the pane
+turn completed: True
+probe.txt created: True
+busy-state: v1 gen=g1798812313.9633.3784 seq=3 state=idle source=claude-hook event=stop ts=1798812345
+status log:
+needs-decision [at=1798812334] [key=claude-permission-bf4f7be3480b93b18e6514fef7faa7012a9ec779]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+resolved [at=1798812345] [key=claude-permission-bf4f7be3480b93b18e6514fef7faa7012a9ec779]: Claude permission prompt no longer pending
+
+current: resolved [at=1798812345] [key=claude-permission-bf4f7be3480b93b18e6514fef7faa7012a9ec779]: Claude permission prompt no longer pending
+last: resolved [at=1798812345] [key=claude-permission-bf4f7be3480b93b18e6514fef7faa7012a9ec779]: Claude permission prompt no longer pending
+open: 
+
+permission-keys sidecar: (absent)
+--- after claude process ended
+status log:
+needs-decision [at=1798812334] [key=claude-permission-bf4f7be3480b93b18e6514fef7faa7012a9ec779]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+resolved [at=1798812345] [key=claude-permission-bf4f7be3480b93b18e6514fef7faa7012a9ec779]: Claude permission prompt no longer pending

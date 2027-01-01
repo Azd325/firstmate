@@ -1,0 +1,37 @@
+### flag ON: real Claude SECONDMATE (home = firstmate clone) at an approval prompt
+flag present: True
+command requested by model: touch probe.txt
+directory trust dialog shown first; status log then: (absent)
+prompt rendered: True
+--- while prompt pending (5s after render, no keys sent)
+prompt still on screen: True
+probe.txt created: False
+busy-state: v1 gen=g1798812666.34657.7575 seq=2 state=busy source=claude-hook event=user-prompt-submit ts=1798812683
+status log:
+needs-decision [at=1798812684] [key=claude-permission-ddbbbca36adf0bd992b9abd08d0db522ce78842a]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+
+watcher:
+exit=0
+signal: $T/smr/primary/state/mate.status
+wake-queue:
+1798812691	1	signal	mate.status	needs-decision: $T/smr/primary/state/mate.status
+1798812691	2	signal	mate.status	needs-decision: $T/smr/primary/state/mate.status
+
+prompt still on screen after watcher: True
+--- after human approve in the pane
+turn completed: True
+probe.txt created: True
+busy-state: v1 gen=g1798812666.34657.7575 seq=3 state=idle source=claude-hook event=stop ts=1798812693
+status log:
+needs-decision [at=1798812684] [key=claude-permission-ddbbbca36adf0bd992b9abd08d0db522ce78842a]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+resolved [at=1798812694] [key=claude-permission-ddbbbca36adf0bd992b9abd08d0db522ce78842a]: Claude permission prompt no longer pending
+
+current: resolved [at=1798812694] [key=claude-permission-ddbbbca36adf0bd992b9abd08d0db522ce78842a]: Claude permission prompt no longer pending
+last: resolved [at=1798812694] [key=claude-permission-ddbbbca36adf0bd992b9abd08d0db522ce78842a]: Claude permission prompt no longer pending
+open: 
+
+permission-keys sidecar: (absent)
+--- after claude process ended
+status log:
+needs-decision [at=1798812684] [key=claude-permission-ddbbbca36adf0bd992b9abd08d0db522ce78842a]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+resolved [at=1798812694] [key=claude-permission-ddbbbca36adf0bd992b9abd08d0db522ce78842a]: Claude permission prompt no longer pending

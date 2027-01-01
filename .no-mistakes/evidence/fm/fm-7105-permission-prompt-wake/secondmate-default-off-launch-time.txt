@@ -1,0 +1,21 @@
+## secondmate launched by a flagged / unflagged home
+primary flag=on spawn exit=0
+  secondmate --settings hooks: PermissionRequest SessionEnd StopFailure UserPromptSubmit
+  secondmate config/ after inheritance: claude-permission-mode crew-harness 
+primary flag=off spawn exit=0
+  secondmate --settings hooks: SessionEnd StopFailure UserPromptSubmit
+  secondmate config/ after inheritance: claude-permission-mode crew-harness 
+## worker launched by the flagged primary's secondmate home (no flag of its own)
+spawn exit=0
+  child hooks: SessionEnd Stop StopFailure UserPromptSubmit
+
+## flag off: generated files, base 6f4b9eea vs target fb1f6a8d
+base spawn exit=0
+target spawn exit=0
+worker/.claude/settings.local.json: identical (paths, generation ids, temp names normalised), 1629 bytes
+launch.log: identical (paths, generation ids, temp names normalised), 3083 bytes
+skill text (.agents/) files changed vs base: 0
+
+## flag is read at launch
+flag created after launch; that agent's hooks: SessionEnd Stop StopFailure UserPromptSubmit
+flag removed after launch; that agent's hooks: PermissionRequest SessionEnd Stop StopFailure UserPromptSubmit

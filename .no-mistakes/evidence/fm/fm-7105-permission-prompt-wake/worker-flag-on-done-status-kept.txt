@@ -1,0 +1,37 @@
+### flag ON: worker writes done: then the turn ends
+flag present: True
+command requested by model: touch probe.txt && echo 'done: PR ready' >> '$T/B/primary/state/wb.status'
+directory trust dialog shown first; status log then: (absent)
+prompt rendered: True
+--- while prompt pending (5s after render, no keys sent)
+prompt still on screen: True
+probe.txt created: False
+busy-state: v1 gen=g1798812367.66213.16999 seq=2 state=busy source=claude-hook event=user-prompt-submit ts=1798812386
+status log:
+needs-decision [at=1798812386] [key=claude-permission-e3326029b24cdc160876ab121f9a5d98bfefb304]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+
+watcher:
+exit=0
+signal: $T/B/primary/state/wb.status
+wake-queue:
+1798812395	1	signal	wb.status	needs-decision: $T/B/primary/state/wb.status
+1798812396	2	signal	wb.status	needs-decision: $T/B/primary/state/wb.status
+
+prompt still on screen after watcher: True
+--- after human approve in the pane
+turn completed: True
+probe.txt created: True
+busy-state: v1 gen=g1798812367.66213.16999 seq=3 state=idle source=claude-hook event=stop ts=1798812398
+status log:
+needs-decision [at=1798812386] [key=claude-permission-e3326029b24cdc160876ab121f9a5d98bfefb304]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+done: PR ready
+
+current: done: PR ready
+last: done: PR ready
+open: 
+
+permission-keys sidecar: (absent)
+--- after claude process ended
+status log:
+needs-decision [at=1798812386] [key=claude-permission-e3326029b24cdc160876ab121f9a5d98bfefb304]: Claude permission prompt for Bash; inspect the worker and route the security decision; never answer with keys
+done: PR ready

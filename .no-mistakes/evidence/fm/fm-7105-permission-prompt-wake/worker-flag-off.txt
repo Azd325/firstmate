@@ -1,0 +1,34 @@
+### flag OFF (default): same prompt
+flag present: False
+command requested by model: touch probe.txt
+directory trust dialog shown first; status log then: (absent)
+prompt rendered: True
+--- while prompt pending (5s after render, no keys sent)
+prompt still on screen: True
+probe.txt created: False
+busy-state: v1 gen=g1798812415.17207.5169 seq=2 state=busy source=claude-hook event=user-prompt-submit ts=1798812434
+status log:
+(absent)
+
+watcher:
+exit=124
+checkpoint: no actionable wake within 12s
+wake-queue:
+(absent)
+
+prompt still on screen after watcher: True
+--- after human approve in the pane
+turn completed: True
+probe.txt created: True
+busy-state: v1 gen=g1798812415.17207.5169 seq=3 state=idle source=claude-hook event=stop ts=1798812455
+status log:
+(absent)
+
+current: 
+last: 
+open: 
+
+permission-keys sidecar: (absent)
+--- after claude process ended
+status log:
+(absent)
