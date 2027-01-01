@@ -1,0 +1,76 @@
+code=head-absent setting=absent
+--- after wake 'step one' (handled=1, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=3444dfb5-8a65-4ee8-b475-23388b627f17
+  key=81728:1733558958:4294967295
+  turns=1
+  conversation_cost=0.091293
+  ended=1798808762
+saved prompt: 1244016286 42828  contains instruction: 0
+last outcome: {"seq":1,"epoch":1798808753,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working on step one. I could not confirm its current state because no local copy is on record for it; nothing was changed or merged.","silent":false,"statusEndpoint":34,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+[instruction added to config/branch-prompt-include.md]
+--- after wake 'step two' (handled=2, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=3444dfb5-8a65-4ee8-b475-23388b627f17
+  key=81728:1733558958:4294967295
+  turns=2
+  conversation_cost=0.106415
+  ended=1798808814
+saved prompt: 1244016286 42828  contains instruction: 0
+last outcome: {"seq":2,"epoch":1798808805,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it has moved on to step two. Nothing was changed or merged.","silent":false,"statusEndpoint":68,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+[include made unreadable: a directory]
+--- after wake 'step three' (handled=3, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=3444dfb5-8a65-4ee8-b475-23388b627f17
+  key=81728:1733558958:4294967295
+  turns=3
+  conversation_cost=0.121862
+  ended=1798808861
+saved prompt: 1244016286 42828  contains instruction: 0
+last outcome: {"seq":3,"epoch":1798808854,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it has moved on to step three. Nothing was changed or merged.","silent":false,"statusEndpoint":104,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+[setting ENABLED on the running host]
+--- after wake 'step four' (handled=4, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=c32ea96f-d111-4a43-882c-6c3b893af316
+  key=81728:1733558958:4294967295
+  turns=1
+  conversation_cost=0.042843
+  ended=1798808911
+  prompt_digest=28ba415604a41893ae9caa4c84cd24f0ff64da953342929761120635fef90bab
+saved prompt: 1978758810 43109  contains instruction: 1
+last outcome: {"seq":4,"epoch":1798808901,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: (\"record a routine outcome for status updates\") ZEBRA - the demo worker reports it is working on step four; its current state could not be confirmed (the check says its local copy is gone, and its record names none). Nothing was steered, merged or cleaned up.","silent":false,"statusEndpoint":139,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+[setting REMOVED, prompt changed again]
+--- after wake 'step five' (handled=5, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=c32ea96f-d111-4a43-882c-6c3b893af316
+  key=81728:1733558958:4294967295
+  turns=2
+  conversation_cost=0.06421
+  ended=1798808945
+saved prompt: 1978758810 43109  contains instruction: 1
+last outcome: {"seq":5,"epoch":1798808939,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: (\"record a routine outcome for status updates\") ZEBRA - the demo worker reports it has moved on to step five; its current state still could not be confirmed (no local copy is on record for it). Nothing was steered, merged or cleaned up.","silent":false,"statusEndpoint":174,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+=== host log
+1798808705	start	gen=host-81737-1798808704	primary=claude
+1798808762	handled	turn=host-81737-1798808704.1	posture=away	rc=0	reports=1	error=0 cost=0.091293 conversation_cost=0.091293 input=12 cache_read=99188 cache_write=17765 output=1029 turns=6	signal: $W/head-absent/state/demo.status
+1798808814	handled	turn=host-81737-1798808704.2	posture=away	rc=0	reports=1	error=0 cost=0.015122 conversation_cost=0.106415 input=8 cache_read=63086 cache_write=1312 output=355 turns=3	signal: $W/head-absent/state/demo.status
+1798808861	handled	turn=host-81737-1798808704.3	posture=away	rc=0	reports=1	error=0 cost=0.015447 conversation_cost=0.121862 input=8 cache_read=67029 cache_write=1317 output=346 turns=3	signal: $W/head-absent/state/demo.status
+1798808911	handled	turn=host-81737-1798808704.4	posture=away	rc=0	reports=1	error=0 cost=0.042843 conversation_cost=0.042843 input=14 cache_read=132591 cache_write=3609 output=1512 turns=7	signal: $W/head-absent/state/demo.status
+1798808946	handled	turn=host-81737-1798808704.5	posture=away	rc=0	reports=1	error=0 cost=0.021367 conversation_cost=0.06421 input=10 cache_read=85510 cache_write=1689 output=604 turns=4	signal: $W/head-absent/state/demo.status
+=== host.out
+watcher: started pid=82358 (beacon fresh)
+=== outcomes
+{"seq":1,"epoch":1798808753,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working on step one. I could not confirm its current state because no local copy is on record for it; nothing was changed or merged.","silent":false,"statusEndpoint":34,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+{"seq":2,"epoch":1798808805,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it has moved on to step two. Nothing was changed or merged.","silent":false,"statusEndpoint":68,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+{"seq":3,"epoch":1798808854,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it has moved on to step three. Nothing was changed or merged.","silent":false,"statusEndpoint":104,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+{"seq":4,"epoch":1798808901,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: (\"record a routine outcome for status updates\") ZEBRA - the demo worker reports it is working on step four; its current state could not be confirmed (the check says its local copy is gone, and its record names none). Nothing was steered, merged or cleaned up.","silent":false,"statusEndpoint":139,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}
+{"seq":5,"epoch":1798808939,"task":"demo","wake":"signal: $W/head-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: (\"record a routine outcome for status updates\") ZEBRA - the demo worker reports it has moved on to step five; its current state still could not be confirmed (no local copy is on record for it). Nothing was steered, merged or cleaned up.","silent":false,"statusEndpoint":174,"statusIdent":"strong:16777231:957599687:1798808709.308814132"}

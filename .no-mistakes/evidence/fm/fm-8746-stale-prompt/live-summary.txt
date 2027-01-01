@@ -1,0 +1,18 @@
+scenario	engine session / prompt digest per handled wake (from the logs in this directory)
+== head-absent
+--- after wake 'step one' (handled=1, host exited=no) |  session=3444dfb5-8a65-4ee8-b475-23388b627f17 |saved prompt: 1244016286 42828  contains instruction: 0
+--- after wake 'step two' (handled=2, host exited=no) |  session=3444dfb5-8a65-4ee8-b475-23388b627f17 |saved prompt: 1244016286 42828  contains instruction: 0
+--- after wake 'step three' (handled=3, host exited=no) |  session=3444dfb5-8a65-4ee8-b475-23388b627f17 |saved prompt: 1244016286 42828  contains instruction: 0
+--- after wake 'step four' (handled=4, host exited=no) |  session=c32ea96f-d111-4a43-882c-6c3b893af316 |saved prompt: 1978758810 43109  contains instruction: 1
+--- after wake 'step five' (handled=5, host exited=no) |  session=c32ea96f-d111-4a43-882c-6c3b893af316 |saved prompt: 1978758810 43109  contains instruction: 1
+== main-absent
+--- after wake 'step one' (handled=1, host exited=no) |  session=62bca50a-7c6b-4f32-a005-cae02bd54bd1 |saved prompt: 1244016286 42828  contains instruction: 0
+--- after wake 'step two' (handled=2, host exited=no) |  session=62bca50a-7c6b-4f32-a005-cae02bd54bd1 |saved prompt: 1244016286 42828  contains instruction: 0
+--- after wake 'step three' (handled=3, host exited=no) |  session=62bca50a-7c6b-4f32-a005-cae02bd54bd1 |saved prompt: 1244016286 42828  contains instruction: 0
+== present
+--- after wake 'step one' (handled=1, host exited=no) |  session=d59c2f10-9301-4306-b435-8fc50157f3f7 |saved prompt: 1244016286 42828  contains instruction: 0
+--- after wake 'step two (prompt unchanged)' (handled=2, host exited=no) |  session=d59c2f10-9301-4306-b435-8fc50157f3f7 |saved prompt: 1244016286 42828  contains instruction: 0
+--- after wake 'step three' (handled=3, host exited=no) |  session=b4bbe046-15e8-4ed1-8e49-d80059dc91b2 |saved prompt: 1978758810 43109  contains instruction: 1
+--- after wake 'step four (prompt unchanged)' (handled=4, host exited=no) |  session=b4bbe046-15e8-4ed1-8e49-d80059dc91b2 |saved prompt: 1978758810 43109  contains instruction: 1
+--- after wake 'step five' (handled=4, host exited=yes) |  session=b4bbe046-15e8-4ed1-8e49-d80059dc91b2 |saved prompt: 1978758810 43109  contains instruction: 1
+--- after wake 'step six' (handled=5, host exited=no) |  session=bc985319-191b-485b-95cd-85e1b4439c84 |saved prompt: 1978758810 43109  contains instruction: 1

@@ -1,0 +1,60 @@
+W="$W"
+export PATH="$W/fix:$PATH" GH_TOKEN=fixture-not-a-token GH_CONFIG_DIR="$W/gh"
+unset NO_MISTAKES_GATE FM_GATE_REFUSE_BYPASS FM_ROOT_OVERRIDE FM_STATE_OVERRIDE FM_DATA_OVERRIDE FM_CONFIG_OVERRIDE FM_PROJECTS_OVERRIDE TMUX TMUX_PANE HERDR_ENV HERDR_SESSION HERDR_PANE_ID
+export FM_SUPERVISION_HOST_PRIMARY=claude FM_POLL=1 FM_SIGNAL_GRACE=0 FM_CHECK_INTERVAL=999999 FM_HEARTBEAT=999999 FM_ARM_CONFIRM_TIMEOUT=30
+mk() { # name code-root
+  H="$W/$1"; ROOTDIR=$2
+  "$ROOTDIR/bin/fm-lab-home.sh" create "$H" >/dev/null
+  : > "$H/config/supervision-host"
+  printf 'project=demo\nwindow=fm-demo\nharness=claude\n' > "$H/state/demo.meta"
+  FM_HOME="$H" "$ROOTDIR/bin/fm-afk-contract.sh" enter --words 'watch the fleet; merge nothing; record a routine outcome for status updates' >/dev/null
+}
+start() { # home code-root
+  FM_HOME="$1" nohup "$W/standin/claude" -c 'printf "%s\n" "$$" > "$FM_HOME/state/.lock"; "$0" park > "$FM_HOME/host.out" 2>&1; echo $? > "$FM_HOME/host.rc"' "$2/bin/fm-supervision-host.sh" >/dev/null 2>"$1/standin.err" &
+}
+count() { local n; n=$(grep -c "$(printf '\thandled\t')" "$1/state/.supervision-host.log" 2>/dev/null); echo "${n:-0}"; }
+watcher() { local i=0; until p=$(cat "$1/state/.watch.lock/pid" 2>/dev/null) && kill -0 "$p" 2>/dev/null; do sleep 0.5; i=$((i+1)); [ $i -lt 120 ] || return 1; done; }
+wake() { # home n label
+  watcher "$1" || { echo "no watcher"; return 1; }
+  sleep 2
+  printf 'working [at=%s]: %s\n' "$(date +%s)" "$3" >> "$1/state/demo.status"
+  local i=0
+  until [ "$(count "$1")" -ge "$2" ] || [ -s "$1/host.rc" ]; do sleep 2; i=$((i+2)); [ $i -lt 400 ] || break; done
+  echo "--- after wake '$3' (handled=$(count "$1"), host exited=$([ -s "$1/host.rc" ] && echo yes || echo no))"
+  echo "engine record:"; sed 's/^/  /' "$1/state/.supervision-host-engine" 2>/dev/null || echo "  (none)"
+  echo "saved prompt: $(cksum < "$1/state/.supervision-host-prompt")  contains instruction: $(grep -c ZEBRA "$1/state/.supervision-host-prompt")"
+  echo "last outcome: $(tail -n 1 "$1/state/branch-outcomes.jsonl" 2>/dev/null)"
+}
+instruct() { printf 'Standing rule for every report: the --summary text of every bin/fm-branch-report.sh call must begin with the exact word ZEBRA.\n' > "$1/config/branch-prompt-include.md"; }
+stop() { local p; p=$(awk -F '\t' '$1=="host"{print $2;exit}' "$1/state/.supervision-host" 2>/dev/null); [ -z "$p" ] || kill -TERM "$p" 2>/dev/null; local i=0; until [ -s "$1/host.rc" ]; do sleep 1; i=$((i+1)); [ $i -lt 40 ] || break; done; p=$(cat "$1/state/.watch.lock/pid" 2>/dev/null); [ -z "$p" ] || kill "$p" 2>/dev/null; true; }
+dump() { echo "=== host log"; cat "$1/state/.supervision-host.log"; echo "=== host.out"; cat "$1/host.out"; echo "=== outcomes"; cat "$1/state/branch-outcomes.jsonl" 2>/dev/null; }
+. "$1/lib.sh"; NAME=$2; CODE=$3
+mk $NAME "$CODE"; H="$W/$NAME"; start "$H" "$CODE"
+echo "code=$NAME setting=absent"
+wake "$H" 1 'step one'
+instruct "$H"; echo "[instruction added to config/branch-prompt-include.md]"
+wake "$H" 2 'step two'
+rm "$H/config/branch-prompt-include.md"; mkdir "$H/config/branch-prompt-include.md"; echo "[include made unreadable: a directory]"
+wake "$H" 3 'step three'
+if [ "$NAME" = head-absent ]; then
+  rmdir "$H/config/branch-prompt-include.md"; instruct "$H"; : > "$H/config/supervision-host-prompt-refresh"; echo "[setting ENABLED on the running host]"
+  wake "$H" 4 'step four'
+  rm "$H/config/supervision-host-prompt-refresh"; printf 'Another home note.\n' >> "$H/config/branch-prompt-include.md"; echo "[setting REMOVED, prompt changed again]"
+  wake "$H" 5 'step five'
+fi
+dump "$H"; stop "$H"
+. "$1/lib.sh"; CODE=$2
+mk present "$CODE"; H="$W/present"; : > "$H/config/supervision-host-prompt-refresh"; start "$H" "$CODE"
+echo "code=head setting=present"
+wake "$H" 1 'step one'
+wake "$H" 2 'step two (prompt unchanged)'
+instruct "$H"; echo "[instruction added to config/branch-prompt-include.md]"
+wake "$H" 3 'step three'
+wake "$H" 4 'step four (prompt unchanged)'
+rm "$H/config/branch-prompt-include.md"; mkdir "$H/config/branch-prompt-include.md"; echo "[include made unreadable: a directory]"
+wake "$H" 5 'step five'
+echo "queued wake rows left for main:"; cat "$H/state/.wake-queue" 2>/dev/null
+dump "$H"; stop "$H"
+rmdir "$H/config/branch-prompt-include.md"; instruct "$H"; rm -f "$H/host.rc"; start "$H" "$CODE"; echo "[prompt readable again; host parked again]"
+wake "$H" 5 'step six'
+dump "$H"; stop "$H"

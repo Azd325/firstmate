@@ -1,0 +1,3 @@
+primary config: supervision-host-off supervision-host-prompt-refresh 
+inherit exit=0
+secondmate config after real inheritance: supervision-host-off 

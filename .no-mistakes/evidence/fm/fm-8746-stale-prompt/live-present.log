@@ -1,0 +1,115 @@
+code=head setting=present
+--- after wake 'step one' (handled=1, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=d59c2f10-9301-4306-b435-8fc50157f3f7
+  key=81731:1733558958:4294967295
+  turns=1
+  conversation_cost=0.040335
+  ended=1798808765
+  prompt_digest=2e5cd99e6af9e367da90f46f0982f206d9dc2e56ad0289d23b6d256e4726fafa
+saved prompt: 1244016286 42828  contains instruction: 0
+last outcome: {"seq":1,"epoch":1798808755,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working on step one. Its current state could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":34,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+--- after wake 'step two (prompt unchanged)' (handled=2, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=d59c2f10-9301-4306-b435-8fc50157f3f7
+  key=81731:1733558958:4294967295
+  turns=2
+  conversation_cost=0.060858
+  ended=1798808820
+  prompt_digest=2e5cd99e6af9e367da90f46f0982f206d9dc2e56ad0289d23b6d256e4726fafa
+saved prompt: 1244016286 42828  contains instruction: 0
+last outcome: {"seq":2,"epoch":1798808811,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported step two (prompt unchanged). Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":87,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+[instruction added to config/branch-prompt-include.md]
+--- after wake 'step three' (handled=3, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=b4bbe046-15e8-4ed1-8e49-d80059dc91b2
+  key=81731:1733558958:4294967295
+  turns=1
+  conversation_cost=0.094824
+  ended=1798808882
+  prompt_digest=28ba415604a41893ae9caa4c84cd24f0ff64da953342929761120635fef90bab
+saved prompt: 1978758810 43109  contains instruction: 1
+last outcome: {"seq":3,"epoch":1798808872,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"ZEBRA per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working on step three. Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":123,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+--- after wake 'step four (prompt unchanged)' (handled=4, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=b4bbe046-15e8-4ed1-8e49-d80059dc91b2
+  key=81731:1733558958:4294967295
+  turns=2
+  conversation_cost=0.113185
+  ended=1798808917
+  prompt_digest=28ba415604a41893ae9caa4c84cd24f0ff64da953342929761120635fef90bab
+saved prompt: 1978758810 43109  contains instruction: 1
+last outcome: {"seq":4,"epoch":1798808910,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"ZEBRA per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported step four. Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":177,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+[include made unreadable: a directory]
+--- after wake 'step five' (handled=4, host exited=yes)
+engine record:
+  engine=claude
+  model=sonnet
+  session=b4bbe046-15e8-4ed1-8e49-d80059dc91b2
+  key=81731:1733558958:4294967295
+  turns=2
+  conversation_cost=0.113185
+  ended=1798808917
+  prompt_digest=28ba415604a41893ae9caa4c84cd24f0ff64da953342929761120635fef90bab
+saved prompt: 1978758810 43109  contains instruction: 1
+last outcome: {"seq":4,"epoch":1798808910,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"ZEBRA per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported step four. Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":177,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+queued wake rows left for main:
+1798808923	9	signal	demo.status	signal: $W/present/state/demo.status
+1798808924	10	signal	demo.status	signal: $W/present/state/demo.status
+=== host log
+1798808705	start	gen=host-81740-1798808704	primary=claude
+1798808765	handled	turn=host-81740-1798808704.1	posture=away	rc=0	reports=1	error=0 cost=0.040335 conversation_cost=0.040335 input=14 cache_read=133046 cache_write=3738 output=1205 turns=7	signal: $W/present/state/demo.status
+1798808820	handled	turn=host-81740-1798808704.2	posture=away	rc=0	reports=1	error=0 cost=0.020523 conversation_cost=0.060858 input=10 cache_read=85418 cache_write=1558 output=573 turns=4	signal: $W/present/state/demo.status
+1798808882	handled	turn=host-81740-1798808704.3	posture=away	rc=0	reports=1	error=0 cost=0.094824 conversation_cost=0.094824 input=14 cache_read=118861 cache_write=17990 output=1095 turns=7	signal: $W/present/state/demo.status
+1798808917	handled	turn=host-81740-1798808704.4	posture=away	rc=0	reports=1	error=0 cost=0.018361 conversation_cost=0.113185 input=10 cache_read=85568 cache_write=1406 output=416 turns=4	signal: $W/present/state/demo.status
+1798808934	prompt-generation-failed	fm-branch-prompt.sh produced no usable prompt; the saved conversation is not resumed
+1798808936	to-main	the away session could not take this wake: the branch prompt or engine conversation could not be prepared; this wake is yours
+=== host.out
+watcher: started pid=82362 (beacon fresh)
+watcher: started pid=48813 (beacon fresh) recovery-generation=31044.1798808889.zUFZC7
+signal: $W/present/state/demo.status
+supervision-host: the away session could not take this wake: the branch prompt or engine conversation could not be prepared; this wake is yours
+=== outcomes
+{"seq":1,"epoch":1798808755,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working on step one. Its current state could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":34,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+{"seq":2,"epoch":1798808811,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported step two (prompt unchanged). Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":87,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+{"seq":3,"epoch":1798808872,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"ZEBRA per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working on step three. Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":123,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+{"seq":4,"epoch":1798808910,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"ZEBRA per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported step four. Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":177,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+[prompt readable again; host parked again]
+--- after wake 'step six' (handled=5, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=bc985319-191b-485b-95cd-85e1b4439c84
+  key=61779:737111342:4294967295
+  turns=1
+  conversation_cost=0.047123
+  ended=1798808974
+  prompt_digest=28ba415604a41893ae9caa4c84cd24f0ff64da953342929761120635fef90bab
+saved prompt: 1978758810 43109  contains instruction: 1
+last outcome: {"seq":5,"epoch":1798808970,"task":"demo","wake":"check: rearm-resurface","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working, latest \"step six\" (after \"step five\"). Its live state could not be confirmed (the check reads no local copy on record); nothing was changed or merged.","silent":false,"statusEndpoint":246,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+=== host log
+1798808705	start	gen=host-81740-1798808704	primary=claude
+1798808765	handled	turn=host-81740-1798808704.1	posture=away	rc=0	reports=1	error=0 cost=0.040335 conversation_cost=0.040335 input=14 cache_read=133046 cache_write=3738 output=1205 turns=7	signal: $W/present/state/demo.status
+1798808820	handled	turn=host-81740-1798808704.2	posture=away	rc=0	reports=1	error=0 cost=0.020523 conversation_cost=0.060858 input=10 cache_read=85418 cache_write=1558 output=573 turns=4	signal: $W/present/state/demo.status
+1798808882	handled	turn=host-81740-1798808704.3	posture=away	rc=0	reports=1	error=0 cost=0.094824 conversation_cost=0.094824 input=14 cache_read=118861 cache_write=17990 output=1095 turns=7	signal: $W/present/state/demo.status
+1798808917	handled	turn=host-81740-1798808704.4	posture=away	rc=0	reports=1	error=0 cost=0.018361 conversation_cost=0.113185 input=10 cache_read=85568 cache_write=1406 output=416 turns=4	signal: $W/present/state/demo.status
+1798808934	prompt-generation-failed	fm-branch-prompt.sh produced no usable prompt; the saved conversation is not resumed
+1798808936	to-main	the away session could not take this wake: the branch prompt or engine conversation could not be prepared; this wake is yours
+1798808939	start	gen=host-61785-1798808938	primary=claude
+1798808974	handled	turn=host-61785-1798808938.1	posture=away	rc=0	reports=1	error=0 cost=0.047123 conversation_cost=0.047123 input=10 cache_read=95893 cache_write=5446 output=1573 turns=5	check: rearm-resurface
+=== host.out
+watcher: started pid=62251 (beacon fresh)
+=== outcomes
+{"seq":1,"epoch":1798808755,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working on step one. Its current state could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":34,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+{"seq":2,"epoch":1798808811,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported step two (prompt unchanged). Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":87,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+{"seq":3,"epoch":1798808872,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"ZEBRA per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working on step three. Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":123,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+{"seq":4,"epoch":1798808910,"task":"demo","wake":"signal: $W/present/state/demo.status","verdict":"routine","summary":"ZEBRA per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported step four. Its current state still could not be confirmed (no local copy is recorded for it); nothing was changed or merged.","silent":false,"statusEndpoint":177,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}
+{"seq":5,"epoch":1798808970,"task":"demo","wake":"check: rearm-resurface","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is working, latest \"step six\" (after \"step five\"). Its live state could not be confirmed (the check reads no local copy on record); nothing was changed or merged.","silent":false,"statusEndpoint":246,"statusIdent":"strong:16777231:957599691:1798808709.311508576"}

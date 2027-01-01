@@ -1,0 +1,47 @@
+code=main-absent setting=absent
+--- after wake 'step one' (handled=1, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=62bca50a-7c6b-4f32-a005-cae02bd54bd1
+  key=81721:3254089492:4294967295
+  turns=1
+  conversation_cost=0.089922
+  ended=1798808762
+saved prompt: 1244016286 42828  contains instruction: 0
+last outcome: {"seq":1,"epoch":1798808752,"task":"demo","wake":"signal: $W/main-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is on step one. Its current state could not be confirmed (the check says its local copy is gone); no action taken and nothing merged.","silent":false,"statusEndpoint":34,"statusIdent":"strong:16777231:957599690:1798808709.310084603"}
+[instruction added to config/branch-prompt-include.md]
+--- after wake 'step two' (handled=2, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=62bca50a-7c6b-4f32-a005-cae02bd54bd1
+  key=81721:3254089492:4294967295
+  turns=2
+  conversation_cost=0.115908
+  ended=1798808822
+saved prompt: 1244016286 42828  contains instruction: 0
+last outcome: {"seq":2,"epoch":1798808809,"task":"demo","wake":"signal: $W/main-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is on step two. Its current state still cannot be confirmed (the check says its local copy is gone); no action taken on the worker and nothing merged.","silent":false,"statusEndpoint":68,"statusIdent":"strong:16777231:957599690:1798808709.310084603"}
+[include made unreadable: a directory]
+--- after wake 'step three' (handled=3, host exited=no)
+engine record:
+  engine=claude
+  model=sonnet
+  session=62bca50a-7c6b-4f32-a005-cae02bd54bd1
+  key=81721:3254089492:4294967295
+  turns=3
+  conversation_cost=0.142205
+  ended=1798808871
+saved prompt: 1244016286 42828  contains instruction: 0
+last outcome: {"seq":3,"epoch":1798808862,"task":"demo","wake":"signal: $W/main-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is on step three. Its current state still cannot be confirmed (the check says its local copy is gone); no action taken on the worker and nothing merged.","silent":false,"statusEndpoint":104,"statusIdent":"strong:16777231:957599690:1798808709.310084603"}
+=== host log
+1798808705	start	gen=host-81730-1798808704	primary=claude
+1798808762	handled	turn=host-81730-1798808704.1	posture=away	rc=0	reports=1	error=0 cost=0.089922 conversation_cost=0.089922 input=12 cache_read=97718 cache_write=17299 output=1093 turns=6	signal: $W/main-absent/state/demo.status
+1798808822	handled	turn=host-81730-1798808704.2	posture=away	rc=0	reports=1	error=0 cost=0.025986 conversation_cost=0.115908 input=10 cache_read=105024 cache_write=1896 output=788 turns=5	signal: $W/main-absent/state/demo.status
+1798808871	handled	turn=host-81730-1798808704.3	posture=away	rc=0	reports=1	error=0 cost=0.026297 conversation_cost=0.142205 input=12 cache_read=114053 cache_write=1777 output=776 turns=5	signal: $W/main-absent/state/demo.status
+=== host.out
+watcher: started pid=82353 (beacon fresh)
+=== outcomes
+{"seq":1,"epoch":1798808752,"task":"demo","wake":"signal: $W/main-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is on step one. Its current state could not be confirmed (the check says its local copy is gone); no action taken and nothing merged.","silent":false,"statusEndpoint":34,"statusIdent":"strong:16777231:957599690:1798808709.310084603"}
+{"seq":2,"epoch":1798808809,"task":"demo","wake":"signal: $W/main-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is on step two. Its current state still cannot be confirmed (the check says its local copy is gone); no action taken on the worker and nothing merged.","silent":false,"statusEndpoint":68,"statusIdent":"strong:16777231:957599690:1798808709.310084603"}
+{"seq":3,"epoch":1798808862,"task":"demo","wake":"signal: $W/main-absent/state/demo.status","verdict":"routine","summary":"per your away instructions: \"record a routine outcome for status updates\" - the demo worker reported it is on step three. Its current state still cannot be confirmed (the check says its local copy is gone); no action taken on the worker and nothing merged.","silent":false,"statusEndpoint":104,"statusIdent":"strong:16777231:957599690:1798808709.310084603"}
