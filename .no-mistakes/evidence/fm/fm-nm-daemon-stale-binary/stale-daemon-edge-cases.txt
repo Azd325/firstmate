@@ -1,0 +1,38 @@
+stale setup: daemon pid 72683 from v1, installed = v2
+=== G. flag OFF vs base commit 6f4b9eea: same bootstrap output, daemon not queried
+-- base output:
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+-- base no-mistakes calls:
+--version
+-- target output:
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+-- target no-mistakes calls:
+--version
+outputs identical
+-- same fixture, flag ON (target):
+STALE_DAEMON: no-mistakes daemon (pid 72683) runs a different build than the installed no-mistakes; restart it with 'no-mistakes daemon restart' before the next pipeline run (add --force only on the captain's word when runs are active)
+--version
+daemon status
+=== H. flag ON, stale daemon, executable cannot be read (no lsof on PATH)
+lsof: not on PATH
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+=== I. symlinked install, matching daemon, readlink rejects -f (older macOS)
+readlink: illegal option -- f
+-- before (ac8a51e6, pre-fix)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+STALE_DAEMON: no-mistakes daemon (pid 72683) runs a different build than the installed no-mistakes; restart it with 'no-mistakes daemon restart' before the next pipeline run (add --force only on the captain's word when runs are active)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+-- target (48847086)
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+-- target, stale daemon, readlink without -f still reports:
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+STALE_DAEMON: no-mistakes daemon (pid 72683) runs a different build than the installed no-mistakes; restart it with 'no-mistakes daemon restart' before the next pipeline run (add --force only on the captain's word when runs are active)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+=== J. flag is not inherited by a secondmate home
+exit 0
+primary config: backlog-backend crew-harness stale-daemon-report startup-memory-budget 
+secondmate config: backlog-backend crew-harness startup-memory-budget 

@@ -1,0 +1,64 @@
+=== A. flag ON, daemon build = installed build (symlinked install, v1)
+path/no-mistakes -> ../current/NoMistakes.app/Contents/MacOS/no-mistakes
+$ no-mistakes daemon status
+  ● daemon running (pid 56237)
+$ fm-session-start.sh   (exit 0)
+BOOTSTRAP
+--------------------------------------------------------------------------------
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+
+=== B. flag ON, installed build moves to v2, v1 daemon keeps running
+$ no-mistakes daemon status
+  ● daemon running (pid 56237)
+daemon executable: /private/tmp/fmnm.jJsg7R/v1/NoMistakes.app/Contents/MacOS/no-mistakes
+$ fm-session-start.sh   (exit 0)
+BOOTSTRAP
+--------------------------------------------------------------------------------
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+STALE_DAEMON: no-mistakes daemon (pid 56237) runs a different build than the installed no-mistakes; restart it with 'no-mistakes daemon restart' before the next pipeline run (add --force only on the captain's word when runs are active)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+
+$ no-mistakes daemon status
+  ● daemon running (pid 56237)
+=== C. daemon restarted from the installed build (stop + foreground start)
+$ no-mistakes daemon status
+  ● daemon running (pid 61829)
+$ fm-session-start.sh   (exit 0)
+BOOTSTRAP
+--------------------------------------------------------------------------------
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+
+=== D. flag OFF, stale daemon (installed = v1, daemon = v2)
+$ no-mistakes daemon status
+  ● daemon running (pid 61829)
+$ fm-session-start.sh   (exit 0)
+BOOTSTRAP
+--------------------------------------------------------------------------------
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+
+$ no-mistakes daemon status
+  ● daemon running (pid 61829)
+=== E. flag ON, stale daemon hung (SIGSTOP)
+61829 T   
+$ fm-session-start.sh   (exit 0)
+BOOTSTRAP
+--------------------------------------------------------------------------------
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+
+elapsed 6s
+61829 T   
+$ no-mistakes daemon status
+  ● daemon running (pid 61829)
+=== F. flag ON, no daemon running
+$ no-mistakes daemon status
+  ○ daemon not running
+$ fm-session-start.sh   (exit 0)
+BOOTSTRAP
+--------------------------------------------------------------------------------
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+OUTDATED: gh-axi (installed: unparseable; requires 0.1.29; upgrade: gh-axi update)
+
