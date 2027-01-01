@@ -1,0 +1,231 @@
+# Real bin/ scripts (code=base is 6f4b9eea, code=head is 81430842) in disposable lab homes with real tasks-axi and git.
+# Fixtures: local gh, gh-axi (unplanned calls fail), treehouse, tmux, no-mistakes. No GitHub access.
+
+--- off-gh flag=off mode=open code=base url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+--- off-gh flag=off mode=open code=head url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+{"state":"done","pr_url":"https://github.com/example/repo/pull/7","links":["https://github.com/example/repo/pull/7"],"verb":"merged"}
+{"landed":[{"id":"task-x1","pr_url":null}]}
+--- off-fj flag=off mode=open code=base url=https://forgejo.example.com/example/repo/pulls/7
+cleanup exit 0
+  title: "Ship the sample change https://forgejo.example.com/example/repo/pulls/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://forgejo.example.com/example/repo/pulls/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://forgejo.example.com/example/repo/pulls/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+--- off-fj flag=off mode=open code=head url=https://forgejo.example.com/example/repo/pulls/7
+cleanup exit 0
+  title: "Ship the sample change https://forgejo.example.com/example/repo/pulls/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://forgejo.example.com/example/repo/pulls/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://forgejo.example.com/example/repo/pulls/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+{"state":"done","pr_url":null,"links":["https://forgejo.example.com/example/repo/pulls/7"],"verb":"merged"}
+{"landed":[{"id":"task-x1","pr_url":null}]}
+--- on-gh flag=on mode=open code=base url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+--- on-gh flag=on mode=open code=head url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "PR not confirmed merged https://github.com/example/repo/pull/7"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+{"state":"done","pr_url":"https://github.com/example/repo/pull/7","links":["https://github.com/example/repo/pull/7"],"verb":"done"}
+{"landed":[]}
+--- on-fj flag=on mode=open code=base url=https://forgejo.example.com/example/repo/pulls/7
+cleanup exit 0
+  title: "Ship the sample change https://forgejo.example.com/example/repo/pulls/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://forgejo.example.com/example/repo/pulls/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://forgejo.example.com/example/repo/pulls/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+--- on-fj flag=on mode=open code=head url=https://forgejo.example.com/example/repo/pulls/7
+cleanup exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "PR not confirmed merged https://forgejo.example.com/example/repo/pulls/7"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+{"state":"done","pr_url":"https://forgejo.example.com/example/repo/pulls/7","links":["https://forgejo.example.com/example/repo/pulls/7"],"verb":"done"}
+{"landed":[]}
+--- on-mismatch flag=on mode=mismatch code=base url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+--- on-mismatch flag=on mode=mismatch code=head url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "PR not confirmed merged https://github.com/example/repo/pull/7"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+{"state":"done","pr_url":"https://github.com/example/repo/pull/7","links":["https://github.com/example/repo/pull/7"],"verb":"done"}
+{"landed":[]}
+--- on-forge flag=on mode=forge code=base url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+  fixture call: gh pr view https://github.com/example/repo/pull/7 --json state,headRefOid,url -q .state + "\t" + .headRefOid + "\t" + .url
+  fixture call: gh pr view https://github.com/example/repo/pull/7 --json state,headRefOid,url -q .state + "\t" + .headRefOid + "\t" + .url
+--- on-forge flag=on mode=forge code=head url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+{"state":"done","pr_url":"https://github.com/example/repo/pull/7","links":["https://github.com/example/repo/pull/7"],"verb":"merged"}
+{"landed":[{"id":"task-x1","pr_url":null}]}
+  fixture call: gh pr view https://github.com/example/repo/pull/7 --json state,headRefOid,url -q .state + "\t" + .headRefOid + "\t" + .url
+  fixture call: gh pr view https://github.com/example/repo/pull/7 --json state,headRefOid,url -q .state + "\t" + .headRefOid + "\t" + .url
+--- on-notified flag=on mode=notified code=base url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+--- on-notified flag=on mode=notified code=head url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+{"state":"done","pr_url":"https://github.com/example/repo/pull/7","links":["https://github.com/example/repo/pull/7"],"verb":"merged"}
+{"landed":[{"id":"task-x1","pr_url":null}]}
+--- off-forge flag=off mode=forge code=base url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+  fixture call: gh pr view https://github.com/example/repo/pull/7 --json state,headRefOid,url -q .state + "\t" + .headRefOid + "\t" + .url
+  fixture call: gh pr view https://github.com/example/repo/pull/7 --json state,headRefOid,url -q .state + "\t" + .headRefOid + "\t" + .url
+--- off-forge flag=off mode=forge code=head url=https://github.com/example/repo/pull/7
+cleanup exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+{"state":"done","pr_url":"https://github.com/example/repo/pull/7","links":["https://github.com/example/repo/pull/7"],"verb":"merged"}
+{"landed":[{"id":"task-x1","pr_url":null}]}
+  fixture call: gh pr view https://github.com/example/repo/pull/7 --json state,headRefOid,url -q .state + "\t" + .headRefOid + "\t" + .url
+  fixture call: gh pr view https://github.com/example/repo/pull/7 --json state,headRefOid,url -q .state + "\t" + .headRefOid + "\t" + .url
+--- on-gitlab flag=on mode=open code=base url=https://gitlab.example.com/example/repo/-/merge_requests/7
+cleanup exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "GitLab merge request https://gitlab.example.com/example/repo/-/merge_requests/7"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+--- on-gitlab flag=on mode=open code=head url=https://gitlab.example.com/example/repo/-/merge_requests/7
+cleanup exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "GitLab merge request https://gitlab.example.com/example/repo/-/merge_requests/7"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+{"state":"done","pr_url":null,"links":[],"verb":"done"}
+{"landed":[{"id":"task-x1","pr_url":null}]}
+--- on-gerrit flag=on mode=open code=base url=https://gerrit.example.com/c/project/+/12345
+cleanup exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "Gerrit change https://gerrit.example.com/c/project/+/12345"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+--- on-gerrit flag=on mode=open code=head url=https://gerrit.example.com/c/project/+/12345
+cleanup exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "Gerrit change https://gerrit.example.com/c/project/+/12345"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+{"state":"done","pr_url":null,"links":[],"verb":"done"}
+{"landed":[{"id":"task-x1","pr_url":null}]}

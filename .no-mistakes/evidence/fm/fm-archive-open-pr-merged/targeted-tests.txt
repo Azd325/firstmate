@@ -1,0 +1,64 @@
+ok - failed and interrupted origin moves cannot inherit active, expired, replayed, or completed calls
+ok - complete refuses an entry held for another origin and flags one with none recorded
+ok - release and scout report retention distinguish deliveries from rejected merge answers
+ok - an answer before cleanup replay preserves the retained report
+ok - an answer before cleanup replay notes the retained Gerrit change
+ok - an answer before cleanup replay keeps the retained unconfirmed-PR note
+ok - cleanup keeps a captain-held Gerrit task open and records its change URL
+ok - merge approval releases before zero-retention cleanup records completion
+ok - the PR merge entrypoint refuses a captain-held task before merging
+ok - the local merge entrypoint refuses a captain-held task before merging
+ok - the PR merge entrypoint separates an unreadable authority record from an absent one
+ok - the local merge entrypoint separates an unreadable authority record from an absent one
+ok - merge entrypoints reject unsafe identities and absent state before locking
+ok - merge entrypoints refuse a replacement incarnation after waiting for cleanup
+ok - merge entrypoints own task state before forced cleanup can retire it
+ok - a released merge passes the guarded entrypoint and remains recently landed
+FM_TEST_END 2027-01-01T17:35:25Z tests/fm-captain-hold-teardown.test.sh exit=0 duration_ms=1569894 gate_skip=false
+ok - teardown closes a landed Gerrit task with its change URL as a note and a GitHub task with --pr
+ok - teardown closes a landed GitLab task with its merge request URL as a note and GitHub and Forgejo tasks with --pr
+ok - without config/pr-unconfirmed-close cleanup records an unconfirmed pull request as a pr link
+ok - cleanup archives a pull request as merged only when a local merge record matches it
+ok - cleanup archives a pull request as merged when teardown already confirmed that merge
+ok - a repeated cleanup of one incarnation never replaces a recorded pr link with the unconfirmed-PR note
+ok - a repeated cleanup keeps a recorded unconfirmed-PR note after the setting is removed
+ok - local-only worktree with work merged into local main is torn down (no regression)
+ok - local-only landed check reads the recorded base branch, not the clone's default-branch record
+ok - teardown leaves a merge cleanup request for the detached cleanup that owns it
+ok - forced teardown retains a nested secondmate home and its grandchild's Herdr identity when the grandchild close is unconfirmed
+ok - herdr projection teardown retires its journal only after confirming the exact recorded pane is gone
+ok - squash-merged + deleted-branch worktree (PR merged) is torn down (the fix)
+ok - squash-merged PR accepts a local HEAD that is an ancestor of the final PR head
+ok - teardown discovers a merged PR by branch name and tears down when no pr= was ever recorded
+ok - squash-merged PR accepts replayed patches without scanning merged-in history
+ok - merge-landed PR accepts replayed patches after the target edits the same file
+ok - replayed patch still matches with exactly 500 non-merge PR commits
+ok - more than 500 non-merge PR commits skips patch reads and refuses safely
+ok - merged PR patch matching preserves indentation, allows exact replays, and refuses unsupported Git
+ok - merged PR does not allow teardown after a later local commit
+ok - squash-merged task whose local branch followed the pipeline rebase is torn down
+ok - teardown proves a Forgejo task landed from the merged pull request when the content check is inconclusive
+ok - teardown proves a squash- or train-merged GitLab MR landed from the MR head only with an opt-in flag, and refuses an open one
+ok - squash-merged same-path different content still refuses
+ok - squash-merged rebased local still refuses a genuinely unlanded follow-up commit
+ok - squash-merged stale local still refuses when the forge is unreachable
+ok - the content-landed fallback checks a task's recorded base branch, not the default branch
+ok - an opted-in destroy that skips a dirty or unmerged slot only warns, never fails teardown
+FM_TEST_END 2027-01-01T18:11:43Z tests/fm-teardown.test.sh exit=0 duration_ms=2177627 gate_skip=false
+ok - completion leaves legacy records open when no incarnation can be recorded
+ok - unreplayable data paths are refused before destructive cleanup
+ok - restart recovers closes recorded before destructive cleanup
+ok - session start finishes a close an interrupted cleanup recorded but never landed
+ok - session start replays a recorded scout discard as discarded
+ok - session start replays a recorded Gerrit close with its change URL as a note
+ok - session start replays an open pull-request close without calling it merged
+ok - recovery backfills recorded links onto already Done items
+ok - recovery preserves incomplete-cleanup evidence across a failed replay
+ok - session start drops a close recorded for an older meta incarnation
+FM_TEST_END 2027-01-01T18:22:21Z tests/fm-backlog-atomicity.test.sh exit=0 duration_ms=637316 gate_skip=false
+ok - landed includes secondmate-managed merges alongside main-home merges
+ok - --include-prs maps a custom branch-prefix PR back to its recorded task
+ok - per-repository open-PR caps are disclosed with an expansion knob
+FM_TEST_END 2027-01-01T18:31:37Z tests/fm-bearings-snapshot.test.sh exit=0 duration_ms=556500 gate_skip=false
+FM_TEST_SUMMARY total=4 failed=0 skipped_gate=0 duration_ms=4942243
+runner exit 0

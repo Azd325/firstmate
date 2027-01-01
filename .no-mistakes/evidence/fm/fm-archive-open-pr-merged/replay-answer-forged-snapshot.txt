@@ -1,0 +1,151 @@
+# Real bin/ scripts at 81430842 in disposable lab homes. Fixtures as above; a tasks-axi wrapper injects one close failure in A.
+
+=== A. pending note, setting removed, session-start replay
+cleanup exit 1
+error: task-x1's endpoint and local copy are cleaned up, but its backlog item could not be closed atomically (injected: close failed); the pending close is recorded and the next session start retries it
+pending record:
+    id=task-x1
+    data=/private/tmp/fmv.ID198G/c/replay/home/data
+    spawn_gen=lab-task-x1
+    cleanup_incomplete=0
+    arg=--note
+    arg=PR not confirmed merged https://github.com/example/repo/pull/7
+meta present: no
+session start exit 0
+BOOTSTRAP_INFO: closed the backlog item for task-x1 that an interrupted cleanup left open
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "PR not confirmed merged https://github.com/example/repo/pull/7"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+pending record:
+    (none)
+{"state":"done","pr_url":"https://github.com/example/repo/pull/7","links":["https://github.com/example/repo/pull/7"],"verb":"done"}
+{"landed":[]}
+=== B. pending note, setting removed, operator reruns cleanup
+first cleanup exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fmv.ID198G/c/rerun/home
+error: unsafe status archive directory: /private/tmp/fmv.ID198G/c/rerun/home/data/task-x1
+pending record:
+    id=task-x1
+    data=/private/tmp/fmv.ID198G/c/rerun/home/data
+    spawn_gen=lab-task-x1
+    cleanup_incomplete=0
+    arg=--note
+    arg=PR not confirmed merged https://github.com/example/repo/pull/7
+rerun exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "PR not confirmed merged https://github.com/example/repo/pull/7"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+=== C. recorded merge link is not downgraded on rerun
+first cleanup exit 1
+pending record:
+    id=task-x1
+    data=/private/tmp/fmv.ID198G/c/rerun-merged/home/data
+    spawn_gen=lab-task-x1
+    cleanup_incomplete=0
+    arg=--pr
+    arg=https://github.com/example/repo/pull/7
+notification present: no
+rerun exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: ""
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01)
+=== D. captain answers before replay, setting=on
+hold exit 0
+cleanup exit 1
+pending record:
+    id=task-x1
+    data=/private/tmp/fmv.ID198G/c/captain-on/home/data
+    spawn_gen=lab-task-x1
+    cleanup_incomplete=0
+    mode=retain
+    arg=--note
+    arg=PR not confirmed merged https://github.com/example/repo/pull/7
+answer exit 0
+answered: task-x1
+session start exit 0
+  title: Ship the sample change
+  state: done
+  hold_reason: "fm-hold-v1:Y2FwdGFpbiBtdXN0IGNob29zZSB0aGUgZm9sbG93LXVw"
+  hold_kind: captain
+  hold_until: "-"
+  links: none
+  body: "Resolution recorded by fm-captain-hold.\nDecision digest: 7008e21467dccc1e8961213b938d48001e9ca6506b35405204cb487cf47b1fc1\nResolution mode: answered\n\nCaptain decision:\nProceed.\nPR not confirmed merged https://github.com/example/repo/pull/7"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01) (hold: fm-hold-v1:Y2FwdGFpbiBtdXN0IGNob29zZSB0aGUgZm9sbG93LXVw) (hold-kind: captain)
+pending record:
+    (none)
+=== D. captain answers before replay, setting=off
+hold exit 0
+cleanup exit 1
+pending record:
+    id=task-x1
+    data=/private/tmp/fmv.ID198G/c/captain-off/home/data
+    spawn_gen=lab-task-x1
+    cleanup_incomplete=0
+    mode=retain
+    arg=--pr
+    arg=https://github.com/example/repo/pull/7
+answer exit 0
+answered: task-x1
+session start exit 0
+  title: "Ship the sample change https://github.com/example/repo/pull/7"
+  state: done
+  hold_reason: "fm-hold-v1:Y2FwdGFpbiBtdXN0IGNob29zZSB0aGUgZm9sbG93LXVw"
+  hold_kind: captain
+  hold_until: "-"
+  links: "pr:https://github.com/example/repo/pull/7"
+  body: "Resolution recorded by fm-captain-hold.\nDecision digest: 7008e21467dccc1e8961213b938d48001e9ca6506b35405204cb487cf47b1fc1\nResolution mode: answered\n\nCaptain decision:\nProceed."
+- [x] task-x1 - Ship the sample change https://github.com/example/repo/pull/7 (repo: sample) (kind: ship) (merged 2027-01-01) (hold: fm-hold-v1:Y2FwdGFpbiBtdXN0IGNob29zZSB0aGUgZm9sbG93LXVw) (hold-kind: captain)
+pending record:
+    (none)
+=== E. retained captain hold carries the note; snapshot and Bearings, setting removed
+cleanup exit 0
+  title: Ship the sample change
+  state: queued
+  hold_reason: "fm-hold-v1:Y2FwdGFpbiBtdXN0IGNob29zZSB0aGUgZm9sbG93LXVw"
+  hold_kind: captain
+  hold_until: "-"
+  links: none
+  body: "Captain hold set: 2027-01-01T17:18:05Z\n\nDeliverable of the finished work: PR not confirmed merged https://github.com/example/repo/pull/7"
+- [ ] task-x1 - Ship the sample change (repo: sample) (kind: ship) (since 2027-01-01) (hold: fm-hold-v1:Y2FwdGFpbiBtdXN0IGNob29zZSB0aGUgZm9sbG93LXVw) (hold-kind: captain)
+{"state":"queued","pr_url":"https://github.com/example/repo/pull/7","links":["https://github.com/example/repo/pull/7"],"verb":null}
+{"landed":[]}
+[{"id":"task-x1","key":"task-x1","verb":"captain-hold","summary":"Ship the sample change: captain must choose the follow-up","question":"Ship the sample change: captain must choose the follow-up","owner":"(main)"}]
+=== F. forged / malformed pending notes must be refused (valid one is the control)
+note=[PR not confirmed merged https://github.com/example/repo/pull/7] -> state=done record_kept=no
+BOOTSTRAP_INFO: closed the backlog item for task-x1 that an interrupted cleanup left open
+note=[PR not confirmed merged https://gitlab.example.com/example/repo/-/merge_requests/7] -> state=in_flight record_kept=yes
+BACKLOG_RECONCILE: task-x1: recorded backlog close could not be replayed: invalid pending-close arguments in /private/tmp/fmv.ID198G/c/forged-1/home/state/task-x1.backlog-close
+note=[PR not confirmed merged https://github.com/example/repo/pull/7 and merged] -> state=in_flight record_kept=yes
+BACKLOG_RECONCILE: task-x1: recorded backlog close could not be replayed: invalid pending-close arguments in /private/tmp/fmv.ID198G/c/forged-1/home/state/task-x1.backlog-close
+note=[PR not confirmed merged http://github.com/example/repo/pull/7] -> state=in_flight record_kept=yes
+BACKLOG_RECONCILE: task-x1: recorded backlog close could not be replayed: invalid pending-close arguments in /private/tmp/fmv.ID198G/c/forged-1/home/state/task-x1.backlog-close
+note=[PR not confirmed merged https://example.com/nothing] -> state=in_flight record_kept=yes
+BACKLOG_RECONCILE: task-x1: recorded backlog close could not be replayed: invalid pending-close arguments in /private/tmp/fmv.ID198G/c/forged-1/home/state/task-x1.backlog-close
+note=[PR not confirmed merged https://github.com/example/repo/pull/7%0Astate: done] -> state=in_flight record_kept=yes
+BACKLOG_RECONCILE: task-x1: recorded backlog close could not be replayed: invalid pending-close arguments in /private/tmp/fmv.ID198G/c/forged-1/home/state/task-x1.backlog-close
+=== G. two unconfirmed notes on one item, setting off
+  title: Ship the sample change
+  state: done
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  links: none
+  body: "PR not confirmed merged https://github.com/example/repo/pull/11\nPR not confirmed merged https://github.com/example/repo/pull/12"
+- [x] task-x1 - Ship the sample change (repo: sample) (kind: ship) (done 2027-01-01)
+{"state":"done","pr_url":"https://github.com/example/repo/pull/12","links":["https://github.com/example/repo/pull/11","https://github.com/example/repo/pull/12"],"verb":"done"}
+{"landed":[]}
