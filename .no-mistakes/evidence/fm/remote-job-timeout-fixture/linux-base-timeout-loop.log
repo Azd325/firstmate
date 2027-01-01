@@ -1,0 +1,78 @@
+== run1 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run2 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run3 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run4 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run5 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run6 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run7 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run8 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run9 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run10 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run11 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run12 rc=1
+--- published exit 125
+--- worker log:
+tail: option used in invalid context -- 2
+--- crashed pgid 858370
+ 858370  851130  858370 S    /bin/bash /tmp/fm-remote-job.RiEsGw/remote-root/bin/fm-remote-job-worker.sh
+ 858891  851130  858891 S    /bin/bash /tmp/fm-remote-job.RiEsGw/remote-root/bin/fm-remote-job-worker.sh
+ 858961  858891  858891 S    /bin/bash /tmp/fm-remote-job.RiEsGw/remote-root/bin/fm-remote-job-worker.sh --serve
+ 859793  858370  858370 S    /bin/bash /tmp/fm-remote-job.RiEsGw/remote-root/bin/fm-remote-job-worker.sh --serve
+ 873889  858961  858891 S    /bin/bash /tmp/fm-remote-job.RiEsGw/remote-root/bin/fm-remote-job-worker.sh --serve
+not ok - the worker did not terminate an over-time job
+not ok - the worker did not terminate an over-time job
+== run13 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run14 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run15 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run16 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run17 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run18 rc=1
+--- published exit 125
+--- worker log:
+tail: option used in invalid context -- 2
+--- crashed pgid 999043
+ 999043  991697  999043 S    /bin/bash /tmp/fm-remote-job.yqoId0/remote-root/bin/fm-remote-job-worker.sh
+ 999564  991697  999564 S    /bin/bash /tmp/fm-remote-job.yqoId0/remote-root/bin/fm-remote-job-worker.sh
+ 999636  999564  999564 S    /bin/bash /tmp/fm-remote-job.yqoId0/remote-root/bin/fm-remote-job-worker.sh --serve
+1000659  999043  999043 S    /bin/bash /tmp/fm-remote-job.yqoId0/remote-root/bin/fm-remote-job-worker.sh --serve
+1014961 1000659  999043 S    /bin/bash /tmp/fm-remote-job.yqoId0/remote-root/bin/fm-remote-job-worker.sh --serve
+not ok - the worker did not terminate an over-time job
+not ok - the worker did not terminate an over-time job
+== run19 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run20 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result

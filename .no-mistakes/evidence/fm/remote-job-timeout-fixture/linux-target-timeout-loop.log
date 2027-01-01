@@ -1,0 +1,69 @@
+== run1 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run2 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run3 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run4 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run5 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run6 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run7 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run8 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run9 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run10 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run11 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run12 rc=1
+--- published exit 125
+--- worker log:
+tail: option used in invalid context -- 2
+--- crashed pgid 389050
+ 389050  382096  389050 S    /bin/bash /tmp/fm-remote-job.xpOz9w/remote-root/bin/fm-remote-job-worker.sh
+ 389577  382096  389577 S    /bin/bash /tmp/fm-remote-job.xpOz9w/remote-root/bin/fm-remote-job-worker.sh
+ 389648  389577  389577 S    /bin/bash /tmp/fm-remote-job.xpOz9w/remote-root/bin/fm-remote-job-worker.sh --serve
+ 390667  389050  389050 S    /bin/bash /tmp/fm-remote-job.xpOz9w/remote-root/bin/fm-remote-job-worker.sh --serve
+ 405383  390667  389050 S    /bin/bash /tmp/fm-remote-job.xpOz9w/remote-root/bin/fm-remote-job-worker.sh --serve
+not ok - the worker did not terminate an over-time job (exit 125)
+not ok - the worker did not terminate an over-time job (exit 125)
+== run13 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run14 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run15 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run16 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run17 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run18 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run19 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result
+== run20 rc=0
+--- published exit 124
+ok - the worker enforces the job timeout and publishes its result

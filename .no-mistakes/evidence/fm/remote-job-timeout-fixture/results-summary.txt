@@ -1,0 +1,56 @@
+Host: macOS, system /bin/bash 3.2, real bin/fm-remote-job-worker.sh, test's Linux platform override for the supervisor cases.
+
+== unmodified target test, 3 runs ==
+run1: 43 ok, 0 not ok, last: ALL TESTS PASSED
+run2: 43 ok, 0 not ok, last: ALL TESTS PASSED
+run3: 43 ok, 0 not ok, last: ALL TESTS PASSED
+
+== stray TERM into the timeout job's process group ==
+base-stray-term-run1.log: --- worker published exit 143 not ok - the worker did not terminate an over-time job 
+base-stray-term-run2.log: --- worker published exit 143 not ok - the worker did not terminate an over-time job 
+base-stray-term-run3.log: --- worker published exit 143 not ok - the worker did not terminate an over-time job 
+base-stray-term-run4.log: --- worker published exit 143 not ok - the worker did not terminate an over-time job 
+base-stray-term-run5.log: --- worker published exit 143 not ok - the worker did not terminate an over-time job 
+target-stray-term-run1.log: --- worker published exit 124 
+target-stray-term-run2.log: --- worker published exit 124 
+target-stray-term-run3.log: --- worker published exit 124 
+target-stray-term-run4.log: --- worker published exit 124 
+target-stray-term-run5.log: --- worker published exit 124 
+target-stray-term-run6.log: --- worker published exit 124 
+target-stray-term-run7.log: --- worker published exit 124 
+target-stray-term-run8.log: --- worker published exit 124 
+
+== frozen leftover supervisor ==
+[base]
+--- processes in crashed-worker group 84726 after reclaim:
+84726 84726 T    /bin/bash $TMP/remote-root/bin/fm-remote-job-worker.sh
+count=1
+[target]
+--- processes in crashed-worker group 11768 after reclaim:
+count=0
+
+== worker timeout kill removed (target test) ==
+--- worker published exit 0
+not ok - the worker did not terminate an over-time job (exit 0)
+
+== worker never refuses quarantined ownership ==
+[refuse-recovery-base.log]
+--- refusal wait starts
+--- refusal wait returned after 1s rc=75
+--- refusal wait starts
+--- watchdog: foreground refusal wait still blocked after 90s; killing the test
+--- refusal wait ended 90s after it started
+[refuse-recovery-target.log]
+--- refusal wait starts
+--- refusal wait returned after 1s rc=75
+--- refusal wait starts
+not ok - quarantine recovery ignored a recorded live process
+--- refusal wait ended 21s after it started
+[refuse-replacement-base.log]
+--- refusal wait starts
+--- watchdog: foreground refusal wait still blocked after 90s; killing the test
+--- refusal wait ended 90s after it started
+[refuse-replacement-target.log]
+--- refusal wait starts
+not ok - a replacement worker ignored quarantined ownership
+--- refusal wait ended 32s after it started
