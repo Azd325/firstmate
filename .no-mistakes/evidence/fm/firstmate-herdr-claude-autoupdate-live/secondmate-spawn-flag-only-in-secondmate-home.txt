@@ -1,0 +1,11 @@
+## flag ONLY in secondmate home (primary has none); real Claude running unregistered in w2:p2
+99779 ~/.local/share/claude/versions/2.1.358
+$ fm-spawn.sh sm1 <home> "sleep 600" --secondmate --backend herdr
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.grPqm4
+warning: secondmate sm1 sync skipped before launch: primary default-branch commit cannot be resolved
+spawned sm1 harness=sleep kind=secondmate mode=secondmate yolo=off window=fm-lab-unreg-97509-13800:w2:p3 worktree=/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lv.IS3HOO/sm1
+exit=0
+old claude pid alive: []
+{"tab_id":"w2:t1","label":"1"}
+{"tab_id":"w2:t3","label":"fm-sm1"}
+process-info reads: 0

@@ -1,0 +1,10 @@
+## flag in primary home only; real Claude running unregistered in w2:p2
+$ fm-spawn.sh sm1 <home> "sleep 600" --secondmate --backend herdr
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.grPqm4
+warning: secondmate sm1 sync skipped before launch: primary default-branch commit cannot be resolved
+error: herdr tab 'fm-sm1' already exists in workspace w2 (session fm-lab-unreg-97509-13800)
+exit=1
+pane after: {"pid":99779,"name":"2.1.358"}
+{"tab_id":"w2:t1","label":"1"}
+{"tab_id":"w2:t2","label":"fm-sm1"}
+flag in secondmate home config: []

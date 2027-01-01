@@ -1,0 +1,6 @@
+real herdr herdr 0.9.5, real Claude Code 2.1.358; procreads = 'pane process-info' calls made by one verdict
+registered-claude [agent get: blocked] main=live(alive=alive,procreads=1) | branch-flag-off=live(alive=alive,procreads=1) | branch-flag-on=live(alive=alive,procreads=1)
+unregistered-claude [agent get: agent_not_found] main=no-agent(alive=dead,procreads=0) | branch-flag-off=no-agent(alive=dead,procreads=0) | branch-flag-on=live(alive=alive,procreads=1)
+unregistered-vi [agent get: agent_not_found] main=no-agent(alive=dead,procreads=0) | branch-flag-off=no-agent(alive=dead,procreads=0) | branch-flag-on=unknown(alive=unknown,procreads=10)
+unregistered-shell-only [agent get: agent_not_found] main=no-agent(alive=dead,procreads=0) | branch-flag-off=no-agent(alive=dead,procreads=0) | branch-flag-on=no-agent(alive=dead,procreads=1)
+missing-pane [agent get: agent_not_found] main=dead(alive=dead,procreads=0) | branch-flag-off=dead(alive=dead,procreads=0) | branch-flag-on=dead(alive=dead,procreads=0)

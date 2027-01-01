@@ -1,0 +1,23 @@
+## flag on; unregistered pane runs a NON-harness foreground process
+{"pid":2995,"name":"coreutils"}
+$ fm-spawn.sh sm1 <home> "sleep 600" --secondmate --backend herdr
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+error: herdr tab 'fm-sm1' already exists in workspace w2 (session fm-lab-unreg-97509-13800)
+exit=1
+{"tab_id":"w2:t1","label":"1"}
+{"tab_id":"w2:t3","label":"fm-sm1"}
+## flag on; same pane after Ctrl-C leaves a shell only
+{"pid":2133,"name":"zsh"}
+$ fm-spawn.sh sm1 <home> "sleep 600" --secondmate --backend herdr
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+spawned sm1 harness=sleep kind=secondmate mode=secondmate yolo=off window=fm-lab-unreg-97509-13800:w2:p4 worktree=/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lv.IS3HOO/sm1
+exit=0
+{"tab_id":"w2:t1","label":"1"}
+{"tab_id":"w2:t4","label":"fm-sm1"}
+flag in secondmate home config after a successful launch with the primary flag on: []

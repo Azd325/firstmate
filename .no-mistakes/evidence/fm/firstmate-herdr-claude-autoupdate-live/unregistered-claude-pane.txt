@@ -1,0 +1,12 @@
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Trust this folder?
+
+ /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-lv.IS3HOO/work
+
+ Files here can run code without asking. Learn more: https://code.claude.com/docs/en/permissions
+
+ ❯ No, exit
+   Yes, I trust this folder
+
+ enter to confirm · esc to cancel
