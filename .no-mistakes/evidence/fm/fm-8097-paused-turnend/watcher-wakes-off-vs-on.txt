@@ -1,0 +1,272 @@
+Real bin/fm-watch.sh + fm-wake-drain.sh + fm-crew-state.sh on disposable lab homes. code=base is 6f4b9eea, code=target is 492681f4.
+Each 'wake:' line is one watcher exit a supervisor would receive. Fixtures: refusing gh/gh-axi; a no-mistakes CLI reporting a running run (used where a 'working' crew is shown).
+
+=== later | code=base | config/paused-turnend-bound=off
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 3
+    turn-end throttle marker: none
+=== later | code=target | config/paused-turnend-bound=off
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 3
+    turn-end throttle marker: none
+=== later | code=target | config/paused-turnend-bound=on
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+    worker turn ends
+    worker turn ends
+    => wakes in this step: 0
+    turn-end throttle marker: none
+
+=== pair | code=base | config/paused-turnend-bound=off
+    worker status: paused: waiting for upstream release
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+      (timed out: 6/12 cycles)
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 1
+=== pair | code=target | config/paused-turnend-bound=off
+    worker status: paused: waiting for upstream release
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+      (timed out: 9/12 cycles)
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 1
+=== pair | code=target | config/paused-turnend-bound=on
+    worker status: paused: waiting for upstream release
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+      (timed out: 9/12 cycles)
+    => wakes in this step: 1
+    worker turn ends
+    => wakes in this step: 0
+
+=== due | code=base | config/paused-turnend-bound=off
+    (age held.status by 500s)
+    => wakes in this step: 0
+    crew state: state: working · source: run-step · validating (running)
+    [old pause: first turn-end is due]
+    worker turn ends
+    => wakes in this step: 0
+    [two more turn-ends inside the cadence]
+    worker turn ends
+    worker turn ends
+    => wakes in this step: 0
+    [cadence elapsed]
+    worker turn ends
+    => wakes in this step: 0
+=== due | code=target | config/paused-turnend-bound=off
+    (age held.status by 500s)
+    => wakes in this step: 0
+    crew state: state: working · source: run-step · validating (running)
+    [old pause: first turn-end is due]
+    worker turn ends
+    => wakes in this step: 0
+    [two more turn-ends inside the cadence]
+    worker turn ends
+    worker turn ends
+    => wakes in this step: 0
+    [cadence elapsed]
+    worker turn ends
+    => wakes in this step: 0
+=== due | code=target | config/paused-turnend-bound=on
+    (age held.status by 500s)
+    => wakes in this step: 0
+    crew state: state: working · source: run-step · validating (running)
+    [old pause: first turn-end is due]
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 1
+    [two more turn-ends inside the cadence]
+    worker turn ends
+    worker turn ends
+    => wakes in this step: 0
+    (age .paused-resurfaced-turnend-held by 500s)
+    [cadence elapsed]
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 1
+
+=== until | code=base | config/paused-turnend-bound=off
+    worker status: paused: waiting for window until 2027-01-01T12:29:44Z
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    before until (125s left):
+    => wakes in this step: 1
+    [until passed, no new turn]
+    => wakes in this step: 0
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    first turn-end after until:
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    later turn-ends:
+    => wakes in this step: 2
+=== until | code=target | config/paused-turnend-bound=off
+    worker status: paused: waiting for window until 2027-01-01T12:33:43Z
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    before until (111s left):
+    => wakes in this step: 1
+    [until passed, no new turn]
+    => wakes in this step: 0
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    first turn-end after until:
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    later turn-ends:
+    => wakes in this step: 2
+=== until | code=target | config/paused-turnend-bound=on
+    worker status: paused: waiting for window until 2027-01-01T12:36:56Z
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+    before until (131s left):
+    => wakes in this step: 0
+    [until passed, no new turn]
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 1
+    worker turn ends
+    first turn-end after until:
+    => wakes in this step: 0
+    worker turn ends
+    worker turn ends
+    later turn-ends:
+    => wakes in this step: 0
+
+=== events | code=base | config/paused-turnend-bound=off
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 1
+    worker status: needs-decision: choose the release
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+    => wakes in this step: 1
+    worker status: paused: waiting again
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker status: working: resumed build
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+    => wakes in this step: 1
+=== events | code=target | config/paused-turnend-bound=off
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 1
+    worker status: needs-decision: choose the release
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+    => wakes in this step: 1
+    worker status: paused: waiting again
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker status: working: resumed build
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+    => wakes in this step: 1
+=== events | code=target | config/paused-turnend-bound=on
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+    => wakes in this step: 0
+    worker status: needs-decision: choose the release
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+    => wakes in this step: 1
+    worker status: paused: waiting again
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker status: working: resumed build
+    worker turn ends
+      wake: signal: $LAB/state/held.status $LAB/state/held.turn-ended
+    => wakes in this step: 1
+
+=== afk | code=base | config/paused-turnend-bound=off
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 2
+=== afk | code=target | config/paused-turnend-bound=off
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    worker turn ends
+      wake: signal: $LAB/state/held.turn-ended
+    => wakes in this step: 2
+=== afk | code=target | config/paused-turnend-bound=on
+    worker status: paused: waiting for upstream release
+      wake: signal: $LAB/state/held.status
+    => wakes in this step: 1
+    worker turn ends
+    worker turn ends
+    => wakes in this step: 0
+
+=== grace | code=base | config/paused-turnend-bound=off
+    worker status: working: building
+    => wakes in this step: 0
+    crew state: state: working · source: run-step · validating (running)
+    worker turn ends
+    (watcher is inside its signal grace window)
+    worker status: paused: waiting for upstream release
+    => wakes in this step: 0
+=== grace | code=target | config/paused-turnend-bound=off
+    worker status: working: building
+    => wakes in this step: 0
+    crew state: state: working · source: run-step · validating (running)
+    worker turn ends
+    (watcher is inside its signal grace window)
+    worker status: paused: waiting for upstream release
+    => wakes in this step: 0
+=== grace | code=target | config/paused-turnend-bound=on
+    worker status: working: building
+    => wakes in this step: 0
+    crew state: state: working · source: run-step · validating (running)
+    worker turn ends
+    (watcher is inside its signal grace window)
+    worker status: paused: waiting for upstream release
+    => wakes in this step: 0
