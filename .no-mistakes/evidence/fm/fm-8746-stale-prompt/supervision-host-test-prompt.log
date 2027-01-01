@@ -1,0 +1,6 @@
+1..4
+ok - host: a branch prompt that cannot be generated is reported and never resumes the saved conversation
+ok - host: a branch prompt that changed between turns opens a new conversation on the current prompt
+ok - host: without the prompt-refresh setting a changed branch prompt keeps the saved conversation and prompt
+ok - host: an unchanged branch prompt resumes the same conversation
+FM_TEST_COMPLETE

@@ -1,0 +1,54 @@
+=== SETTING ABSENT (code: base-76a8cb17)
+--- wake 1: first wake, rule A
+engine calls: 1
+last engine session args:
+arg=--session-id arg=76530ae8-3671-4d50-9fbc-bb262c40e377 
+engine record:
+  engine=claude
+  model=sonnet
+  session=76530ae8-3671-4d50-9fbc-bb262c40e377
+  key=70155:2320944192:4294967295
+  turns=1
+  conversation_cost=0.102203
+  ended=1798805037
+latest outcome:
+{"seq":1,"epoch":1798805031,"task":"demo","wake":"signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab-pr.L4PQcz/off/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 1 finished and is continuing. Its current state could not be confirmed (no local copy is on record and the window showed no output); I took no action on it.","silent":false,"statusEndpoint"
+saved prompt home rule: exact token RULE-A
+--- wake 2: branch prompt changed to rule B
+engine calls: 2
+last engine session args:
+arg=--resume arg=76530ae8-3671-4d50-9fbc-bb262c40e377 
+engine record:
+  engine=claude
+  model=sonnet
+  session=76530ae8-3671-4d50-9fbc-bb262c40e377
+  key=70155:2320944192:4294967295
+  turns=2
+  conversation_cost=0.123668
+  ended=1798805067
+latest outcome:
+{"seq":2,"epoch":1798805061,"task":"demo","wake":"signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab-pr.L4PQcz/off/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 2 finished and is continuing. Its current state still cannot be confirmed; I took no action on it.","silent":false,"statusEndpoint":106,"statusIdent":"strong:16777231:957074960:1798805002.8
+saved prompt home rule: exact token RULE-A
+--- wake 3: prompt generator would now fail
+engine calls: 3
+last engine session args:
+arg=--resume arg=76530ae8-3671-4d50-9fbc-bb262c40e377 
+engine record:
+  engine=claude
+  model=sonnet
+  session=76530ae8-3671-4d50-9fbc-bb262c40e377
+  key=70155:2320944192:4294967295
+  turns=3
+  conversation_cost=0.141378
+  ended=1798805094
+latest outcome:
+{"seq":3,"epoch":1798805085,"task":"demo","wake":"signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab-pr.L4PQcz/off/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 3 finished and is continuing. Its current state still cannot be confirmed; I took no action on it.","silent":false,"statusEndpoint":159,"statusIdent":"strong:16777231:957074960:1798805002.8
+saved prompt home rule: exact token RULE-A
+host exited: no
+--- host log
+1798805001	start	gen=host-70159-1798805000	primary=claude
+1798805037	handled	turn=host-70159-1798805000.1	posture=away	rc=0	reports=1	error=0 cost=0.102203 conversation_cost=0.102203 input=12 cache_read=95372 cache_write=20268 output=1157 turns=6	signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab-pr.L4PQcz/off/state/demo.status
+1798805067	handled	turn=host-70159-1798805000.2	posture=away	rc=0	reports=1	error=0 cost=0.021465 conversation_cost=0.123668 input=10 cache_read=84324 cache_write=1618 output=654 turns=4	signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab-pr.L4PQcz/off/state/demo.status
+1798805094	handled	turn=host-70159-1798805000.3	posture=away	rc=0	reports=1	error=0 cost=0.01771 conversation_cost=0.141378 input=8 cache_read=67608 cache_write=1476 output=503 turns=3	signal: /var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T//fm-lab-pr.L4PQcz/off/state/demo.status
+--- gh fixture calls:
+none

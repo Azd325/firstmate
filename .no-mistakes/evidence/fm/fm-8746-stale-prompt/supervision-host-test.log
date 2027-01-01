@@ -1,0 +1,10 @@
+1..39
+ok - grant cleanup stops under contention without changing another owner's state
+ok - host exits within the capped cleanup waits when TERM arrives under a held queue lock
+ok - mid-run grant release keeps waiting for the queue lock
+ok - handback diagnostics print every section header
+ok - host: a parked host whose arm reported waits for the close without starting processes (Bash 5.3)
+ok - host: an arm that disappears without a close ends the wait within a probe
+ok - host: a parked host stopped by TERM or HUP exits with the signal's code and removes its state files
+ok - host: an attended wake the branch may take is handled on the engine, and its routine outcome never wakes main
+not ok - handled then TERM: the wake was not handled on the engine: 1798805567	start	gen=host-72265-1798805566	primary=claude

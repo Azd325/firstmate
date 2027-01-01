@@ -1,0 +1,43 @@
+=== SETTING PRESENT, captain present (attended)
+--- wake 1: first wake
+engine calls: 1
+last engine session args:
+arg=--session-id arg=5a760874-2983-4ef5-9512-f6f799c50e3f 
+engine record:
+  engine=claude
+  model=sonnet
+  session=5a760874-2983-4ef5-9512-f6f799c50e3f
+  key=8606:1725825950:4294967295
+  turns=1
+  conversation_cost=0.031563
+  ended=1798805174
+  prompt_digest=5a8ebd1f8fc21f0dfedb6b79373f54d18a2909346c67e51e84eb1b27a46f9cb3
+latest outcome:
+{"seq":1,"epoch":1798805162,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.yTyzTL/att/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 1 finished and is continuing. Its live state could not be confirmed (no local copy found for it); no action taken.","silent":false,"statusEndpoint":53,"statusIdent":"strong:16777231:957102839:1798805113.251543266"}
+saved prompt home rule: exact token RULE-A
+--- wake 2: prompt changed
+engine calls: 2
+last engine session args:
+arg=--session-id arg=07f3217d-26a8-43d1-a041-8767a1839d90 
+engine record:
+  engine=claude
+  model=sonnet
+  session=07f3217d-26a8-43d1-a041-8767a1839d90
+  key=8606:1725825950:4294967295
+  turns=1
+  conversation_cost=0.087563
+  ended=1798805242
+  prompt_digest=9c45c02b7377442ec3d0df5b4e975263f633a4d06674989d48176289fea45f07
+latest outcome:
+{"seq":2,"epoch":1798805227,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.yTyzTL/att/state/demo.status","verdict":"routine","summary":"RULE-B demo: the worker reports step 2 finished and is continuing. Its local copy is not recorded or could not be found, so its current state could not be confirmed; no action taken.","silent":false,"statusEndpoint":106,"statusIdent":"strong:16777231:9571028
+saved prompt home rule: exact token RULE-B
+turn 1 wake message carries the captain's words: 1
+turn 2 wake message carries the captain's words: 1
+--- host.out
+watcher: started pid=9991 (beacon fresh)
+--- host log
+1798805111	start	gen=host-9172-1798805110	primary=claude
+1798805175	handled	turn=host-9172-1798805110.1	posture=attended	rc=0	reports=1	error=0 cost=0.031563 conversation_cost=0.031563 input=12 cache_read=109845 cache_write=2551 output=1035 turns=6	signal: /private/tmp/fm-lab-pr.yTyzTL/att/state/demo.status
+1798805243	handled	turn=host-9172-1798805110.2	posture=attended	rc=0	reports=1	error=0 cost=0.087563 conversation_cost=0.087563 input=12 cache_read=95989 cache_write=17180 output=922 turns=6	signal: /private/tmp/fm-lab-pr.yTyzTL/att/state/demo.status
+--- gh fixture calls:
+none

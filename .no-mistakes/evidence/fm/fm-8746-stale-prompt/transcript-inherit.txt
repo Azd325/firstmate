@@ -1,0 +1,6 @@
+rc=0
+primary config:
+supervision-host-off
+supervision-host-prompt-refresh
+child config after propagation:
+supervision-host-off

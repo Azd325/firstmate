@@ -1,0 +1,13 @@
+--- base run 1
+1..1
+not ok - handled then TERM: the wake was not handled on the engine: 1798805766	start	gen=host-58684-1798805764	primary=claude
+--- head run 1
+1..1
+not ok - handled then TERM: the wake was not handled on the engine: 1798805845	start	gen=host-90245-1798805843	primary=claude
+--- base run 2
+1..1
+not ok - handled then TERM: the wake was not handled on the engine: 1798805914	start	gen=host-23597-1798805913	primary=claude
+--- head run 2
+1..1
+ok - host: a host stopped right after a handled wake exits and leaves the wake queue usable
+FM_TEST_COMPLETE

@@ -1,0 +1,117 @@
+=== SETTING TOGGLED AND PRESENT (away)
+--- wake 1: setting absent, rule A
+engine calls: 1
+last engine session args:
+arg=--session-id arg=75cbd2f8-3970-44d7-8e05-0d7ef480830e 
+engine record:
+  engine=claude
+  model=sonnet
+  session=75cbd2f8-3970-44d7-8e05-0d7ef480830e
+  key=9177:2391584901:4294967295
+  turns=1
+  conversation_cost=0.04303
+  ended=1798805176
+latest outcome:
+{"seq":1,"epoch":1798805166,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 1 finished and is continuing. Its current state could not be confirmed (no local copy found, nothing visible from its window); I took no action.","silent":false,"statusEndpoint":53,"statusIdent":"strong:16777231:957102863:17988
+saved prompt home rule: exact token RULE-A
+--- wake 2: setting created while the host runs; record has no digest
+engine calls: 2
+last engine session args:
+arg=--session-id arg=44f7d027-bb68-4466-96d7-6fd09da9d88e 
+engine record:
+  engine=claude
+  model=sonnet
+  session=44f7d027-bb68-4466-96d7-6fd09da9d88e
+  key=9177:2391584901:4294967295
+  turns=1
+  conversation_cost=0.033466
+  ended=1798805264
+  prompt_digest=5a8ebd1f8fc21f0dfedb6b79373f54d18a2909346c67e51e84eb1b27a46f9cb3
+latest outcome:
+{"seq":2,"epoch":1798805225,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 2 finished and is continuing; no action taken. Its live state could not be confirmed (the check found no local copy on record).","silent":false,"statusEndpoint":106,"statusIdent":"strong:16777231:957102863:1798805113.435737435"
+saved prompt home rule: exact token RULE-A
+--- wake 3: setting present, prompt unchanged
+engine calls: 3
+last engine session args:
+arg=--resume arg=44f7d027-bb68-4466-96d7-6fd09da9d88e 
+engine record:
+  engine=claude
+  model=sonnet
+  session=44f7d027-bb68-4466-96d7-6fd09da9d88e
+  key=9177:2391584901:4294967295
+  turns=2
+  conversation_cost=0.053409
+  ended=1798805302
+  prompt_digest=5a8ebd1f8fc21f0dfedb6b79373f54d18a2909346c67e51e84eb1b27a46f9cb3
+latest outcome:
+{"seq":3,"epoch":1798805295,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 3 finished and is continuing; no action taken. Its live state still cannot be confirmed (no local copy on record).","silent":false,"statusEndpoint":159,"statusIdent":"strong:16777231:957102863:1798805113.435737435"}
+saved prompt home rule: exact token RULE-A
+--- wake 4: setting present, prompt changed to rule B
+engine calls: 4
+last engine session args:
+arg=--session-id arg=d81f0f81-2c4c-49c7-895e-56f25fd6d832 
+engine record:
+  engine=claude
+  model=sonnet
+  session=d81f0f81-2c4c-49c7-895e-56f25fd6d832
+  key=9177:2391584901:4294967295
+  turns=1
+  conversation_cost=0.042744
+  ended=1798805344
+  prompt_digest=9c45c02b7377442ec3d0df5b4e975263f633a4d06674989d48176289fea45f07
+latest outcome:
+{"seq":4,"epoch":1798805336,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status","verdict":"routine","summary":"RULE-B demo worker reports step 4 finished and is continuing. Its local copy could not be found, so current state could not be independently confirmed; no action taken.","silent":false,"statusEndpoint":212,"statusIdent":"strong:16777231:957102863:1798805113.4
+saved prompt home rule: exact token RULE-B
+--- wake 5: setting present, prompt unchanged again
+engine calls: 5
+last engine session args:
+arg=--resume arg=d81f0f81-2c4c-49c7-895e-56f25fd6d832 
+engine record:
+  engine=claude
+  model=sonnet
+  session=d81f0f81-2c4c-49c7-895e-56f25fd6d832
+  key=9177:2391584901:4294967295
+  turns=2
+  conversation_cost=0.062952
+  ended=1798805371
+  prompt_digest=9c45c02b7377442ec3d0df5b4e975263f633a4d06674989d48176289fea45f07
+latest outcome:
+{"seq":5,"epoch":1798805366,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status","verdict":"routine","summary":"RULE-B demo worker reports step 5 finished and is continuing. Its local copy still cannot be found, so this rests on the worker's own report; no action taken.","silent":false,"statusEndpoint":265,"statusIdent":"strong:16777231:957102863:1798805113.435737435"}
+saved prompt home rule: exact token RULE-B
+=== GENERATION FAILURE with setting present
+--- wake 6: prompt cannot be generated
+engine calls: 5
+last engine session args:
+arg=--resume arg=d81f0f81-2c4c-49c7-895e-56f25fd6d832 
+engine record:
+  engine=claude
+  model=sonnet
+  session=d81f0f81-2c4c-49c7-895e-56f25fd6d832
+  key=9177:2391584901:4294967295
+  turns=2
+  conversation_cost=0.062952
+  ended=1798805371
+  prompt_digest=9c45c02b7377442ec3d0df5b4e975263f633a4d06674989d48176289fea45f07
+latest outcome:
+{"seq":5,"epoch":1798805366,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status","verdict":"routine","summary":"RULE-B demo worker reports step 5 finished and is continuing. Its local copy still cannot be found, so this rests on the worker's own report; no action taken.","silent":false,"statusEndpoint":265,"statusIdent":"strong:16777231:957102863:1798805113.435737435"}
+saved prompt home rule: exact token RULE-B
+--- host.out (handback to main)
+watcher: started pid=10001 (beacon fresh)
+watcher: started pid=96286 (beacon fresh) recovery-generation=84783.1798805349.txf8v1
+signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status
+supervision-host: the away session could not take this wake: the branch prompt or engine conversation could not be prepared; this wake is yours
+host rc: 0
+queued wakes left for main:
+1798805373	11	signal	demo.status	signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status
+1798805374	12	signal	demo.status	signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status
+--- host log
+1798805111	start	gen=host-9181-1798805110	primary=claude
+1798805176	handled	turn=host-9181-1798805110.1	posture=away	rc=0	reports=1	error=0 cost=0.04303 conversation_cost=0.04303 input=14 cache_read=136640 cache_write=4922 output=965 turns=7	signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status
+1798805264	handled	turn=host-9181-1798805110.2	posture=away	rc=0	reports=1	error=0 cost=0.033466 conversation_cost=0.033466 input=14 cache_read=135003 cache_write=2092 output=1157 turns=7	signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status
+1798805302	handled	turn=host-9181-1798805110.3	posture=away	rc=0	reports=1	error=0 cost=0.019943 conversation_cost=0.053409 input=10 cache_read=85382 cache_write=1486 output=544 turns=4	signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status
+1798805344	handled	turn=host-9181-1798805110.4	posture=away	rc=0	reports=1	error=0 cost=0.042744 conversation_cost=0.042744 input=14 cache_read=134681 cache_write=4317 output=1198 turns=7	signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status
+1798805371	handled	turn=host-9181-1798805110.5	posture=away	rc=0	reports=1	error=0 cost=0.020208 conversation_cost=0.062952 input=10 cache_read=87882 cache_write=1490 output=544 turns=4	signal: /private/tmp/fm-lab-pr.9KX4vK/on/state/demo.status
+1798805380	prompt-generation-failed	fm-branch-prompt.sh produced no usable prompt; the saved conversation is not resumed
+1798805383	to-main	the away session could not take this wake: the branch prompt or engine conversation could not be prepared; this wake is yours
+--- gh fixture calls:
+none

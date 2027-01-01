@@ -1,0 +1,54 @@
+=== SETTING ABSENT (code: target-770ab249)
+--- wake 1: first wake, rule A
+engine calls: 1
+last engine session args:
+arg=--session-id arg=5ca7c90e-3aee-418d-848c-4ae64bec3d33 
+engine record:
+  engine=claude
+  model=sonnet
+  session=5ca7c90e-3aee-418d-848c-4ae64bec3d33
+  key=9179:2617293107:4294967295
+  turns=1
+  conversation_cost=0.038912
+  ended=1798805178
+latest outcome:
+{"seq":1,"epoch":1798805164,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.OBl7wt/off/state/demo.status","verdict":"captain","summary":"RULE-A demo worker reported step 1 finished and continuing, but its current state cannot be confirmed: the state check says the local copy is gone, its record lists none, and a look at its window showed nothing. I changed, relaunched and merged nothing; plea
+saved prompt home rule: exact token RULE-A
+--- wake 2: branch prompt changed to rule B
+engine calls: 2
+last engine session args:
+arg=--resume arg=5ca7c90e-3aee-418d-848c-4ae64bec3d33 
+engine record:
+  engine=claude
+  model=sonnet
+  session=5ca7c90e-3aee-418d-848c-4ae64bec3d33
+  key=9179:2617293107:4294967295
+  turns=2
+  conversation_cost=0.060505
+  ended=1798805232
+latest outcome:
+{"seq":2,"epoch":1798805220,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.OBl7wt/off/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 2 finished and continuing. Its current state still cannot be confirmed (local copy reads as gone), as already flagged for your return; no action taken.","silent":false,"statusEndpoint":106,"statusIdent":"strong:16777231:957102
+saved prompt home rule: exact token RULE-A
+--- wake 3: prompt generator would now fail
+engine calls: 3
+last engine session args:
+arg=--resume arg=5ca7c90e-3aee-418d-848c-4ae64bec3d33 
+engine record:
+  engine=claude
+  model=sonnet
+  session=5ca7c90e-3aee-418d-848c-4ae64bec3d33
+  key=9179:2617293107:4294967295
+  turns=3
+  conversation_cost=0.081195
+  ended=1798805276
+latest outcome:
+{"seq":3,"epoch":1798805268,"task":"demo","wake":"signal: /private/tmp/fm-lab-pr.OBl7wt/off/state/demo.status","verdict":"routine","summary":"RULE-A demo worker reports step 3 finished and continuing. Current state still unconfirmed, as already flagged for your return; no action taken.","silent":false,"statusEndpoint":159,"statusIdent":"strong:16777231:957102822:1798805113.103280215"}
+saved prompt home rule: exact token RULE-A
+host exited: no
+--- host log
+1798805111	start	gen=host-9183-1798805110	primary=claude
+1798805178	handled	turn=host-9183-1798805110.1	posture=away	rc=0	reports=1	error=0 cost=0.038912 conversation_cost=0.038912 input=16 cache_read=150743 cache_write=3129 output=1129 turns=8	signal: /private/tmp/fm-lab-pr.OBl7wt/off/state/demo.status
+1798805232	handled	turn=host-9183-1798805110.2	posture=away	rc=0	reports=1	error=0 cost=0.021593 conversation_cost=0.060505 input=12 cache_read=104386 cache_write=1480 output=521 turns=5	signal: /private/tmp/fm-lab-pr.OBl7wt/off/state/demo.status
+1798805276	handled	turn=host-9183-1798805110.3	posture=away	rc=0	reports=1	error=0 cost=0.02069 conversation_cost=0.081195 input=12 cache_read=111579 cache_write=1357 output=408 turns=5	signal: /private/tmp/fm-lab-pr.OBl7wt/off/state/demo.status
+--- gh fixture calls:
+none
