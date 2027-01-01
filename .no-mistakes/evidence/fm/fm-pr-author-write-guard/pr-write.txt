@@ -1,0 +1,13 @@
+1..10
+ok - guard off: a write on another author's PR runs unchecked
+ok - guard on: a write on another author's PR is refused as an owner decision
+ok - guard on: a write on the owner's PR runs
+ok - guard on: a write on a PR this home's task recorded runs
+ok - guard on: an unreadable account refuses the write
+ok - the write targets exactly the checked URL
+ok - every action builds its gh call from the checked URL; PR links in content pass through
+ok - resolve-thread refuses a thread of another PR
+ok - an unknown action or option is refused
+ok - author reads use the URL host, not an inherited GH_HOST
+FM_TEST_COMPLETE
+exit=0
