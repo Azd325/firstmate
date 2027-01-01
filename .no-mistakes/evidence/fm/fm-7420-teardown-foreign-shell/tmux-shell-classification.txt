@@ -1,0 +1,119 @@
+--- spawn-nmlv7420b: exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.fDpVki
+spawned nmlv7420b harness=sleep kind=scout window=primary:fm-nmlv7420b worktree=/private/tmp/fm-lab.fDpVki/uh/.treehouse/demo-46e7f5/1/demo
+--- hold: exit 0
+complete: nmlv7420b captain-call inventory reviewed
+worktree=/private/tmp/fm-lab.fDpVki/uh/.treehouse/demo-46e7f5/1/demo tasktmp=/tmp/fm-nmlv7420b
+===== INTERACTIVE shells (each must refuse)
+zsh-login      pid=10100  alive ttys008  -zsh
+bash-i         pid=10119  alive ttys009  bash --norc -i
+sh-i           pid=10137  alive ttys010  /bin/sh -i
+zsh-emulate    pid=10157  alive ttys011  zsh --emulate sh -i
+bash-s-arg     pid=10171  alive ttys012  bash --norc -s foo
+bash-rcfile    pid=10187  alive ttys013  bash --noprofile --init-file /private/tmp/fm-lab.fDpVki/init rc.sh -o pipefail -i
+spaced-path    pid=10205  alive ttys014  /private/tmp/fm-lab.fDpVki/my tools/bin/bash --norc -i
+bash-opt       pid=10218  alive ttys015  bash --norc -O extglob -i
+bash-login     pid=10242  alive ttys016  /bin/bash --login
+dash-i         pid=10277  alive ttys017  /bin/dash -i
+ksh-i          pid=10296  alive ttys018  /bin/ksh -i
+tcsh-i         pid=10325  alive ttys019  -bin/tcsh -f -i
+tasktmp-zsh    pid=10340  alive ttys020  zsh -i
+--- td-interactive: exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.fDpVki
+REFUSED: a shell on another terminal stands in a task folder of nmlv7420b (pid 10100 10119 10137 10157 10171 10187 10205 10218 10242 10277 10296 10325 10340). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+== named in refusal vs. started shells
+zsh-login: named
+bash-i: named
+sh-i: named
+zsh-emulate: named
+bash-s-arg: named
+bash-rcfile: named
+spaced-path: named
+bash-opt: named
+bash-login: named
+dash-i: named
+ksh-i: named
+tcsh-i: named
+tasktmp-zsh: named
+named count=13 started=13
+== after refusal
+zsh-login      pid=10100  alive ttys008  -zsh
+bash-i         pid=10119  alive ttys009  bash --norc -i
+sh-i           pid=10137  alive ttys010  /bin/sh -i
+zsh-emulate    pid=10157  alive ttys011  zsh --emulate sh -i
+bash-s-arg     pid=10171  alive ttys012  bash --norc -s foo
+bash-rcfile    pid=10187  alive ttys013  bash --noprofile --init-file /private/tmp/fm-lab.fDpVki/init rc.sh -o pipefail -i
+spaced-path    pid=10205  alive ttys014  /private/tmp/fm-lab.fDpVki/my tools/bin/bash --norc -i
+bash-opt       pid=10218  alive ttys015  bash --norc -O extglob -i
+bash-login     pid=10242  alive ttys016  /bin/bash --login
+dash-i         pid=10277  alive ttys017  /bin/dash -i
+ksh-i          pid=10296  alive ttys018  /bin/ksh -i
+tcsh-i         pid=10325  alive ttys019  -bin/tcsh -f -i
+tasktmp-zsh    pid=10340  alive ttys020  zsh -i
+/private/tmp/fm-lab.fDpVki/state/nmlv7420b.meta
+/private/tmp/fm-lab.fDpVki/uh/.treehouse/demo-46e7f5/1/demo
+/tmp/fm-nmlv7420b
+===== COMMAND shells and programs (each must be reaped); plus a person outside the folder (must survive)
+bash-c         pid=20813  alive ttys008  bash -o pipefail -c sleep 900; :
+sh-c           pid=20825  alive ttys009  /bin/sh -c sleep 900; :
+zsh-c          pid=20844  alive ttys010  zsh -c sleep 900; :
+bash-script    pid=20867  alive ttys011  bash /private/tmp/fm-lab.fDpVki/dev.sh
+bash-C-script  pid=20882  alive ttys012  bash -C /private/tmp/fm-lab.fDpVki/dev.sh
+bash-lc        pid=20902  alive ttys013  bash -lc sleep 900; :
+bash-ic        pid=20921  alive ttys014  bash --norc -ic sleep 900; :
+rcfile-c       pid=20940  alive ttys015  bash --rcfile /dev/null -c sleep 900; :
+rcfile-ic      pid=20959  alive ttys016  bash --rcfile /dev/null -ic sleep 900; :
+program        pid=20981  alive ttys017  sleep 900
+outside        pid=23002  alive ttys018  bash --norc -i [cwd outside task folders]
+--- td-commands: exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.fDpVki
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for nmlv7420b: 1479 8645 20813 20825 20844 20852 20858 20867 20882 20899 20902 20915 20921 20938 20940 20956 20959 20971 20978 20981 21052
+teardown: force-killing leaked worktree process(es) for nmlv7420b: 1479
+🌳 Worktree returned to pool.
+teardown nmlv7420b complete (window primary:fm-nmlv7420b, worktree /private/tmp/fm-lab.fDpVki/uh/.treehouse/demo-46e7f5/1/demo)
+Backlog: nmlv7420b just finished (this home keeps no markdown backlog at /private/tmp/fm-lab.fDpVki/data/backlog.md). Update /private/tmp/fm-lab.fDpVki/data/backlog.md - move nmlv7420b to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+== after teardown
+bash-c         pid=20813  gone  ttys008  bash -o pipefail -c sleep 900; :
+sh-c           pid=20825  gone  ttys009  /bin/sh -c sleep 900; :
+zsh-c          pid=20844  gone  ttys010  zsh -c sleep 900; :
+bash-script    pid=20867  gone  ttys011  bash /private/tmp/fm-lab.fDpVki/dev.sh
+bash-C-script  pid=20882  gone  ttys012  bash -C /private/tmp/fm-lab.fDpVki/dev.sh
+bash-lc        pid=20902  gone  ttys013  bash -lc sleep 900; :
+bash-ic        pid=20921  gone  ttys014  bash --norc -ic sleep 900; :
+rcfile-c       pid=20940  gone  ttys015  bash --rcfile /dev/null -c sleep 900; :
+rcfile-ic      pid=20959  gone  ttys016  bash --rcfile /dev/null -ic sleep 900; :
+program        pid=20981  gone  ttys017  sleep 900
+outside        pid=23002  alive ttys018  bash --norc -i [cwd outside task folders]
+ls: cannot access '/private/tmp/fm-lab.fDpVki/state/nmlv7420b.meta': No such file or directory
+--- log:
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10100	ppid=96874	tty=ttys008	-zsh
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10119	ppid=96874	tty=ttys009	bash
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10137	ppid=96874	tty=ttys010	/bin/sh
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10157	ppid=96874	tty=ttys011	zsh
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10171	ppid=96874	tty=ttys012	bash
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10187	ppid=96874	tty=ttys013	bash
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10205	ppid=96874	tty=ttys014	/private/tmp/fm-lab.fDpVki/my tools/bin/bash
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10218	ppid=96874	tty=ttys015	bash
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10242	ppid=96874	tty=ttys016	/bin/bash
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10277	ppid=96874	tty=ttys017	/bin/dash
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10296	ppid=96874	tty=ttys018	/bin/ksh
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10325	ppid=96874	tty=ttys019	-bin/tcsh
+2027-01-01T13:58:06Z	nmlv7420b	refused	pid=10340	ppid=96874	tty=ttys020	zsh
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=1479	ppid=840	tty=ttys006	/etc/profiles/per-user/~/bin/zsh
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=8645	ppid=1479	tty=ttys006	sleep
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20813	ppid=96874	tty=ttys008	bash
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20825	ppid=96874	tty=ttys009	/bin/sh
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20844	ppid=96874	tty=ttys010	zsh
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20867	ppid=96874	tty=ttys011	bash
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20882	ppid=96874	tty=ttys012	bash
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20902	ppid=96874	tty=ttys013	bash
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20921	ppid=96874	tty=ttys014	bash
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20940	ppid=96874	tty=ttys015	bash
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20959	ppid=96874	tty=ttys016	bash
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20971	ppid=20921	tty=ttys014	sleep
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=20981	ppid=96874	tty=ttys017	sleep
+2027-01-01T13:58:17Z	nmlv7420b	killed	pid=21052	ppid=20959	tty=ttys016	sleep
+2027-01-01T13:58:20Z	nmlv7420b	force-killed	pid=1479	ppid=840	tty=ttys006	/etc/profiles/per-user/~/bin/zsh
+--- gh calls:
+none

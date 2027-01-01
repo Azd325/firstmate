@@ -1,0 +1,58 @@
+--- spawn-nmlv7420a: exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.9pjUZu
+spawned nmlv7420a harness=sleep kind=scout window=primary:fm-nmlv7420a worktree=/private/tmp/fm-lab.9pjUZu/uh/.treehouse/demo-ab3687/1/demo
+--- hold: exit 0
+complete: nmlv7420a captain-call inventory reviewed
+worktree=/private/tmp/fm-lab.9pjUZu/uh/.treehouse/demo-ab3687/1/demo
+task-pane-shell=36335 person-shell=46601 leaked=47726
+bash %0 /dev/ttys003 pid=32294 bash {run-worktree}
+fm-nmlv7420a %1 /dev/ttys006 pid=36335 coreutils /private/tmp/fm-lab.9pjUZu/uh/.treehouse/demo-ab3687/1/demo
+fm-nmlv7420a %2 /dev/ttys008 pid=46601 zsh /private/tmp/fm-lab.9pjUZu/uh/.treehouse/demo-ab3687/1/demo
+== before
+## processes (pid tty command)
+36335 ttys006  -zsh
+46601 ttys008  zsh
+47726 ??       sleep 801
+--- td1: exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.9pjUZu
+REFUSED: a shell on another terminal stands in a task folder of nmlv7420a (pid 46601). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+== after refusal
+## processes (pid tty command)
+36335 ttys006  -zsh
+46601 ttys008  zsh
+47726 ??       sleep 801
+/private/tmp/fm-lab.9pjUZu/state/nmlv7420a.meta
+/private/tmp/fm-lab.9pjUZu/uh/.treehouse/demo-ab3687/1/demo
+--- log:
+2027-01-01T13:57:08Z	nmlv7420a	refused	pid=46601	ppid=32284	tty=ttys008	zsh
+--- td1b: exit 1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.9pjUZu
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: a shell on another terminal stands in a task folder of nmlv7420a (pid 46601). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+== person leaves the folder (shell stays open)
+BER% cd ~
+BER%
+--- td2: exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.9pjUZu
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for nmlv7420a: 37082 44744 47726
+teardown: force-killing leaked worktree process(es) for nmlv7420a: 37082
+🌳 Worktree returned to pool.
+teardown nmlv7420a complete (window primary:fm-nmlv7420a, worktree /private/tmp/fm-lab.9pjUZu/uh/.treehouse/demo-ab3687/1/demo)
+Backlog: nmlv7420a just finished (this home keeps no markdown backlog at /private/tmp/fm-lab.9pjUZu/data/backlog.md). Update /private/tmp/fm-lab.9pjUZu/data/backlog.md - move nmlv7420a to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+== after rerun
+## processes (pid tty command)
+36335 gone
+46601 gone
+47726 gone
+ls: cannot access '/private/tmp/fm-lab.9pjUZu/state/nmlv7420a.meta': No such file or directory
+/private/tmp/fm-lab.9pjUZu/uh/.treehouse/demo-ab3687/1/demo
+--- log:
+2027-01-01T13:57:08Z	nmlv7420a	refused	pid=46601	ppid=32284	tty=ttys008	zsh
+2027-01-01T13:57:12Z	nmlv7420a	refused	pid=46601	ppid=32284	tty=ttys008	zsh
+2027-01-01T13:57:18Z	nmlv7420a	killed	pid=37082	ppid=36393	tty=ttys006	/etc/profiles/per-user/~/bin/zsh
+2027-01-01T13:57:18Z	nmlv7420a	killed	pid=44744	ppid=37082	tty=ttys006	sleep
+2027-01-01T13:57:18Z	nmlv7420a	killed	pid=47726	ppid=32016	tty=??	sleep
+2027-01-01T13:57:21Z	nmlv7420a	force-killed	pid=37082	ppid=36393	tty=ttys006	/etc/profiles/per-user/~/bin/zsh
+--- gh calls:
+none

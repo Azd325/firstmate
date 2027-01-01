@@ -1,0 +1,48 @@
+{"name":"default","running":true,"socket_path":"/tmp/h.5sOg/.config/herdr/herdr.sock"}
+🌳 Setting up worktree...
+🌳 Leased worktree at ~/.treehouse/demo-03a33a/1/demo. Run 'treehouse return ~/.treehouse/demo-03a33a/1/demo' to release it.
+spawned nmlv7420h harness=sleep kind=scout window=fm-lab-nm7420-94916-22027:w1:p2 worktree=/tmp/h.5sOg/.treehouse/demo-03a33a/1/demo
+complete: nmlv7420h captain-call inventory reviewed
+window=fm-lab-nm7420-94916-22027:w1:p2
+worktree=/tmp/h.5sOg/.treehouse/demo-03a33a/1/demo
+backend=herdr
+herdr_session=fm-lab-nm7420-94916-22027
+herdr_workspace_id=w1
+herdr_tab_id=w1:t2
+herdr_pane_id=w1:p2
+== person opens their own Herdr workspace in the task worktree
+person pane=w2:p1 pid=7353
+ 7353 ttys006  -zsh
+== processes with cwd in worktree before
+ 6066 ttys007  sleep 900
+ 7353 ttys006  -zsh
+99685 ttys007  -zsh
+== panes before
+w1:p2 /private/tmp/h.5sOg/.treehouse/demo-03a33a/1/demo
+w2:p1 /private/tmp/h.5sOg/.treehouse/demo-03a33a/1/demo
+--- teardown --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.BOimgJ
+REFUSED: a shell on another terminal stands in a task folder of nmlv7420h (pid 7353). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit 1
+== after refusal
+ 7353 ttys006  -zsh
+/private/tmp/fm-lab.BOimgJ/state/nmlv7420h.meta
+/tmp/h.5sOg/.treehouse/demo-03a33a/1/demo
+== panes after refusal
+w2:p1 /private/tmp/h.5sOg/.treehouse/demo-03a33a/1/demo
+2027-01-01T13:59:36Z	nmlv7420h	refused	pid=7353	ppid=95096	tty=ttys006	-zsh
+== person cd's out, pane stays open
+--- rerun teardown
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.BOimgJ
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+🌳 Worktree returned to pool.
+teardown nmlv7420h complete (window fm-lab-nm7420-94916-22027:w1:p2, worktree /tmp/h.5sOg/.treehouse/demo-03a33a/1/demo)
+Backlog: nmlv7420h just finished (this home keeps no markdown backlog at /private/tmp/fm-lab.BOimgJ/data/backlog.md). Update /private/tmp/fm-lab.BOimgJ/data/backlog.md - move nmlv7420h to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit 0
+== after rerun
+ 7353 ttys006  -zsh
+ls: cannot access '/private/tmp/fm-lab.BOimgJ/state/nmlv7420h.meta': No such file or directory
+2027-01-01T13:59:36Z	nmlv7420h	refused	pid=7353	ppid=95096	tty=ttys006	-zsh
+--- gh calls:
+none
+herdr lab teardown exit 0

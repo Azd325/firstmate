@@ -1,0 +1,40 @@
+isolated core before: {"hidden_finished":0,"terminals":[]}
+🌳 Setting up worktree...
+🌳 Leased worktree at ~/.treehouse/demo-3af488/1/demo. Run 'treehouse return ~/.treehouse/demo-3af488/1/demo' to release it.
+spawned nmlv7420k harness=sleep kind=scout window=default:t1 worktree=/tmp/h.qxzS/.treehouse/demo-3af488/1/demo
+complete: nmlv7420k captain-call inventory reviewed
+window=default:t1
+worktree=/tmp/h.qxzS/.treehouse/demo-3af488/1/demo
+backend=hc
+hc_session=default
+hc_terminal=t1
+hc_keep=1
+== person opens their own terminal in the task worktree
+{"address":"t2","agent":"zsh","cwd":"/tmp/h.qxzS/.treehouse/demo-3af488/1/demo","state":"live","turn":0}
+{"hidden_finished":0,"terminals":[{"address":"t1","agent":"zsh","cwd":"/tmp/h.qxzS/.treehouse/demo-3af488/1/demo","state":"live","turn":0},{"address":"t2","agent":"zsh","cwd":"/tmp/h.qxzS/.treehouse/demo-3af488/1/demo","state":"live","turn":0}]}
+2981 ttys001  sleep 900
+3942 ttys003  zsh
+96605 ttys001  /bin/zsh -l
+person shell pid=3942
+--- teardown --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.8JDbO6
+REFUSED: a shell on another terminal stands in a task folder of nmlv7420k (pid 3942). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit 1
+== after refusal
+ 3942 ttys003  zsh
+/private/tmp/fm-lab.8JDbO6/state/nmlv7420k.meta
+/tmp/h.qxzS/.treehouse/demo-3af488/1/demo
+{"hidden_finished":0,"terminals":[{"address":"t2","agent":"zsh","cwd":"/tmp/h.qxzS/.treehouse/demo-3af488/1/demo","state":"live","turn":0}]}
+2027-01-01T14:32:55Z	nmlv7420k	refused	pid=3942	ppid=96564	tty=ttys003	zsh
+== person closes their shell
+--- rerun teardown
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.8JDbO6
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+🌳 Worktree returned to pool.
+teardown nmlv7420k complete (window default:t1, worktree /tmp/h.qxzS/.treehouse/demo-3af488/1/demo)
+Backlog: nmlv7420k just finished (this home keeps no markdown backlog at /private/tmp/fm-lab.8JDbO6/data/backlog.md). Update /private/tmp/fm-lab.8JDbO6/data/backlog.md - move nmlv7420k to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit 0
+ls: cannot access '/private/tmp/fm-lab.8JDbO6/state/nmlv7420k.meta': No such file or directory
+--- gh calls:
+none
+{"stopped":true}

@@ -1,0 +1,14 @@
+spawned nmlv7420c harness=sleep kind=scout window=primary:fm-nmlv7420c worktree=/private/tmp/fm-lab.3LyS2k/uh/.treehouse/demo-28f791/1/demo
+--- hold: exit 0
+complete: nmlv7420c captain-call inventory reviewed
+== BASE 6f4b9eea teardown; person's shell in their own window:
+66626 ttys008  zsh -i
+--- td-base: exit 0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm-lab.3LyS2k
+teardown: reaping leaked worktree process(es) for nmlv7420c: 58817 65475 66626
+teardown: force-killing leaked worktree process(es) for nmlv7420c: 58817 66626
+🌳 Worktree returned to pool.
+teardown nmlv7420c complete (window primary:fm-nmlv7420c, worktree /private/tmp/fm-lab.3LyS2k/uh/.treehouse/demo-28f791/1/demo)
+Backlog: nmlv7420c just finished (this home keeps no markdown backlog at /private/tmp/fm-lab.3LyS2k/data/backlog.md). Update /private/tmp/fm-lab.3LyS2k/data/backlog.md - move nmlv7420c to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+== after base teardown
+person shell 66626 GONE (killed by cleanup)
