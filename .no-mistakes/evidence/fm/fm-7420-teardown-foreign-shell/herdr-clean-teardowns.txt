@@ -1,0 +1,12 @@
+### q7420h1 (no person shell)
+teardown q7420h1 complete (window fm-lab-t7420c-19569-10893:w2:p2, worktree /tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+exit=0
+### q7420h2 (no person shell)
+teardown q7420h2 complete (window fm-lab-t7420c-19569-10893:w3:p2, worktree /tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+exit=0
+### q7420h3 (no person shell)
+teardown q7420h3 complete (window fm-lab-t7420c-19569-10893:w4:p2, worktree /tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+exit=0
+### q7420h4 (no person shell)
+teardown q7420h4 complete (window fm-lab-t7420c-19569-10893:w5:p2, worktree /tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+exit=0

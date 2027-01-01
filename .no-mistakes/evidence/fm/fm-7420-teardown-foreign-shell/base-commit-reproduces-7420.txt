@@ -1,0 +1,18 @@
+### base 6f4b9eea teardown, same #7420 setup
+== person splits the task window (default login shell, cwd = task worktree)
+person shell pid=99111 cwd=/private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo
+  %47 /dev/ttys003 94445 coreutils
+  %48 /dev/ttys005 99111 zsh
+$ fm-teardown.sh q7420e --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+teardown: reaping leaked worktree process(es) for q7420e: 869 94623 98320 99111
+teardown: force-killing leaked worktree process(es) for q7420e: 94623 99111
+🌳 Worktree returned to pool.
+teardown q7420e complete (window firstmate:fm-q7420e, worktree /private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+Backlog: q7420e just finished (this home keeps no markdown backlog at /private/tmp/fm7420.cV6l/lab/data/backlog.md). Update /private/tmp/fm7420.cV6l/lab/data/backlog.md - move q7420e to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+-- after base teardown
+  pid 99111 GONE
+  pid 94445 GONE
+  pid 869 GONE
+  meta: removed; worktree dir: present; tmux window: closed; treehouse: 

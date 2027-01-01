@@ -1,0 +1,27 @@
+panes: w1:p2 w1:p3   task-pane shell=22679  person split shell=28912
+  22679 ttys005  -zsh cwd=/private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo
+  28912 ttys003  -zsh cwd=/private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo
+$ fm-teardown.sh q7420h --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+REFUSED: a shell on another terminal stands in a task folder of q7420h (pid 28912). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit=1
+-- after refusal
+panes: w1:p3 
+  pid 28912 ALIVE: ttys003  -zsh
+  pid 22679 GONE
+  meta: kept
+2027-01-01T12:30:57Z	q7420h	refused	pid=28912	ppid=19712	tty=ttys003	-zsh
+== person leaves the folder (cd /), rerun
+person shell cwd=/
+$ fm-teardown.sh q7420h --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+🌳 Worktree returned to pool.
+teardown q7420h complete (window fm-lab-t7420c-19569-10893:w1:p2, worktree /tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+Backlog: q7420h just finished (this home keeps no markdown backlog at /private/tmp/fm7420.cV6l/lab/data/backlog.md). Update /private/tmp/fm7420.cV6l/lab/data/backlog.md - move q7420h to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+-- after rerun
+panes: w1:p3 
+  pid 28912 ALIVE: ttys003  -zsh
+  pid 22679 GONE
+  meta: removed

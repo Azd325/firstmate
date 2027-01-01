@@ -1,0 +1,42 @@
+== person splits the task window (default login shell, cwd = task worktree)
+person shell pid=22721 cwd=/private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo
+  %3 /dev/ttys003 21625 coreutils
+  %4 /dev/ttys005 22721 zsh
+$ fm-teardown.sh q7420a 
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+REFUSED: a shell on another terminal stands in a task folder of q7420a (pid 22721). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit=1
+$ fm-teardown.sh q7420a --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: a shell on another terminal stands in a task folder of q7420a (pid 22721). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit=1
+-- after refusals
+  pid 22721 ALIVE: ttys005  -zsh
+  pid 21625 ALIVE: ttys003  -zsh
+  pid 22818 ALIVE: ??       sleep 999
+  meta: kept; worktree dir: present; tmux window: open; treehouse: 
+2027-01-01T12:26:55Z	q7420a	refused	pid=22721	ppid=14505	tty=ttys005	-zsh
+2027-01-01T12:26:57Z	q7420a	refused	pid=22721	ppid=14505	tty=ttys005	-zsh
+== person leaves the folder (cd /), then rerun
+person shell cwd=/
+$ fm-teardown.sh q7420a 
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for q7420a: 21744 22619 22818
+teardown: force-killing leaked worktree process(es) for q7420a: 21744
+🌳 Worktree returned to pool.
+teardown q7420a complete (window firstmate:fm-q7420a, worktree /private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+Backlog: q7420a just finished (this home keeps no markdown backlog at /private/tmp/fm7420.cV6l/lab/data/backlog.md). Update /private/tmp/fm7420.cV6l/lab/data/backlog.md - move q7420a to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+-- after rerun
+  pid 22721 GONE
+  pid 21625 GONE
+  pid 22818 GONE
+  meta: removed; worktree dir: present; tmux window: closed; treehouse: 
+2027-01-01T12:26:55Z	q7420a	refused	pid=22721	ppid=14505	tty=ttys005	-zsh
+2027-01-01T12:26:57Z	q7420a	refused	pid=22721	ppid=14505	tty=ttys005	-zsh
+2027-01-01T12:27:03Z	q7420a	killed	pid=21744	ppid=21671	tty=ttys003	/bin/zsh
+2027-01-01T12:27:03Z	q7420a	killed	pid=22619	ppid=21744	tty=ttys003	sleep
+2027-01-01T12:27:03Z	q7420a	killed	pid=22818	ppid=22716	tty=??	sleep
+2027-01-01T12:27:06Z	q7420a	force-killed	pid=21744	ppid=21671	tty=ttys003	/bin/zsh

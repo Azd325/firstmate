@@ -1,0 +1,58 @@
+pid=42566 tty=ttys006 cwd=<wt> args=/bin/bash --noprofile --init-file <h>/init rc.sh -i
+pid=42569 tty=ttys007 cwd=<wt> args=/bin/bash --noprofile --rcfile <h>/init rc.sh -i
+pid=42572 tty=ttys008 cwd=<wt> args=bash --noprofile --norc -o pipefail -i
+pid=42575 tty=ttys009 cwd=<wt> args=bash --noprofile --norc -O extglob -i
+pid=42578 tty=ttys010 cwd=<wt> args=bash --noprofile --norc -C -i
+pid=42580 tty=ttys011 cwd=<wt> args=bash --noprofile --norc -s foo
+pid=42584 tty=ttys012 cwd=<wt> args=-bash --noprofile --norc
+pid=42587 tty=ttys013 cwd=<wt>/sub args=zsh -f -i
+pid=42590 tty= cwd= args=
+pid=42596 tty=ttys015 cwd=<wt> args=zsh -f -o nobeep
+pid=42599 tty=ttys014 cwd=/private/tmp/fm-q7420b args=/bin/sh -i
+pid=42602 tty=ttys016 cwd=<wt> args=/bin/dash -i
+pid=42605 tty=ttys017 cwd=<wt> args=/bin/ksh -i
+pid=42610 tty=ttys018 cwd=<wt> args=-bin/csh -f -i
+pid=42613 tty=ttys019 cwd=<wt> args=-bin/tcsh -f
+pid=42620 tty=ttys020 cwd=<wt> args=fish --no-config -i
+pid=42626 tty=ttys021 cwd=<wt> args=fish --no-config -iC set x 1
+pid=42630 tty=ttys022 cwd=<wt> args=fish --no-config -Cset x 1
+pid=42636 tty=ttys023 cwd=<wt> args=fish --no-config --init-command set x 1
+pid=42643 tty=ttys024 cwd=<wt> args=fish --no-config --profile <h>/prof
+pid=42649 tty=ttys025 cwd=<wt> args=fish --no-config -d 3 --features all
+$ fm-teardown.sh q7420b --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+REFUSED: a shell on another terminal stands in a task folder of q7420b (pid 42566 42569 42572 42575 42578 42580 42584 42587 42596 42599 42602 42605 42610 42613 42620 42626 42630 42636 42643 42649). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit=1
+pid=42566 alive named
+pid=42569 alive named
+pid=42572 alive named
+pid=42575 alive named
+pid=42578 alive named
+pid=42580 alive named
+pid=42584 alive named
+pid=42587 alive named
+pid=42590 dead NOT-NAMED
+pid=42596 alive named
+pid=42599 alive named
+pid=42602 alive named
+pid=42605 alive named
+pid=42610 alive named
+pid=42613 alive named
+pid=42620 alive named
+pid=42626 alive named
+pid=42630 alive named
+pid=42636 alive named
+pid=42643 alive named
+pid=42649 alive named
+  meta: kept; worktree dir: present; tmux window: open; treehouse: 
+== all person shells closed; rerun
+$ fm-teardown.sh q7420b --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for q7420b: 38683 42268
+teardown: force-killing leaked worktree process(es) for q7420b: 38683
+🌳 Worktree returned to pool.
+teardown q7420b complete (window firstmate:fm-q7420b, worktree /private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+Backlog: q7420b just finished (this home keeps no markdown backlog at /private/tmp/fm7420.cV6l/lab/data/backlog.md). Update /private/tmp/fm7420.cV6l/lab/data/backlog.md - move q7420b to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+  meta: removed; worktree dir: present; tmux window: closed; treehouse: 

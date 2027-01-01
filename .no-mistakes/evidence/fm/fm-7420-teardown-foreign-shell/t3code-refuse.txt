@@ -1,0 +1,25 @@
+### T3 Code scout task (fake T3 server), person shell in its worktree
+person shell pid=6686 ttys003  /bin/bash --noprofile --norc -i cwd=/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-backend-t3code-tests.b5MQX8/person/wt
+REFUSED: a shell on another terminal stands in a task folder of t3person0177d0f19 (pid 6686). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit=1
+person shell ALIVE
+meta kept
+-- shell leaves; rerun
+teardown t3person0177d0f19 complete (window mcp:2c8f0d4e-7b1a-4f3c-9e2d-abcdef012345, worktree /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-backend-t3code-tests.b5MQX8/person/wt)
+exit=0
+person shell GONE
+meta removed
+### force-retire a zellij secondmate that has a T3 Code child secondmate; person shell in the child home
+person shell pid=15582 ttys003  /bin/bash --noprofile --norc -i cwd=/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-backend-t3code-tests.b5MQX8/nested-zellij/child-home/state
+REFUSED: a shell on another terminal stands in a task folder of npzellij0177d0f19 (pid 15582). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit=1
+person shell ALIVE
+child home present
+### same nested case on base 6f4b9eea
+### force-retire a zellij secondmate that has a T3 Code child secondmate; person shell in the child home
+person shell pid=21028 ttys003  /bin/bash --noprofile --norc -i cwd=/private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-backend-t3code-tests.b5MQX8/nested-zellij/child-home/state
+teardown: reaping leaked secondmate home process(es) for npzellij0177d0f19: 21028
+teardown npzellij0177d0f19 complete (window firstmate:1, worktree /private/var/folders/m7/v02n8pqn167dn42b0vdb3l4h0000gn/T/fm-backend-t3code-tests.b5MQX8/nested-zellij/sm-home)
+exit=0
+person shell GONE
+child home removed

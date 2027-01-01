@@ -1,0 +1,17 @@
+### zsh --emulate sh
+pid=81490 tty=ttys006 args=zsh --emulate sh -f -i
+$ fm-teardown.sh q7420d --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+REFUSED: a shell on another terminal stands in a task folder of q7420d (pid 81490). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit=1
+pid=81490 SURVIVED
+  meta: kept; worktree dir: present; tmux window: open; treehouse: 
+$ fm-teardown.sh q7420d --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+teardown: reaping leaked worktree process(es) for q7420d: 78645 81178
+teardown: force-killing leaked worktree process(es) for q7420d: 78645
+🌳 Worktree returned to pool.
+teardown q7420d complete (window firstmate:fm-q7420d, worktree /private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+Backlog: q7420d just finished (this home keeps no markdown backlog at /private/tmp/fm7420.cV6l/lab/data/backlog.md). Update /private/tmp/fm7420.cV6l/lab/data/backlog.md - move q7420d to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0

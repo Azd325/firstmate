@@ -1,0 +1,25 @@
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+🌳 Setting up worktree...
+🌳 Leased worktree at /tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo. Run 'treehouse return /tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo' to release it.
+spawned q7420k harness=sleep kind=scout window=fm-hclab-t7420-32449-6810:t1 worktree=/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo
+window=fm-hclab-t7420-32449-6810:t1
+backend=hc
+hc_session=fm-hclab-t7420-32449-6810
+hc_terminal=t1
+hc_keep=1
+person shell pid=42422 ttys006  /bin/zsh -f -i cwd=/private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo
+$ fm-teardown.sh q7420k --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+REFUSED: a shell on another terminal stands in a task folder of q7420k (pid 42422). Teardown signals nothing and keeps the folders and records while it is there; cd out of it or close that terminal, then rerun teardown.
+exit=1
+  pid 42422 ALIVE: ttys006  /bin/zsh -f -i
+  meta: kept
+-- shell leaves; rerun
+$ fm-teardown.sh q7420k --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+🌳 Worktree returned to pool.
+teardown q7420k complete (window fm-hclab-t7420-32449-6810:t1, worktree /tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+Backlog: q7420k just finished (this home keeps no markdown backlog at /private/tmp/fm7420.cV6l/lab/data/backlog.md). Update /private/tmp/fm7420.cV6l/lab/data/backlog.md - move q7420k to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+  meta: removed

@@ -1,0 +1,38 @@
+### target b0479bd6: commands on their own terminals
+pid=66244 tty=ttys006 args=bash --noprofile --norc -c sleep 900; :
+pid=66256 tty=ttys007 args=bash -o pipefail -O extglob -c sleep 900; :
+pid=66281 tty=ttys008 args=bash <h>/dev.sh
+pid=66298 tty=ttys009 args=bash <h>/dev.sh
+pid=66318 tty=ttys010 args=/bin/bash <h>/dev.sh
+pid=66342 tty=ttys011 args=bash -C <h>/dev.sh
+pid=66359 tty=ttys012 args=sh -C -c sleep 900; :
+pid=66370 tty=ttys013 args=zsh -f -c sleep 900; :
+pid=66386 tty=ttys014 args=/bin/dash -c sleep 900; :
+pid=66400 tty=ttys015 args=-bin/tcsh -f -c sleep 900
+pid=66414 tty=ttys016 args=fish --no-config -c sleep 900
+pid=66424 tty=ttys017 args=fish --no-config --command=sleep 900
+pid=66437 tty=ttys018 args=fish --no-config <h>/dev.fish
+pid=66450 tty=ttys019 args=sleep 900
+$ fm-teardown.sh q7420c --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+teardown: reaping leaked worktree process(es) for q7420c: 60869 65574 66220 66244 66256 66281 66290 66298 66312 66318 66341 66342 66349 66359 66368 66370 66386 66390 66397 66400 66405 66414 66424 66432 66434 66437 66445 66450 66462 66472
+teardown: force-killing leaked worktree process(es) for q7420c: 60869
+🌳 Worktree returned to pool.
+teardown q7420c complete (window firstmate:fm-q7420c, worktree <wt>)
+Backlog: q7420c just finished (this home keeps no markdown backlog at /private/tmp/fm7420.cV6l/lab/data/backlog.md). Update /private/tmp/fm7420.cV6l/lab/data/backlog.md - move q7420c to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+pid=66244 reaped/gone
+pid=66256 reaped/gone
+pid=66281 reaped/gone
+pid=66298 reaped/gone
+pid=66318 reaped/gone
+pid=66342 reaped/gone
+pid=66359 reaped/gone
+pid=66370 reaped/gone
+pid=66386 reaped/gone
+pid=66400 reaped/gone
+pid=66414 reaped/gone
+pid=66424 reaped/gone
+pid=66437 reaped/gone
+pid=66450 reaped/gone
+  meta: removed; worktree dir: present; tmux window: closed; treehouse: 

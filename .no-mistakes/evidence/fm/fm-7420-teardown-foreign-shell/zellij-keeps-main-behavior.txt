@@ -1,0 +1,17 @@
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+spawned q7420y harness=sleep kind=scout window=fm-lab-zj:1 worktree=/private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo
+window=fm-lab-zj:1
+backend=zellij
+person shell pid=85392 args=ttys008  /bin/zsh -f -i cwd=/private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo
+$ fm-teardown.sh q7420y --force
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/tmp/fm7420.cV6l/lab
+teardown: reaping leaked worktree process(es) for q7420y: 82424 84975 85392
+teardown: force-killing leaked worktree process(es) for q7420y: 82424 85392
+🌳 Worktree returned to pool.
+teardown q7420y complete (window fm-lab-zj:1, worktree /private/tmp/fm7420.cV6l/th/.treehouse/demo-942ac6/1/demo)
+Backlog: q7420y just finished (this home keeps no markdown backlog at /private/tmp/fm7420.cV6l/lab/data/backlog.md). Update /private/tmp/fm7420.cV6l/lab/data/backlog.md - move q7420y to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+  pid 85392 GONE
+  meta: removed
+A session by the name "fm-lab-zj" exists and is active, but will be force killed and deleted.
+Session: "fm-lab-zj" successfully deleted.
