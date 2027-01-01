@@ -1,0 +1,153 @@
+Real bin/fm-watch.sh and bin/fm-crew-state.sh in a marked lab home with a private tmux 3.5a server (built in a temp dir). Fixtures: no-mistakes (axi TOON + runs.awaiting_agent_since in a lab state.sqlite), gh/gh-axi (no calls were made).
+
+
+## A: flag on, done:, delivered-PR run (head rebased) parks
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798829600	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798829612	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798829629
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · run: 01RUN
+  watcher exit 0: check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798829635	4	check	wait-gate-wg	check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 16s
+
+## A2: same opening, more polls
+  watcher: quiet for 16s
+
+## A3: gate reopens (run resumes, parks again)
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798829707
+  watcher exit 0: check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798829712	5	check	wait-gate-wg	check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 16s
+
+## A4: re-park with no read between (only the opening stamp moves)
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798829740
+  watcher exit 0: check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798829746	6	check	wait-gate-wg	check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 16s
+  gate markers in state/: .wait-gate-checked-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 .wait-gate-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 
+  gh fixture calls: 
+
+## C: flag on, ask-user gate after done: one notice per opening
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798829777	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798829790	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798829809
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher exit 0: check: ask-user gate parked: task=wg run=01RUN step=test
+    queued: 1798829817	4	check	parked-gate-wg-01RUN-test-…	check: ask-user gate parked: task=wg run=01RUN step=test
+  watcher: quiet for 16s
+  watcher: quiet for 16s
+
+## C2: reopen, same findings
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798829896
+  watcher exit 0: check: validation gate after done: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+    queued: 1798829907	5	check	wait-gate-wg	check: validation gate after done: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher: quiet for 16s
+  watcher: quiet for 16s
+  gh fixture calls: 
+
+
+
+## D: flag on, adversarial: newest status is working: / another PR
+  status += done: PR https://github.com/o/r/pull/7 checks green working: addressing review feedback
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824778
+  crew-state: state: unknown · source: pane · harness state unavailable (unknown missing)
+    queued: 1798824777	2	signal	wg.status	signal: $LAB/state/wg.status
+  watcher: quiet for 8s
+  gh fixture calls: 
+
+
+## B-rerun: flag on, paused:, delivered-PR run parks and reopens twice (run alone)
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798825083
+  watcher exit 0: check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798825089	1	check	wait-gate-wg	check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 16s
+
+## reopen 1
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798825131
+  watcher exit 0: check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798825137	2	check	wait-gate-wg	check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 16s
+
+## reopen 2
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798825180
+  watcher exit 0: check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798825186	3	check	wait-gate-wg	check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 16s
+  gh fixture calls: 
+
+## D-rerun: flag on, task's recorded PR is #8, parked run manages #7, head rebased
+  status += done: PR https://github.com/o/r/pull/8 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798825218	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/8 checks green
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798825233	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798825251
+  crew-state: state: unknown · source: pane · harness state unavailable (unknown missing)
+  watcher: quiet for 14s
+  gh fixture calls: 
+
+## E-reopen: both flags, paused:, ask-user gate, captain=present
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798825291
+  watcher exit 0: check: ask-user gate parked: task=wg run=01RUN step=test
+    queued: 1798825298	1	check	parked-gate-wg-01RUN-test-…	check: ask-user gate parked: task=wg run=01RUN step=test
+  watcher exit 0: stale: primary:fm-wg (paused wait superseded: run 01RUN is parked at a human-owed gate with no open decision)
+    queued: 1798825307	2	stale	primary:fm-wg	stale: primary:fm-wg (paused wait superseded: run 01RUN is parked at a human-owed gate with no open decision)
+  watcher: quiet for 16s
+
+## reopen (captain=present)
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798825355
+  watcher exit 0: stale: primary:fm-wg (paused wait superseded: run 01RUN is parked at a human-owed gate with no open decision)
+    queued: 1798825363	3	stale	primary:fm-wg	stale: primary:fm-wg (paused wait superseded: run 01RUN is parked at a human-owed gate with no open decision)
+  watcher: quiet for 16s
+  gh fixture calls: 
+
+## E-reopen: both flags, paused:, ask-user gate, captain=away
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798825405
+  watcher exit 0: check: ask-user gate parked: task=wg run=01RUN step=test
+    queued: 1798825409	1	check	parked-gate-wg-01RUN-test-…	check: ask-user gate parked: task=wg run=01RUN step=test
+  watcher: quiet for 16s
+
+## reopen (captain=away)
+  [run] 01RUN executing
+  watcher: quiet for 10s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798825455
+  watcher exit 0: check: validation gate after paused: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+    queued: 1798825461	2	check	wait-gate-wg	check: validation gate after paused: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher: quiet for 16s
+  gh fixture calls: 

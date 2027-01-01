@@ -1,0 +1,143 @@
+Real bin/fm-watch.sh and bin/fm-crew-state.sh in a marked lab home with a private tmux 3.5a server (built in a temp dir). Fixtures: no-mistakes (axi TOON + runs.awaiting_agent_since in a lab state.sqlite), gh/gh-axi (no calls were made).
+base = 6f4b9eea, head = e4253376; config/parked-gate-wake absent.
+
+### code=base flag=absent status=DONE run-head=rebased
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824334	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798824344	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824359
+  crew-state: state: unknown · source: pane · harness state unavailable (unknown missing)
+  watcher: quiet for 7s
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824385
+  watcher: quiet for 7s
+  gate markers in state/: 
+  prompt/queue gate notices: 0
+  gh fixture calls: 
+
+### code=base flag=absent status=DONE run-head=samehead
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824402	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798824412	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824426
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 7s
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824461
+  watcher: quiet for 7s
+  gate markers in state/: 
+  prompt/queue gate notices: 0
+  gh fixture calls: 
+
+### code=base flag=absent status=PAUSED run-head=rebased
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824496
+  crew-state: state: unknown · source: pane · harness state unavailable (unknown missing)
+  watcher: quiet for 7s
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824537
+  watcher: quiet for 7s
+  gate markers in state/: 
+  prompt/queue gate notices: 0
+  gh fixture calls: 
+
+### code=base flag=absent status=PAUSED run-head=samehead
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824572
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 7s
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824618
+  watcher: quiet for 7s
+  gate markers in state/: 
+  prompt/queue gate notices: 0
+  gh fixture calls: 
+
+### code=head flag=absent status=DONE run-head=rebased
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824645	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824665
+  crew-state: state: unknown · source: pane · harness state unavailable (unknown missing)
+    queued: 1798824664	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798824678	4	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 7s
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824719
+  watcher: quiet for 7s
+  gate markers in state/: 
+  prompt/queue gate notices: 0
+  gh fixture calls: 
+
+### code=head flag=absent status=DONE run-head=samehead
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824748	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824771
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · run: 01RUN
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798824786	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 7s
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824824
+  watcher: quiet for 7s
+  gate markers in state/: 
+  prompt/queue gate notices: 0
+  gh fixture calls: 
+
+### code=head flag=absent status=PAUSED run-head=rebased
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824855
+  crew-state: state: unknown · source: pane · harness state unavailable (unknown missing)
+  watcher: quiet for 7s
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824888
+  watcher: quiet for 7s
+  gate markers in state/: 
+  prompt/queue gate notices: 0
+  gh fixture calls: 
+
+### code=head flag=absent status=PAUSED run-head=samehead
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824915
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 7s
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824948
+  watcher: quiet for 7s
+  gate markers in state/: 
+  prompt/queue gate notices: 0
+  gh fixture calls: 

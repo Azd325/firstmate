@@ -1,0 +1,140 @@
+Real bin/fm-watch.sh and bin/fm-crew-state.sh in a marked lab home with a private tmux 3.5a server (built in a temp dir). Fixtures: no-mistakes (axi TOON + runs.awaiting_agent_since in a lab state.sqlite), gh/gh-axi (no calls were made).
+
+## F: open needs-decision for the run, then answered (gate=auto-fix)
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824335	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798824347	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824362
+  status += needs-decision [key=nm-01RUN-test]: pick A or B paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824369	5	signal	wg.status	needs-decision: $LAB/state/wg.status
+  watcher: quiet for 8s
+  gate markers in state/: .wait-gate-checked-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 .wait-gate-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 
+
+## F2: answered, same opening
+  status += resolved [key=nm-01RUN-test]: took A
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824393	7	signal	wg.status	signal: $LAB/state/wg.status
+  watcher: quiet for 9s
+
+## F3: gate reopens after the answer
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824424
+  watcher exit 0: check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798824432	8	check	wait-gate-wg	check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 7s
+  gh fixture calls: 
+
+## G: done:, needs-decision, resolved (no new done/paused line), gate=auto-fix reopens
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824463
+    queued: 1798824461	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher exit 0: check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798824483	3	check	wait-gate-wg	check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 7s
+  status += needs-decision [key=nm-01RUN-test]: pick A or B
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824522	5	signal	wg.status	needs-decision: $LAB/state/wg.status
+  watcher: quiet for 8s
+  status += resolved [key=nm-01RUN-test]: took A
+  [run] 01RUN executing
+  watcher: quiet for 8s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824572
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · run: 01RUN
+  watcher exit 0: check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798824594	6	check	wait-gate-wg	check: validation gate after done: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798824614	7	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 9s
+  gh fixture calls: 
+
+## F: open needs-decision for the run, then answered (gate=ask-user)
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824645	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798824666
+  status += needs-decision [key=nm-01RUN-test]: pick A or B paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824680	4	signal	wg.status	needs-decision: $LAB/state/wg.status
+  watcher: quiet for 8s
+  gate markers in state/: .wait-gate-checked-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 .wait-gate-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 
+
+## F2: answered, same opening
+  status += resolved [key=nm-01RUN-test]: took A
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824719	6	signal	wg.status	signal: $LAB/state/wg.status
+  watcher: quiet for 9s
+
+## F3: gate reopens after the answer
+  [run] 01RUN executing
+  watcher: quiet for 6s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798824766
+  watcher exit 0: check: validation gate after paused: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+    queued: 1798824784	7	check	wait-gate-wg	check: validation gate after paused: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher: quiet for 7s
+  gh fixture calls: 
+
+## G: done:, needs-decision, resolved (no new done/paused line), gate=ask-user reopens
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798824815
+    queued: 1798824813	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher exit 0: check: ask-user gate parked: task=wg run=01RUN step=test
+    queued: 1798824826	3	check	parked-gate-wg-01RUN-test-…	check: ask-user gate parked: task=wg run=01RUN step=test
+  watcher: quiet for 7s
+  status += needs-decision [key=nm-01RUN-test]: pick A or B
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824859	5	signal	wg.status	needs-decision: $LAB/state/wg.status
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798824875	6	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 8s
+  status += resolved [key=nm-01RUN-test]: took A
+  [run] 01RUN executing
+  watcher: quiet for 8s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798824912
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher exit 0: check: validation gate after done: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+    queued: 1798824922	7	check	wait-gate-wg	check: validation gate after done: wg parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher exit 0: stale: primary:fm-wg (idle 27s, possible wedge, escalation 1)
+    queued: 1798824932	8	stale	primary:fm-wg	stale: primary:fm-wg (idle 27s, possible wedge, escalation 1)
+  watcher exit 0: stale: primary:fm-wg (idle 5s, possible wedge, escalation 2)
+    queued: 1798824946	9	stale	primary:fm-wg	stale: primary:fm-wg (idle 5s, possible wedge, escalation 2)
+  watcher exit 0: stale: primary:fm-wg (idle 5s, possible wedge, escalation 3, demand-deep-inspection: same pane has wedge-escalated 3 times in a row - do not re-absorb on the run-step/pane state alone)
+    queued: 1798824961	10	stale	primary:fm-wg	stale: primary:fm-wg (idle 5s, possible wedge, escalation 3, demand-deep-inspection: same pane has wedge-escalated 3 times in a row - do not re-absorb on the run-step/pane state alone)
+  watcher exit 0: stale: primary:fm-wg (idle 4s, possible wedge, escalation 4, demand-deep-inspection: same pane has wedge-escalated 4 times in a row - do not re-absorb on the run-step/pane state alone)
+    queued: 1798824975	11	stale	primary:fm-wg	stale: primary:fm-wg (idle 4s, possible wedge, escalation 4, demand-deep-inspection: same pane has wedge-escalated 4 times in a row - do not re-absorb on the run-step/pane state alone)
+  gh fixture calls: 
+
+## H: adversarial: another run's answered decision after done: does not count
+  status += done: PR https://github.com/o/r/pull/7 checks green needs-decision [key=nm-99OTHER-test]: x resolved [key=nm-99OTHER-test]: y
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824983	2	signal	wg.status	signal: $LAB/state/wg.status
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798825000
+  crew-state: state: unknown · source: pane · harness state unavailable (unknown missing)
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798825010	3	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher exit 0: stale: primary:fm-wg (idle 3s, possible wedge, escalation 1)
+    queued: 1798825021	4	stale	primary:fm-wg	stale: primary:fm-wg (idle 3s, possible wedge, escalation 1)
+  watcher exit 0: stale: primary:fm-wg (idle 3s, possible wedge, escalation 2)
+    queued: 1798825032	5	stale	primary:fm-wg	stale: primary:fm-wg (idle 3s, possible wedge, escalation 2)
+  watcher exit 0: stale: primary:fm-wg (idle 3s, possible wedge, escalation 3, demand-deep-inspection: same pane has wedge-escalated 3 times in a row - do not re-absorb on the run-step/pane state alone)
+    queued: 1798825042	6	stale	primary:fm-wg	stale: primary:fm-wg (idle 3s, possible wedge, escalation 3, demand-deep-inspection: same pane has wedge-escalated 3 times in a row - do not re-absorb on the run-step/pane state alone)
+  watcher exit 0: stale: primary:fm-wg (idle 3s, possible wedge, escalation 4, demand-deep-inspection: same pane has wedge-escalated 4 times in a row - do not re-absorb on the run-step/pane state alone)
+    queued: 1798825052	7	stale	primary:fm-wg	stale: primary:fm-wg (idle 3s, possible wedge, escalation 4, demand-deep-inspection: same pane has wedge-escalated 4 times in a row - do not re-absorb on the run-step/pane state alone)
+  gh fixture calls: 

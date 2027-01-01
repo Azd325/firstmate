@@ -1,0 +1,61 @@
+Real bin/fm-watch.sh and bin/fm-crew-state.sh in a marked lab home with a private tmux 3.5a server (built in a temp dir). Fixtures: no-mistakes (axi TOON + runs.awaiting_agent_since in a lab state.sqlite), gh/gh-axi (no calls were made).
+
+## E: both flags, status=PAUSED gate=ask-user captain=present
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798824342
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher exit 0: check: ask-user gate parked: task=wg run=01RUN step=test
+    queued: 1798824347	1	check	parked-gate-wg-01RUN-test-…	check: ask-user gate parked: task=wg run=01RUN step=test
+  watcher exit 0: stale: primary:fm-wg (paused wait superseded: run 01RUN is parked at a human-owed gate with no open decision)
+    queued: 1798824354	2	stale	primary:fm-wg	stale: primary:fm-wg (paused wait superseded: run 01RUN is parked at a human-owed gate with no open decision)
+  watcher: quiet for 8s
+  watcher: quiet for 8s
+  gate markers in state/: .parked-gate-wake-wg .wait-gate-checked-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 
+  gh fixture calls: 
+
+## E: both flags, status=PAUSED gate=auto-fix captain=present
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (auto-fix finding), opening stamp 1798824395
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · run: 01RUN
+  watcher exit 0: check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+    queued: 1798824403	1	check	wait-gate-wg	check: validation gate after paused: wg parked at test: 1 finding(s) · run: 01RUN
+  watcher: quiet for 8s
+  watcher: quiet for 8s
+  gate markers in state/: .wait-gate-checked-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 .wait-gate-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 
+  gh fixture calls: 
+
+## E: both flags, status=DONE gate=ask-user captain=present
+  status += done: PR https://github.com/o/r/pull/7 checks green
+  [run] 01RUN executing
+  watcher exit 0: signal: $LAB/state/wg.status
+    queued: 1798824440	2	signal	wg.status	signal: $LAB/state/wg.status
+    queued: wg done: PR https://github.com/o/r/pull/7 checks green
+  watcher: quiet for 7s
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798824462
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher exit 0: check: ask-user gate parked: task=wg run=01RUN step=test
+    queued: 1798824480	3	check	parked-gate-wg-01RUN-test-…	check: ask-user gate parked: task=wg run=01RUN step=test
+  watcher: quiet for 8s
+  watcher exit 0: stale: primary:fm-wg
+    queued: 1798824523	4	stale	primary:fm-wg	stale: primary:fm-wg
+  watcher: quiet for 8s
+  gate markers in state/: .parked-gate-wake-wg .wait-gate-checked-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 .wait-gate-taken-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 .wait-gate-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 
+  gh fixture calls: 
+
+## E: both flags, status=PAUSED gate=ask-user captain=away
+  status += paused: PR https://github.com/o/r/pull/7 green, waits on the maintainer until 2099-01-01T00:00Z
+  [run] 01RUN executing
+  watcher: quiet for 7s
+  away mode on (state/.afk)
+  [run] 01RUN parked at test (ask-user finding), opening stamp 1798824559
+  crew-state: state: parked · source: run-step · parked at test: 1 finding(s) · ask-user: authority decision · ask-user findings checksum: 487da77a… · run: 01RUN
+  watcher exit 0: check: ask-user gate parked: task=wg run=01RUN step=test
+    queued: 1798824578	1	check	parked-gate-wg-01RUN-test-…	check: ask-user gate parked: task=wg run=01RUN step=test
+  watcher: quiet for 8s
+  watcher: quiet for 8s
+  gate markers in state/: .parked-gate-wake-wg .wait-gate-checked-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 .wait-gate-taken-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 .wait-gate-v3.a9d81a6a153def0df044732e75452189889d193a8249fbf2722ca1bc2ea39459 
+  gh fixture calls: 

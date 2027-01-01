@@ -1,0 +1,65 @@
+== tests/fm-watch-triage.test.sh: 119 ok, 0 not ok
+ok - crew_is_provably_working: only working+run-step/pane is provable; idle/finished/parked/failed/unknown surface
+ok - a finished-and-parked lane alarms once per record on any harness, then a redraw is absorbed with a visible log line
+ok - finished-parked: without config/finished-parked-stale-bound a redraw alarms as before
+ok - finished-and-parked exemption leaves failed and parked runs, refused reports, and later turns alarming
+ok - finished-and-parked exemption is refused, with the refusing signal logged, for open decisions, blockers, background work, and unrecognised verdicts
+ok - a gate that opens after a done or paused line wakes once per gate
+ok - without config/parked-gate-wake a gate after done or paused stays silent
+ok - a gate that re-parks after the worker acted on an answer wakes again
+ok - a gate that resumes and parks again between two reads, with no busy poll, wakes again
+ok - a stamped gate keeps its identity across a busy poll and wakes only when it reopens
+ok - paused-wait-supersession skips only the human-owed gates it reports itself
+ok - an open decision keeps a gate opening quiet, and an answered one does not suppress its reopening
+ok - answering a run's gate keeps its done report, while other later lines end it
+ok - a status-log answer does not clear a stamped gate identity
+ok - a stamped gate keeps its identity while the newest status is neither done nor paused
+ok - a gate wake with a findings checksum records the gate so the ask-user notice stays quiet
+ok - a done ship whose run is not parked stays silent
+ok - parked-gate reads share a bounded cycle and resume at deferred ships
+ok - with config/parked-gate-wake absent a parked human-owed gate wakes nothing
+ok - a parked human-owed gate wakes once per run, step and findings checksum, past a paused: line
+ok - an armed home wakes once per gate opening, including an identical reopening
+ok - a parked-gate report does not cover a later opening of the same gate
+ok - a parked-gate wake remains queued when delivery is not acknowledged
+ok - a parked human-owed gate on a ship with no status log still wakes
+ok - a parked gate with a decision record for its run stays quiet, while another run's record does not
+ok - a running step, a crewmate-owed gate, an unkeyable verdict and a scout do not wake
+== tests/fm-watch-triage-pause.test.sh: 66 ok, 0 not ok
+ok - without pause-cadence, new and existing homes retain both liveness gates and main's first-sight output
+ok - declared waits surface unreported gates and terminal runs once, while working runs and answered gates keep the pause cadence on idle and busy paths
+ok - with the away-mode flag present an armed busy paused worker at a human gate behaves exactly as with the flag absent: no superseded wake and no crew-state read
+ok - exited declared-pause and captain-held panes use bounded pause cadence while a live decision gate still surfaces once
+ok - exited declared-pause and captain-held panes use bounded pause cadence while a live decision gate still surfaces once
+ok - with pause-cadence, a secondmate and a lane parked on review stay absorbed on first sight
+ok - a parked live worker surfaces once, absorbs pane churn for the whole re-surface window, then re-surfaces when it elapses
+ok - without config/control-park-stale-bound a parked worker alarms on every new hash as before
+ok - a worker parked by fm-control exit stays quiet through display churn and rechecks once per cadence
+ok - a parked worker whose pane never redraws still rechecks on the park cadence
+ok - a worker parked by fm-control exit stays quiet through churn while .afk exists
+ok - an unchanged parked pane whose endpoint reads unreadable never escalates while .afk exists
+== tests/fm-crew-state.test.sh: 348 ok, 0 not ok
+ok - captured AXI parked status replays through crew-state
+ok - genuine parked run is not flagged superseded
+ok - the parked human-decision component is derived from the findings table's action column
+ok - a human-owed parked gate carries a stable digest of its raw findings table
+ok - scalar gate parked run is not flagged superseded
+ok - gate block parked run is not flagged superseded
+ok - forge=external: an uploaded review reads done, and a PR report reads blocked with the gate's reason
+ok - a launch parked on a recognized interactive prompt never reads working, closing the absorb path a stale watcher poll depends on
+ok - a parked run keeps the strict head rule without pipeline_owned
+ok - run_parked_scalar_gate_running keeps the strict head rule despite its live status word
+ok - run_parked_in_gate_block keeps the strict head rule despite its live status word
+ok - complete inventory preserves the replacement gate without writes
+ok - R5 complete inventory without Python keeps the replacement gate
+ok - superseded cancelled run preserves the replacement review gate
+ok - a parked gate survives a dead daemon with its findings intact
+ok - a gate on the delivered PR's run reports parked over done and paused
+ok - without config/parked-gate-wake a diverged parked run's gate is never reported, whatever the status or recorded PR
+ok - the selected route keeps an anchored parked run's gate with a dead daemon
+ok - an unanswered probe never turns a failed coarse record into a gate
+== tests/fm-wake-queue.test.sh: 89 ok, 0 not ok
+ok - task pruning removes its parked-gate notice and preserves another task's notice
+ok - pruning foo preserves foo-bar's parked-gate notice
+ok - task pruning removes its wait-gate notice and preserves another task's notice
+ok - watch liveness: the cadence marker gates probing and survives across legs
